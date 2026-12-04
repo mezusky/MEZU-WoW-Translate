@@ -2,8 +2,8 @@
   "schema": 1,
   "sourceLanguage": "en",
   "targetLanguage": "fr",
-  "version": "94748af614acb3b72099",
-  "generated_at": "2026-12-04T10:23:32.294340+00:00",
+  "version": "9d508e11b57b97a5132d",
+  "generated_at": "2026-12-04T19:18:22.412599+00:00",
   "entity_count": 25902,
   "entity_counts_by_kind": {
     "achievement_category": 206,
@@ -37,11 +37,11 @@
     "title": 700,
     "toy": 1151
   },
-  "exact_count": 24342,
+  "exact_count": 24349,
   "community_exact_count": 352,
   "community_term_count": 385,
-  "blizzard_memory_pair_count": 5734,
-  "blizzard_phrase_count": 5338,
-  "blizzard_memory_article_count": 96,
+  "blizzard_memory_pair_count": 5741,
+  "blizzard_phrase_count": 5344,
+  "blizzard_memory_article_count": 97,
   "datapack_url": "https://raw.githubusercontent.com/mezusky/MEZU-WoW-Translate/main/data/datapack.json"
 }
