@@ -153,6 +153,7 @@
     "Stratholme Fixed an issue that allowed players to mount inside Stratholme.",
     "Sunken Temple Fixed an issue that stopped the Atal’alarion serpent statues in the Pit of Refuse to become non-interactive if activated in the wrong order.",
     "Take up their banner to represent the high ideals of the Alliance throughout Azeroth and beyond.",
+    "Tastyfish schools now continue to spawn for the remainder of the event duration after all winners have been declared.",
     "Tauren Cultivation should now succeed more reliably when used on herbs you have the Herbalism skill for. Fixed a bug that prevented Cultivation from working correctly with Purple Lotus.",
     "Tauren: Always the tauren strive to preserve the balance of nature and heed the will of their goddess, the Earth Mother.",
     "Tauren: Always the tauren strive to preserve the balance of nature and heed the will of their goddess, the Earth Mother. Recently attacked by murderous centaur, the tauren would have been wiped out, save for a chance encounter with the orcs, who helped defeat the interlopers. To honor this blood-debt, the tauren joined the Horde, solidifying the two races’ friendship.",
@@ -735,8 +736,8 @@
       "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24317866"
     },
     "24315281": {
-      "accepted_pairs": 263,
-      "en_blocks": 371,
+      "accepted_pairs": 264,
+      "en_blocks": 375,
       "en_url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
       "fr_blocks": 189,
       "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24315281"
@@ -875,8 +876,8 @@
       "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24317684"
     },
     "24315749": {
-      "accepted_pairs": 11,
-      "en_blocks": 10,
+      "accepted_pairs": 9,
+      "en_blocks": 19,
       "en_url": "https://worldofwarcraft.blizzard.com/en-us/news/24315749",
       "fr_blocks": 11,
       "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24315749"
@@ -2544,6 +2545,7 @@
     "Fixed an issue that could cause disconnects while aiming and shooting the Siege Tank during the “Battlezone” quest in Uldum.": "Correction d’un problème pouvant provoquer des déconnexions lorsque des personnages-joueurs visaient et tiraient avec le char de siège au cours de la quête « Guerre éclair ! » à Uldum.",
     "Fixed an issue that could cause some creatures inside Blackmaw Hold and The Drowned City to erroneously disengage.": "Correction d’un problème qui provoquait le désengagement de certaines créatures dans le repaire des Noiregueules et dans la cité Submergée.",
     "Fixed an issue that could cause the Brutal and Focused Assault debuffs in Warsong Gulch and Twin Peaks to become misaligned.": "Correction d’un problème à cause duquel les affaiblissements Assaut brutal et Assaut focalisé dans le goulet des Chanteguerres et aux Pics-Jumeaux pouvaient être mal alignés.",
+    "Fixed an issue that could cause the loss of macros, UI settings, or keybinds. Developers’ notes: We’re continuing to dig into whether previously lost settings can be restored.": "Jaina : les courants de la guerre Correction d’un problème à cause duquel les personnages-joueurs ne pouvaient pas se téléporter du mont Hyjal à Theramore.",
     "Fixed an issue that could sometimes cause disconnects in Silvermoon City and in the Venomous Abyss raid.": "Correction d’un problème à cause duquel vous pouviez parfois vous faire déconnecter à Lune-d’Argent et dans le raid de l’abîme Venimeux.",
     "Fixed an issue that could sometimes prevent the “Fools and Curses” scenario from completing.": "Correction d’un problème qui pouvait parfois empêcher le scénario « Maudits inconscients » d’aboutir.",
     "Fixed an issue that prevented Heroic and Mythic dungeons from dropping Flightstones and Awakened Crests correctly.": "Correction d’un problème à cause duquel les donjons héroïques, mythiques et mythiques+ ne permettaient pas d’obtenir de pierres de Vol ou d’écus éveillés.",
@@ -2589,6 +2591,7 @@
     "Fixed an issue where Sullied Revenant and Sha’Kuro's health would not reset properly when failing the encounter.": "Correction d’un problème qui empêchait les points de vie du revenant souillé et de Sha’Kuro de se réinitialiser correctement quand les personnages-joueurs perdaient le combat.",
     "Fixed an issue where Tome of Unstable Power could proc from non-class spell effects such as self-damage from Vessel of Searing Shadows.": "Correction d’un problème qui permettait aux effets du Tome de pouvoir instable de se déclencher grâce aux effets de sorts non liés à la classe, tels que les auto-dégâts infligés par le Calice d’ombre incendiaire.",
     "Fixed an issue where Transcendence: Transfer could be used while silenced if talented into Transcendence: Linked Spirits.": "Correction d’un problème à cause duquel il était possible d’utiliser Transcendance : Transfert lorsque le personnage-joueur était réduit au silence si le talent Transcendance : esprits liés était appris.",
+    "Fixed an issue where Turalyon could be visible during “The Coreway Advance” storyline if the character was in-progress on The War Within campaign.": "Correction d’un problème à cause duquel les personnages-joueurs n’obtenaient pas de chances de parer ou de bloquer grâce à leurs caractéristiques.",
     "Fixed an issue where Umbral Reach was not generating Trick Shots when Bleak Powder hit exactly 2 targets.": "Correction d’un problème à cause duquel Portée ombreuse ne générait pas de Tirs piégés lorsque Poudre sinistre touchait exactement 2 cibles.",
     "Fixed an issue where Vault of the Incarnate cosmetic fist weapons purchased with bullion were not hidden when sheathed.": "Correction d’un problème à cause duquel les armes de pugilat ornementales du caveau des Incarnations achetées avec des lingots n’étaient pas cachées lorsqu’elles étaient rengainées.",
     "Fixed an issue where Volley would continue to channel even when the Hunter had started moving.": "Correction d’un problème qui permettait à Salve de continuer à être canalisée même en mouvement.",
@@ -4651,6 +4654,7 @@
     "Resolved an issue where some quest item drops in Riverglades were not shared by players in a party.": "Correction d’un problème à cause duquel certains objets de quête des rives Claires n’étaient pas partagés entre les membres d’un groupe.",
     "Resolved an issue where the Skardyn Behemoth could become unattackable, preventing completion of \"Draw Its Ire.\"": "Correction d’un problème à cause duquel le béhémoth skardyn pouvait devenir insensible aux dégâts, ce qui empêchait les personnages-joueurs de terminer la quête « Attiser son courroux ».",
     "Resolved an issue where the flight path from Camp Taurajo to Thunder Bluff could unintentionally go through objects.": "Correction d’un problème à cause duquel la trajectoire de vol entre le camp Taurajo et les Pitons-du-Tonnerre pouvait accidentellement traverser des objets.",
+    "Resolved an issue where the scenes with Tyr or Brinthe could be interrupted on \"Access Granted\" and \"Family Road Trip.\"": "Chevalier/chevalière de la mort Correction d’un problème à cause duquel les personnages chevaliers de la mort ne pouvaient pas utiliser la forgerune.",
     "Resolved an issue with \"Hunting for Ectoplasm\" quest where the wrong creature type was used to gather ectoplasm.": "Vallée de Strangleronce – Les tigres, panthères et raptors devraient désormais apparaître plus fréquemment.",
     "Resolved an issue with \"Rediscovering the Light\" where players were sometimes unable to heal NPCs.": "Correction d’un problème dans la quête Redécouverte de la Lumière à cause duquel les personnages-joueurs ne pouvaient parfois pas soigner les PNJ.",
     "Resolved an issue with the quest “Vorsha the Lasher” rudely lashing everyone in the zone.": "Correction d’un problème dans la quête Vorsha la Flagellante à cause duquel tout le monde dans la zone se faisait flageller.",
@@ -5210,7 +5214,6 @@
     "Tanking, healing, and dealing damage all call for selecting the right target at the right moment.": "Que vous soyez là pour tanker, soigner ou infliger des dégâts, sélectionner la bonne cible au bon moment est crucial.",
     "Tanking, healing, and dealing damage all call for selecting the right target at the right moment. Friendly and hostile targeting controls help you choose allies and enemies as you play with your party.": "Que vous soyez là pour tanker, soigner ou infliger des dégâts, sélectionner la bonne cible au bon moment est crucial. Les commandes de ciblage des personnages alliés et adverses vous aident à choisir vos cibles lorsque vous jouez en groupe.",
     "Tanning Rack skill-ups lowered by 15 skill points to account for this.": "Les gains de compétences du chevalet de tannage ont été réduits de 15 points pour s’adapter à ce changement.",
-    "Tastyfish schools now continue to spawn for the remainder of the event duration after all winners have been declared.": "Correction d’un problème empêchant l’application de rendements décroissants lorsque les personnages-joueurs étaient étourdis par des créatures.",
     "Tauren Cultivation now correctly only goes on cooldown after completing the cast.": "Tauren/Taurène Le temps de recharge de Culture se déclenche désormais correctement après son incantation.",
     "Teams earn points by controlling four capture points across the Darkspear Islands.": "Les équipes gagnent des points en contrôlant quatre points de capture répartis sur les îles des Sombrelances.",
     "Teams earn points by controlling four capture points and securing a central flag; the first team reaching 2,000 points wins.": "Les équipes gagnent des points en contrôlant quatre points de capture répartis sur les îles des Sombrelances ainsi qu’un drapeau central, la victoire revenant à la première équipe atteignant 2 000 points.",
@@ -6122,6 +6125,7 @@
     "Warlock Affliction Unstable Affliction damage increased by 20%. Does not affect PvP combat. Destruction Rain of Fire damage increased by 20%.": "Démoniste Affliction Les dégâts d’Affliction instable ont été augmentés de 20 %. Ceci ne s’applique pas au combat JcJ. Destruction Les dégâts de Pluie de feu ont été augmentés de 20 %.",
     "Warlock Completing “Summon Felsteed” will correctly grant the player the appropriate riding skill.": "Démoniste L’invocation d’un palefroi corrompu confère désormais aux personnages-joueurs la compétence de monte appropriée.",
     "Warlock Completing “Summon Felsteed” will correctly grant the player the appropriate riding skill. Developers’ notes: If a player completed the quest before this hotfix, summoning the Felsteed once will grant them the apprentice riding skill, allowing them to ride other mounts if desired. Fixed an issue allowing Incinerate to be available to non-Destruction specializations.": "Démoniste L’invocation d’un palefroi corrompu confère désormais aux personnages-joueurs la compétence de monte appropriée. Commentaires de l’équipe de développement : avant le déploiement de ce correctif, les personnages-joueurs ayant terminé la quête permettant d’invoquer un palefroi corrompu bénéficiaient de la compétence Apprenti cavalier, ce qui leur permettait d’utiliser d’autres montures. Correction d’un problème à cause duquel Incinérer était accessible aux spécialisations autres que Destruction.",
+    "Warlock Demonology Fixed an issue where Demonic Aegis was causing Demon Skin and Demon Armor to fall off when entering and exiting instances.": "Correction d’un problème empêchant l’application de rendements décroissants lorsque les personnages-joueurs étaient étourdis par des créatures.",
     "Warlock Drain Life will no longer turn its target permanently green until they log out.": "Démoniste Drain de vie ne rend plus sa cible verte de manière permanente jusqu’à la déconnexion.",
     "Warlock Fear now costs 4% of base mana (was 5%).": "Démoniste Peur coûte désormais 4 % du mana de base (au lieu de 5 %).",
     "Warlock Fear now costs 4% of base mana (was 5%). Demonic Gateway now costs 10% of base mana (was 20%).": "Démoniste Peur coûte désormais 4 % du mana de base (au lieu de 5 %). Porte des démons coûte désormais 10 % du mana de base (au lieu de 20 %).",
@@ -6637,7 +6641,7 @@
     "“The Lost Tablets of Mosh'aru” should now be completable if you've previously completed “The God Hakkar”.": "Vous devriez désormais être en mesure de terminer la quête « Les tablettes perdues de Mosh’aru » si vous avez déjà terminé « Le dieu Hakkar ».",
     "“Vashj'ir: Call of Duty” will remain available to players who skipped directly to “Sea Legs”.": "« Vashj’ir : L’appel du devoir » sera toujours disponible pour les personnages-joueurs qui sont passés directement à « Le pied marin »."
   },
-  "pair_count": 5739,
+  "pair_count": 5742,
   "schema": 1,
   "source": "Official Blizzard World of Warcraft news",
   "sourceLanguage": "en-US",
@@ -12353,7 +12357,6 @@
     "Rogue All Rogue Poisons and Blinding Powder are temporarily bind-on-pickup, while we work to fix a bug. Fixed a bug where Poised was not being removed when the Rogue casts Sap or Distract while in Stealth.": "24315281",
     "Shaman Fixed an issue where Windfury Totem was not granting its increase to attack power on the attack.": "24315281",
     "Stratholme Timmy the Cruel should no longer fail to respawn when reset. Ramstein the Gorger should no longer fail to respawn when reset. The gates and doors inside Stratholme should now properly Close and Open when Baron Rivendare enters and leave combat. Loot from Jarien and Sothos is now granted to the party (was lootable by the player who opened the chest).": "24315281",
-    "Tastyfish schools now continue to spawn for the remainder of the event duration after all winners have been declared.": "24315281",
     "The Blackthorne's Ward buff that Blackthorne Cultists on the Summit of Eternity cast can no longer be purged by ordinary dispel effects and now correctly reduces damage taken.": "24315281",
     "There are now more Gravelsnout Diggers and Surveyors available for the quest \"A New Ore Sample\".": "24315281",
     "Toron Rockhoof has repaired his forge and anvil in Summit of Eternity and they should now be usable for blacksmithing and smelting.": "24315281",
@@ -12380,7 +12383,11 @@
     "Log in to the Battle.net App": "24317679",
     "To begin your adventures in Talebound, follow these steps:": "24317679",
     "When you’re ready to exit and return to the modern game, choose it from the Mode option on the character selection screen.": "24317679",
-    "You don't need World of Warcraft: Midnight to play Talebound, but you do need a subscription to dive right into the Storyteller’s macabre tales.": "24317679"
+    "You don't need World of Warcraft: Midnight to play Talebound, but you do need a subscription to dive right into the Storyteller’s macabre tales.": "24317679",
+    "Fixed an issue that could cause the loss of macros, UI settings, or keybinds. Developers’ notes: We’re continuing to dig into whether previously lost settings can be restored.": "24315749",
+    "Fixed an issue where Turalyon could be visible during “The Coreway Advance” storyline if the character was in-progress on The War Within campaign.": "24315749",
+    "Resolved an issue where the scenes with Tyr or Brinthe could be interrupted on \"Access Granted\" and \"Family Road Trip.\"": "24315749",
+    "Warlock Demonology Fixed an issue where Demonic Aegis was causing Demon Skin and Demon Armor to fall off when entering and exiting instances.": "24315281"
   },
   "targetLanguage": "fr-FR"
 }
