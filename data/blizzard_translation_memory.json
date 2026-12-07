@@ -215,7 +215,7 @@
     "Zephrali Greatstaff and Fallen Dragon's Scepter now appear correctly oriented when sheathed on the player's back.",
     "Zephras Isle - Nyalah Brightfire in Valanaar should now provide a more extensive array of cooking supplies for aspiring culinary artists."
   ],
-  "article_count": 97,
+  "article_count": 98,
   "articles": {
     "24066687": {
       "accepted_pairs": 486,
@@ -895,6 +895,13 @@
       "en_url": "https://worldofwarcraft.blizzard.com/en-us/news/24316574",
       "fr_blocks": 34,
       "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24316574"
+    },
+    "24315648": {
+      "accepted_pairs": 4,
+      "en_blocks": 6,
+      "en_url": "https://worldofwarcraft.blizzard.com/en-us/news/24315648",
+      "fr_blocks": 6,
+      "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24315648"
     }
   },
   "exact": {
@@ -1168,6 +1175,7 @@
     "Always the tauren strive to preserve the balance of nature and heed the will of their goddess, the Earth Mother.": "Les Taurens s’évertuent sans relâche à préserver l’équilibre de la nature et à accomplir la volonté de leur déesse, la Terre-mère.",
     "Always the tauren strive to preserve the balance of nature and heed the will of their goddess, the Earth Mother. Recently attacked by murderous centaur, the tauren would have been wiped out, save for a chance encounter with the orcs, who helped defeat the interlopers. To honor this blood-debt, the tauren joined the Horde, solidifying the two races’ friendship.": "Les Taurens s’évertuent sans relâche à préserver l’équilibre de la nature et à accomplir la volonté de leur déesse, la Terre-mère. Récemment attaqués par des Centaures, les Taurens auraient été exterminés s’ils n’avaient pas rencontré par hasard les Orcs, qui les ont aidés à repousser leurs ennemis. Afin d’honorer cette dette de sang, les Taurens ont rejoint la Horde, renforçant ainsi les liens d’amitié entre les deux races.",
     "Ambermill Traveler’s Rouncey Bound Silver: 2000": "Roncin de voyage de Moulin-de-l’Ambre Argent entrelacé : 2 000",
+    "Amid the majestic Mount Hyjal, charismatic leader Blackthorne rallies his followers with promises of destiny, freedom, and eternal life. As their faith in his vision grows, so do questions about the true cost of power—and what it really takes to become the Wild King.": "Sur le majestueux mont Hyjal, le chef charismatique Noirépine rallie ses fidèles avec des promesses de destinée, de liberté et de vie éternelle. À mesure que leur foi en sa vision grandit, les interrogations se multiplient : quel est le véritable coût du pouvoir ? Et que faut-il réellement pour devenir le roi sauvage ?",
     "Ammun'ari Ram Statue": "Statue de bélier ammun’ari",
     "An X indicates that the listed race can choose that class.": "Un X indique que la race correspondante peut choisir cette classe.",
     "An enormous azerite bat, Noctinaxx, is one of Eclipse’s new bosses.": "L’un des nouveaux boss d’Éclipse est une énorme chauve-souris d’azérite, nommée Noctinaxx.",
@@ -3504,6 +3512,7 @@
     "Join Arator Windrunner as he ventures into the depths of the Void with the aid of his mentor, Umbric, in search of clues to his missing parents' fate. As reality twists and dark whispers prey on his mind and fears, he must learn to confront the Void without losing himself to it.": "Rejoignez Arator Coursevent alors qu’il s’aventure dans les profondeurs du Vide avec l’aide de son mentor Umbric, à la recherche d’indices qui lui permettraient de découvrir ce qu’il est advenu de ses parents disparus. Alors que la réalité se déforme et que les sombres murmures commencent à jouer avec son esprit et ses peurs, il doit apprendre à affronter le Vide sans s’y perdre.",
     "Join Constable Aonda for a special reading of World of Warcraft: Forever's newest motion comic, “Al'Aketh Rising”.": "Retrouvez la connétable Aonda pour une lecture spéciale de la toute nouvelle BD animée de World of Warcraft: Forever, « L’ascension des Al’Aketh ».",
     "Join Demar Brant for a special fireside telling of our newest short story, “Cost of Honor”.": "Retrouvez Demar Brant pour une lecture au coin du feu de notre toute dernière nouvelle, « Le prix de l’honneur ».",
+    "Join Wild King Blackthorne for a special reading of our latest short story, “The Road to Eternity.”": "Écoutez le roi sauvage Noirépine lors d’une lecture spéciale de notre dernière nouvelle, « La route vers l’éternité ».",
     "Join WoW: Forever Podcast host Countdown To Classic and special guest Hammerdance as they sit down with Senior Game Designers Josh “Aggrend” Greenfield, Jay Hartman, and Rowan Ryder as they dive into dungeon leveling, questing, and more.": "Pour ce nouvel épisode, Countdown To Classic, qui anime le podcast WoW: Forever, reçoit Hammerdance, ainsi que Josh « Aggrend » Greenfield, Jay Hartman et Rowan Ryder, de l’équipe de conception du jeu. Au menu : montée de niveau en donjon, quêtes, et bien plus encore.",
     "Join WoW: Forever Podcast host Countdown To Classic and special guest Joardee as they dive into raiding with Lead Encounter Designer Michael Nuthals, Senior Game Designer Jay Hartman, and Senior Game Designer Rowan Ryder as they call for a Ready Check on the raids ahead.": "Retrouvez Countdown To Classic, animateur du podcast WoW: Forever, et Joardee, ainsi que Michael Nuthals (responsable de la conception des rencontres), Jay Hartman (concepteur du jeu senior) et Rowan Ryder (concepteur de jeu senior). Au menu : on fait l’appel pour les raids à venir.",
     "Join WoW: Forever Podcast host Countdown To Classic and special guest Meeix as they sit down with Senior Game Designer Josh “Aggrend” Greenfield, Associate Production Director Clay Stone, Lead Software Engineer Ana Resendez, and Lead Encounter Designer Michael Nuthals for a special episode.": "Retrouvez Countdown To Classic, animateur du podcast WoW: Forever et son invitée spéciale Meeix dans leur discussion avec Josh « Aggrend » Greenfield, concepteur de jeu senior, Clay Stone, directeur de production associé, Ana Resendez, responsable ingénierie logicielle et Michael Nuthals, concepteur principal des rencontres.",
@@ -6182,6 +6191,7 @@
     "Watch the WoW: Forever Podcast – The Lore Episode": "Découvrez le podcast WoW: Forever – L’histoire de l’univers",
     "Watch the WoW: Forever Podcast: All About Tech": "Découvrez le podcast WoW: Forever : tout sur la technologie",
     "Watch the WoW: Forever Short Story, “Cost of Honor”": "Découvrez la nouvelle « Le prix de l’honneur » de WoW: Forever",
+    "Watch the WoW: Forever Short Story, “The Road to Eternity”": "Découvrez la nouvelle « La route vers l’éternité » de WoW: Forever",
     "Watch the World of Warcraft Live Q&A Now": "Regardez la session de questions-réponses World of Warcraft en direct dès maintenant",
     "Watch the World of Warcraft: Forever Podcast, Ep. 1": "Regardez le 1er épisode du podcast de World of Warcraft: Forever",
     "Watch the World of Warcraft: Midnight Motion Comic, “Singularity”": "Regardez la nouvelle bande dessinée animée de World of Warcraft: Midnight, « Singularité ».",
@@ -6527,6 +6537,7 @@
     "Wrath damage increased by 50% in PvP combat.": "Dégâts de Colère augmentés de 50 % en combat JcJ.",
     "Wrath: Significantly redesigned to be a much cheaper Mana cost, but damage also lower significantly to match.": "Colère : repensé pour diminuer le coût en mana, mais les dégâts ont aussi été considérablement réduits.",
     "Written By: Jonathan Maberry Illustrated By: Surfside 3D Narrated By: Peter Jessop as Demar Brant": "Écriture par : Jonathan Maberry Illustrations par : Surfside 3D Narration par : Peter Jessop dans le rôle de Demar Brant",
+    "Written By: Jonathan Maberry Illustrated By: Surfside 3D Narrated By: Robbie Daymond as Blackthorne": "Écriture par : Jonathan Maberry Illustrations par : Surfside 3D Narration par : Robbie Daymond dans le rôle de Noirépine",
     "Written By: Sean Copeland Illustrated By: Surfside 3D Narrated By: Jesse Burch as Cormack": "Écrite par : Sean Copeland Illustrée par : Surfside 3D Lue par : Jesse Burch dans le rôle de Cormack",
     "Wyvern Strike will no longer return an ‘immune’ message against targets that are immune to its Bleed effect.": "Frappe de wyverne n’affichera plus de message « insensible » contre des cibles insensibles à son effet de saignement.",
     "Wyvern Strike will no longer return an ‘immune’ message against targets that are immune to its Bleed effect. It will now deal its direct damage, but not apply the Bleed.": "Frappe de wyverne n’affichera plus de message « insensible » contre des cibles insensibles à son effet de saignement. Il inflige désormais ses dégâts directs, mais n’applique pas l’effet de saignement.",
@@ -6641,7 +6652,7 @@
     "“The Lost Tablets of Mosh'aru” should now be completable if you've previously completed “The God Hakkar”.": "Vous devriez désormais être en mesure de terminer la quête « Les tablettes perdues de Mosh’aru » si vous avez déjà terminé « Le dieu Hakkar ».",
     "“Vashj'ir: Call of Duty” will remain available to players who skipped directly to “Sea Legs”.": "« Vashj’ir : L’appel du devoir » sera toujours disponible pour les personnages-joueurs qui sont passés directement à « Le pied marin »."
   },
-  "pair_count": 5742,
+  "pair_count": 5746,
   "schema": 1,
   "source": "Official Blizzard World of Warcraft news",
   "sourceLanguage": "en-US",
@@ -12387,7 +12398,11 @@
     "Fixed an issue that could cause the loss of macros, UI settings, or keybinds. Developers’ notes: We’re continuing to dig into whether previously lost settings can be restored.": "24315749",
     "Fixed an issue where Turalyon could be visible during “The Coreway Advance” storyline if the character was in-progress on The War Within campaign.": "24315749",
     "Resolved an issue where the scenes with Tyr or Brinthe could be interrupted on \"Access Granted\" and \"Family Road Trip.\"": "24315749",
-    "Warlock Demonology Fixed an issue where Demonic Aegis was causing Demon Skin and Demon Armor to fall off when entering and exiting instances.": "24315281"
+    "Warlock Demonology Fixed an issue where Demonic Aegis was causing Demon Skin and Demon Armor to fall off when entering and exiting instances.": "24315281",
+    "Amid the majestic Mount Hyjal, charismatic leader Blackthorne rallies his followers with promises of destiny, freedom, and eternal life. As their faith in his vision grows, so do questions about the true cost of power—and what it really takes to become the Wild King.": "24315648",
+    "Join Wild King Blackthorne for a special reading of our latest short story, “The Road to Eternity.”": "24315648",
+    "Watch the WoW: Forever Short Story, “The Road to Eternity”": "24315648",
+    "Written By: Jonathan Maberry Illustrated By: Surfside 3D Narrated By: Robbie Daymond as Blackthorne": "24315648"
   },
   "targetLanguage": "fr-FR"
 }
