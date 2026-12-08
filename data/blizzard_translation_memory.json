@@ -737,7 +737,7 @@
     },
     "24315281": {
       "accepted_pairs": 264,
-      "en_blocks": 375,
+      "en_blocks": 392,
       "en_url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
       "fr_blocks": 189,
       "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24315281"
@@ -876,10 +876,10 @@
       "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24317684"
     },
     "24315749": {
-      "accepted_pairs": 9,
-      "en_blocks": 19,
+      "accepted_pairs": 15,
+      "en_blocks": 34,
       "en_url": "https://worldofwarcraft.blizzard.com/en-us/news/24315749",
-      "fr_blocks": 11,
+      "fr_blocks": 20,
       "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24315749"
     },
     "24320506": {
@@ -2244,6 +2244,7 @@
     "Engineering Iron Grenades vendor price reduced to 1 silver 25 copper (was 5 silver).": "Ingénierie Le prix de vente des grenades en fer a été réduit pour passer à 1 pièce d’argent et 25 pièces de cuivre (au lieu de 5 pièces d’argent).",
     "Engineering Iron Grenades vendor price reduced to 1 silver 25 copper (was 5 silver). Swiftstrike Shot and Swiftfeather Arrow are no longer Bind-on-Pickup. Developers’ notes: These are not available until raids unlock, but we want to make sure this change is known, because it may influence profession choice. These were not intended to be Bind-on-Pickup.": "Ingénierie Le prix de vente des grenades en fer a été réduit pour passer à 1 pièce d’argent et 25 pièces de cuivre (au lieu de 5 pièces d’argent). Les munitions de frappe rapide et les flèches plumevives ne sont plus liées quand ramassées. Commentaires de l’équipe de développement : ces objets ne seront pas disponibles avant le déblocage des raids, mais nous souhaitons vous informer de cette modification, car elle pourrait influencer vos choix de métier. Ces objets n’étaient pas destinés à être liés quand ramassés.",
     "Engineering Specialization (Passive): More reliable engineering devices.": "Spécialisation Ingénierie (passif) : le matériel d’ingénierie est plus fiable.",
+    "Engineering The patterns for SAF-T Tabs and SAF-T Copper Bomb have been corrected to require Linen Cloth (was incorrectly a Linen Cloak).": "Gnomeregan – Le temps de réapparition de Techbot a été réduit pour la quête « Sauver le cerveau de Techbot ! ».",
     "Enhance the Journey with World of Warcraft: Forever Digital Bundles": "Améliorez votre aventure avec les packs numériques de World of Warcraft: Forever",
     "Enhanced Level 80 Character Boost Prepare for Midnight with this Enhanced Character Boost that will have you ready to begin leveling in Quel'Thalas.": "Sésame amélioré pour le niveau 80 Préparez-vous pour Midnight avec ce Sésame amélioré, idéal pour commencer votre progression en Quel’Thalas.",
     "Enhanced puts several conveniences within easy reach for players accustomed to modern WoW:": "Le mode d’expérience améliorée met plusieurs fonctionnalités pratiques à la portée des personnes habituées à la version moderne de World of Warcraft :",
@@ -2490,6 +2491,7 @@
     "Fixed a bug preventing the completion of “Lotus Tea” after completing “The Pools of Youth”.": "Correction d’un problème qui empêchait de terminer « Le thé de lotus » après « Les bassins de la Jeunesse ».",
     "Fixed a bug that allowed for certain Waylaid Crate conversions to reward an obsolete turn-in item. Players affected can now turn these crates in for the intended reward.": "Le crédit de mort du garde funeste Xarkul devrait désormais être accordé aux personnages soigneurs qui aident Yashiro pendant la quête « La marche du vent de Yashiro ».",
     "Fixed a bug that caused Action Bar settings to reset every time players who acquired Secondary Talents logged out of the game.": "Correction d’un problème à cause duquel les paramètres de la barre d’actions étaient réinitialisés à chaque déconnexion pour les personnages-joueurs qui avaient obtenu des talents secondaires.",
+    "Fixed a bug that caused PvP Legacy achievements to not grant credit once you have reached Exalted.": "Vallée de Strangleronce – Les tigres, panthères et raptors devraient désormais apparaître plus fréquemment.",
     "Fixed a bug that inadvertently capped the maximum stats that can be gained on a Cloak of Infinite Potential.": "Correction d’un problème à cause duquel les caractéristiques maximales de la cape de potentiel infini pouvaient être limitées de manière incorrecte.",
     "Fixed a bug that inadvertently capped the maximum stats that can be gained on a Cloak of Infinite Potential. That cap has been removed.": "Correction d’un problème à cause duquel les caractéristiques maximales de la cape de potentiel infini pouvaient être limitées de manière incorrecte. Ce plafond a été supprimé.",
     "Fixed a bug that initially prevented players who did not own Dragonflight from being able to learn Dragonriding from Lord Andestrasz in Remix: Pandaria.": "Correction d’un problème qui empêchait les joueurs et joueuses ne possédant pas Dragonflight d’apprendre le Vol à dos de Dragon auprès du seigneur Andestrasz dans WoW Remix: Mists of Pandaria.",
@@ -2558,7 +2560,9 @@
     "Fixed an issue that could sometimes prevent the “Fools and Curses” scenario from completing.": "Correction d’un problème qui pouvait parfois empêcher le scénario « Maudits inconscients » d’aboutir.",
     "Fixed an issue that prevented Heroic and Mythic dungeons from dropping Flightstones and Awakened Crests correctly.": "Correction d’un problème à cause duquel les donjons héroïques, mythiques et mythiques+ ne permettaient pas d’obtenir de pierres de Vol ou d’écus éveillés.",
     "Fixed an issue that prevented Naralex and his discipline from correctly spawning in the Southern Barrens.": "Correction d’un problème à cause duquel Naralex et sa discipline n’apparaissaient pas correctement dans les Tarides du Sud.",
+    "Fixed an issue that prevented Rune of Unleashed Fire from triggering on targets already affected by Rune of Lingering.": "Correction d’un problème à cause duquel Turalyon pouvait être visible pendant la suite de quêtes « Avancée vers la galerie Primaire », si le personnage faisait partie d’une campagne en cours de The War Within.",
     "Fixed an issue that prevented players from interacting with the objects required to complete the \"Would You Like Some Flies With That?\" daily quest.": "Correction d’un problème qui empêchait les personnages-joueurs d’interagir avec les objets nécessaires pour terminer la quête journalière « Avec un supplément de mouches en prime ? ».",
+    "Fixed an issue that prevented players from reapplying Vantus Runes after losing their buff.": "L’élément de décoration Pin du Voile d’hiver peut désormais être ajouté au catalogue de logis.",
     "Fixed an issue that prevented the Staff of Disintegration from working to help you in the Tempest Keep Kael’Thas encounter.": "Correction d’un problème qui empêchait le Bâton de désintégration de fonctionner pour vous aider lors du combat contre Kael’thas dans le donjon de la Tempête.",
     "Fixed an issue that prevented the completion of the Voidstorm quest \"To Be Changed\".": "Correction d’un problème qui empêchait l’accomplissement de la quête de la tempête du Vide, « Changement à venir ».",
     "Fixed an issue that was causing Glubtok to summon adds in Normal Deadmines.": "Correction d’un problème à cause duquel Glubtok pouvait invoquer des renforts dans les Mortemines, en mode normal.",
@@ -2617,11 +2621,13 @@
     "Fixed an issue where level 80 boosted characters were not properly learning their class and spec's Mastery abilities.": "Correction d’un problème à cause duquel les personnages ayant bénéficié d’un Sésame pour le niveau 80 n’apprenaient pas correctement les techniques de Maîtrise de leur classe et de leur spécialisation.",
     "Fixed an issue where multiple completions of a Timewalking dungeon would not count toward the associated Trading Post activity.": "Correction d’un problème à cause duquel le fait de terminer plusieurs donjons des Marcheurs du temps n’était pas comptabilisé pour l’activité associée au comptoir.",
     "Fixed an issue where players who faction-changed could not use the group finder for dungeons and scenarios.": "Correction d’un problème à cause duquel les personnages-joueurs qui avaient changé de faction ne pouvaient pas utiliser la Recherche de groupe pour les donjons et les scénarios.",
+    "Fixed an issue where procs that failed due to invalid targets could interfere with Rune of Unleashed Fire’s intended Real Procs Per Minute (RPPM), resulting in fewer procs than expected.": "Correction d’un problème à cause duquel les scènes avec Tyr ou Brinthe pouvaient être interrompues pendant les quêtes « Accès autorisé » et « Voyage en famille ».",
     "Fixed an issue where quest NPCs weren't available to turn in \"De Legend of de Hash'ey\" in Zul'Aman.": "Correction d’un problème à cause duquel des PNJ de quête n’étaient pas disponibles pour la fin de la quête La légende des hash’ey, à Zul’Aman.",
     "Fixed an issue where raid encounters were not granting quest credit for “To the Test: Rune of Shadowbinding”.": "Correction d’un problème à cause duquel les combats de raid ne faisaient pas progresser la quête « À l’épreuve : rune d’ombrelien ».",
     "Fixed an issue where some Bleed effects on items like the Barman Shanker were incorrectly flagged to interact partially with the target's armor.": "Stratholme Vaincre Balnazzar devrait désormais correctement compter dans la progression du défi d’héritage Spéléologue expert.",
     "Fixed an issue where some Warlocks retained the benefit of the Nemesis talent from Wratch of the Lich King Classic, which no longer exists in Cataclysm Classic.": "Correction d’un problème à cause duquel certains démonistes conservaient les effets du talent Instrument de vengeance de Wratch of the Lich King Classic, qui a été supprimé dans Cataclysm Classic.",
     "Fixed an issue where some creatures and bosses scaled their health and damage values higher than intended when playing in a group.": "Correction d’un problème à cause duquel les points de vie et les dégâts de certaines créatures et de certains boss étaient plus hauts que prévus lors des scénarios de groupe.",
+    "Fixed an issue where some of the Talebound XP potions required another potion to be used.": "Correction d’un problème qui pouvait provoquer la réinitialisation de certaines réputations lorsqu’un personnage-joueur interagissait avec de l’ancien contenu.",
     "Fixed an issue where some scenarios were not granting Great Vault credit.": "Correction d’un problème à cause duquel certains scénarios n’accordaient aucune progression pour la grande chambre forte.",
     "Fixed an issue where some steps of the Infinite Power achievements could be skipped for players.": "Correction d’un problème à cause duquel certaines étapes des hauts faits de Pouvoir infini pouvaient être ignorées par les joueurs et joueuses.",
     "Fixed an issue where spending Nebulous Voidcores on non-raid sources would not grant credit towards completing the \"A Nebulous Endeavour\" tutorial quest.": "Correction d’un problème à cause duquel la quête de didacticiel « Un projet nébuleux » ne progressait pas lorsque les personnages-joueurs utilisaient des noyaux du Vide nébuleux pour des sources autres que les raids.",
@@ -3500,6 +3506,7 @@
     "I’ll be taking on a new role here at Blizzard, and Ion Hazzikostas is stepping up as the new executive producer of World of Warcraft.": "Je vais assumer de nouvelles fonctions au sein de Blizzard, et Ion Hazzikostas prendra la relève en tant que producteur exécutif de World of Warcraft.",
     "I’m grateful for that, and I can’t wait to see what she builds next.": "Je lui en suis reconnaissant et j’ai hâte de découvrir les projets auxquels elle donnera vie.",
     "Jaina: Jaina Proudmoore is one of the most powerful human mages on Azeroth, and her story has been filled with loss, struggle, and triumph. How has the Daughter of the Sea impacted the course of history?": "Jaina : Jaina Portvaillant est l’une des plus puissantes mages humaines d’Azeroth. Son destin a été marqué par les pertes, les épreuves et les triomphes. Quel impact la fille du vent salé a-t-elle eu sur l’histoire d’Azeroth ?",
+    "Jaina: Tides of War Fixed an issue that prevented players from speaking with Vereesa during a step in the “Bombing of Theramore” scenario.": "Correction d’un problème à cause duquel les runes pouvaient cibler une créature qui n’était pas en combat, si la cible principale devenait immunisée pour une raison ou une autre.",
     "Jaina: Tides of War Fixed an issue that prevented players from teleporting from Mount Hyjal to Theramore.": "Jaina : les courants de la guerre Correction d’un problème à cause duquel les personnages-joueurs ne pouvaient pas se téléporter du mont Hyjal à Theramore.",
     "Jenafur has managed to wash off the strange grey paint that also changed her eye color.": "Félicia a réussi à se débarrasser de l’étrange peinture grise qui a également changé la couleur de ses yeux.",
     "Jenafur has managed to wash off the strange grey paint that also changed her eye color. Jenafur is now once again a properly striped feline, allegedly.": "Félicia a réussi à se débarrasser de l’étrange peinture grise qui a également changé la couleur de ses yeux. Félicia est à nouveau un félin correctement rayé.",
@@ -6025,6 +6032,7 @@
     "Use your Amulet of Draconic Subversion in “Emberstrife” to seek out the ancient drake Emberstrife in Dustwallow Marsh.": "Utilisez votre amulette de subversion draconique dans la quête « Brandeguerre » pour trouver l’ancien drake, Brandeguerre, au marécage d’Âprefange.",
     "Useable in Defensive Stance.": "Utilisable en posture défensive.",
     "User Interface": "Adversaires et PNJ",
+    "User Interface and Accessibility": "Interface utilisateur et accessibilité",
     "Usually in the employ of rich nobles or local governments, the rogue redistributes wealth or eliminates designated targets.": "Généralement au service des nobles et des autorités locales, le voleur redistribue la richesse et élimine les cibles désignées.",
     "Utgarde Keep": "Donjon d’Utgarde",
     "Utilizing abilities like Judgement of Wisdom and the Reverence Holy talent can help with sustaining this powerful effect.": "L’utilisation de techniques comme Jugement de sagesse et le talent Sacré Révérence peuvent vous aider à maintenir cet effet.",
@@ -6652,7 +6660,7 @@
     "“The Lost Tablets of Mosh'aru” should now be completable if you've previously completed “The God Hakkar”.": "Vous devriez désormais être en mesure de terminer la quête « Les tablettes perdues de Mosh’aru » si vous avez déjà terminé « Le dieu Hakkar ».",
     "“Vashj'ir: Call of Duty” will remain available to players who skipped directly to “Sea Legs”.": "« Vashj’ir : L’appel du devoir » sera toujours disponible pour les personnages-joueurs qui sont passés directement à « Le pied marin »."
   },
-  "pair_count": 5746,
+  "pair_count": 5754,
   "schema": 1,
   "source": "Official Blizzard World of Warcraft news",
   "sourceLanguage": "en-US",
@@ -12402,7 +12410,15 @@
     "Amid the majestic Mount Hyjal, charismatic leader Blackthorne rallies his followers with promises of destiny, freedom, and eternal life. As their faith in his vision grows, so do questions about the true cost of power—and what it really takes to become the Wild King.": "24315648",
     "Join Wild King Blackthorne for a special reading of our latest short story, “The Road to Eternity.”": "24315648",
     "Watch the WoW: Forever Short Story, “The Road to Eternity”": "24315648",
-    "Written By: Jonathan Maberry Illustrated By: Surfside 3D Narrated By: Robbie Daymond as Blackthorne": "24315648"
+    "Written By: Jonathan Maberry Illustrated By: Surfside 3D Narrated By: Robbie Daymond as Blackthorne": "24315648",
+    "Engineering The patterns for SAF-T Tabs and SAF-T Copper Bomb have been corrected to require Linen Cloth (was incorrectly a Linen Cloak).": "24315281",
+    "Fixed a bug that caused PvP Legacy achievements to not grant credit once you have reached Exalted.": "24315281",
+    "Fixed an issue that prevented Rune of Unleashed Fire from triggering on targets already affected by Rune of Lingering.": "24315749",
+    "Fixed an issue that prevented players from reapplying Vantus Runes after losing their buff.": "24315749",
+    "Fixed an issue where procs that failed due to invalid targets could interfere with Rune of Unleashed Fire’s intended Real Procs Per Minute (RPPM), resulting in fewer procs than expected.": "24315749",
+    "Fixed an issue where some of the Talebound XP potions required another potion to be used.": "24315749",
+    "Jaina: Tides of War Fixed an issue that prevented players from speaking with Vereesa during a step in the “Bombing of Theramore” scenario.": "24315749",
+    "User Interface and Accessibility": "24315749"
   },
   "targetLanguage": "fr-FR"
 }
