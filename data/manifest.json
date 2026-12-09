@@ -2,8 +2,8 @@
   "schema": 1,
   "sourceLanguage": "en",
   "targetLanguage": "fr",
-  "version": "437a5178dbebc10b5c59",
-  "generated_at": "2026-12-09T05:57:53.976847+00:00",
+  "version": "684b1895e895d1ca0e68",
+  "generated_at": "2026-12-09T21:26:25.766170+00:00",
   "entity_count": 25909,
   "entity_counts_by_kind": {
     "achievement_category": 206,
@@ -37,7 +37,7 @@
     "title": 700,
     "toy": 1151
   },
-  "exact_count": 24448,
+  "exact_count": 24449,
   "community_exact_count": 352,
   "community_term_count": 385,
   "blizzard_memory_pair_count": 5833,
