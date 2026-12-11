@@ -232,7 +232,7 @@
     "Zephrali Greatstaff and Fallen Dragon's Scepter now appear correctly oriented when sheathed on the player's back.",
     "Zephras Isle - Nyalah Brightfire in Valanaar should now provide a more extensive array of cooking supplies for aspiring culinary artists."
   ],
-  "article_count": 100,
+  "article_count": 101,
   "articles": {
     "24066687": {
       "accepted_pairs": 486,
@@ -754,7 +754,7 @@
     },
     "24315281": {
       "accepted_pairs": 257,
-      "en_blocks": 449,
+      "en_blocks": 462,
       "en_url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281",
       "fr_blocks": 189,
       "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24315281"
@@ -933,6 +933,13 @@
       "en_url": "https://worldofwarcraft.blizzard.com/en-us/news/24319209",
       "fr_blocks": 21,
       "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24319209"
+    },
+    "24315649": {
+      "accepted_pairs": 3,
+      "en_blocks": 3,
+      "en_url": "https://worldofwarcraft.blizzard.com/en-us/news/24315649",
+      "fr_blocks": 3,
+      "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24315649"
     }
   },
   "exact": {
@@ -3615,6 +3622,7 @@
     "Join Constable Aonda for a special reading of World of Warcraft: Forever's newest motion comic, “Al'Aketh Rising”.": "Retrouvez la connétable Aonda pour une lecture spéciale de la toute nouvelle BD animée de World of Warcraft: Forever, « L’ascension des Al’Aketh ».",
     "Join Demar Brant for a special fireside telling of our newest short story, “Cost of Honor”.": "Retrouvez Demar Brant pour une lecture au coin du feu de notre toute dernière nouvelle, « Le prix de l’honneur ».",
     "Join Wild King Blackthorne for a special reading of our latest short story, “The Road to Eternity.”": "Écoutez le roi sauvage Noirépine lors d’une lecture spéciale de notre dernière nouvelle, « La route vers l’éternité ».",
+    "Join WoW: Forever Podcast host Countdown To Classic along with Senior Game Designer Josh Greenfield, Lead Software Engineer Nora Mills, and Principal Game Designer Kris Zierhut as they tap into design philosophy and more.": "Retrouvez Countdown To Classic, animateur du podcast WoW: Forever, en compagnie de Josh Greenfield, concepteur de jeu senior, de Nora Mills, responsable ingénierie logicielle, et de Kris Zierhut, concepteur de jeu principal, pour une discussion autour de la philosophie de conception du jeu et bien plus encore.",
     "Join WoW: Forever Podcast host Countdown To Classic and special guest Hammerdance as they sit down with Senior Game Designers Josh “Aggrend” Greenfield, Jay Hartman, and Rowan Ryder as they dive into dungeon leveling, questing, and more.": "Pour ce nouvel épisode, Countdown To Classic, qui anime le podcast WoW: Forever, reçoit Hammerdance, ainsi que Josh « Aggrend » Greenfield, Jay Hartman et Rowan Ryder, de l’équipe de conception du jeu. Au menu : montée de niveau en donjon, quêtes, et bien plus encore.",
     "Join WoW: Forever Podcast host Countdown To Classic and special guest Joardee as they dive into raiding with Lead Encounter Designer Michael Nuthals, Senior Game Designer Jay Hartman, and Senior Game Designer Rowan Ryder as they call for a Ready Check on the raids ahead.": "Retrouvez Countdown To Classic, animateur du podcast WoW: Forever, et Joardee, ainsi que Michael Nuthals (responsable de la conception des rencontres), Jay Hartman (concepteur du jeu senior) et Rowan Ryder (concepteur de jeu senior). Au menu : on fait l’appel pour les raids à venir.",
     "Join WoW: Forever Podcast host Countdown To Classic and special guest Meeix as they sit down with Senior Game Designer Josh “Aggrend” Greenfield, Associate Production Director Clay Stone, Lead Software Engineer Ana Resendez, and Lead Encounter Designer Michael Nuthals for a special episode.": "Retrouvez Countdown To Classic, animateur du podcast WoW: Forever et son invitée spéciale Meeix dans leur discussion avec Josh « Aggrend » Greenfield, concepteur de jeu senior, Clay Stone, directeur de production associé, Ana Resendez, responsable ingénierie logicielle et Michael Nuthals, concepteur principal des rencontres.",
@@ -6322,8 +6330,10 @@
     "Watch any eligible World of Warcraft streams on Twitch.tv to claim the Pouch of Violet Dust toy to enhance your campfire and spread the benefits of camaraderie in World of Warcraft: Forever.": "Regardez n’importe quel stream World of Warcraft participant sur Twitch.tv pour obtenir le jouet Bourse de poussière pourpre, agrémenter votre feu de camp et partager les bienfaits de la camaraderie dans World of Warcraft: Forever.",
     "Watch for Radiant Screams when they arrive in Eclipse and prepare to answer the Worldsoul’s call.": "Restez à l’affût des cris radieux lorsqu’ils feront leur apparition dans Éclipse et préparez-vous à répondre à l’appel de l’Âme-monde.",
     "Watch four hours of eligible World of Warcraft content while Drops are active on any channel.": "Regardez 4 h de contenu de World of Warcraft éligible pendant que ces drops Twitch sont actifs sur n’importe quelle chaîne.",
+    "Watch now and be sure to tune in again in January for the next episode of the WoW: Forever Podcast": "Regardez dès maintenant et ne manquez pas le prochain épisode du podcast WoW: Forever en janvier.",
     "Watch now to bring class design into focus.": "Regardez dès maintenant pour tout savoir sur la conception des classes.",
     "Watch the WoW: Forever Podcast – Catching up on Classes": "Découvrez le podcast WoW: Forever – Le point sur les classes",
+    "Watch the WoW: Forever Podcast – Design Philosophy and More": "Découvrez le podcast WoW: Forever – Philosophie de conception et plus encore",
     "Watch the WoW: Forever Podcast – Get Ready for Raiding": "Découvrez le podcast WoW: Forever – Préparez-vous pour les raids",
     "Watch the WoW: Forever Podcast – The Lore Episode": "Découvrez le podcast WoW: Forever – L’histoire de l’univers",
     "Watch the WoW: Forever Podcast: All About Tech": "Découvrez le podcast WoW: Forever : tout sur la technologie",
@@ -6793,7 +6803,7 @@
     "“The Man in the Iron Chains\" can now be handed in to Mason Connery at the entrance to Alcaz Prison after being freed from his cell near the final boss of the dungeon.": "Correction d’un problème empêchant l’application de rendements décroissants lorsque les personnages-joueurs étourdissaient des créatures.",
     "“Vashj'ir: Call of Duty” will remain available to players who skipped directly to “Sea Legs”.": "« Vashj’ir : L’appel du devoir » sera toujours disponible pour les personnages-joueurs qui sont passés directement à « Le pied marin »."
   },
-  "pair_count": 5856,
+  "pair_count": 5859,
   "schema": 1,
   "source": "Official Blizzard World of Warcraft news",
   "sourceLanguage": "en-US",
@@ -12653,7 +12663,10 @@
     "The document box obtained from the quest \"More Valuable Than Gold\" now binds on pickup.": "24315281",
     "World of Warcraft: Forever Raids Now Live!": "24320506",
     "World of Warcraft: Forever invites adventurers to journey deeper into Azeroth, where familiar places hold new challenges and stories waiting to be discovered. Put your preparation, teamwork, and mastery of your classes to the test in three raids: Barrow Deeps, Hyjal Summit, and Onyxia’s Lair.": "24320506",
-    "“The Man in the Iron Chains\" can now be handed in to Mason Connery at the entrance to Alcaz Prison after being freed from his cell near the final boss of the dungeon.": "24315281"
+    "“The Man in the Iron Chains\" can now be handed in to Mason Connery at the entrance to Alcaz Prison after being freed from his cell near the final boss of the dungeon.": "24315281",
+    "Join WoW: Forever Podcast host Countdown To Classic along with Senior Game Designer Josh Greenfield, Lead Software Engineer Nora Mills, and Principal Game Designer Kris Zierhut as they tap into design philosophy and more.": "24315649",
+    "Watch now and be sure to tune in again in January for the next episode of the WoW: Forever Podcast": "24315649",
+    "Watch the WoW: Forever Podcast – Design Philosophy and More": "24315649"
   },
   "targetLanguage": "fr-FR"
 }
