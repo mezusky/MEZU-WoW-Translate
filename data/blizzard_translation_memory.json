@@ -943,10 +943,10 @@
       "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24317684"
     },
     "24315749": {
-      "accepted_pairs": 88,
+      "accepted_pairs": 97,
       "en_blocks": 76,
       "en_url": "https://worldofwarcraft.blizzard.com/en-us/news/24315749",
-      "fr_blocks": 71,
+      "fr_blocks": 77,
       "fr_url": "https://worldofwarcraft.blizzard.com/fr-fr/news/24315749"
     },
     "24320506": {
@@ -2173,6 +2173,7 @@
     "December 11, 2026": "11 décembre 2026",
     "December 15, 2026": "15 décembre 2026",
     "December 2, 2026": "2 décembre 2026",
+    "December 21, 2026": "21 décembre 2026",
     "December 4, 2026": "4 décembre 2026",
     "December 7, 2026": "7 décembre 2026",
     "December 8, 2026": "8 décembre 2026",
@@ -2959,6 +2960,8 @@
     "Fixed an issue where dispelled Ignite effects were increasing the damage done by future Ignites. Dispels from the Glyph of Polymorph and duels ending will also now clear the damage done.": "Correction d’un problème à cause duquel la dissipation des effets d’Enflammer augmentait les dégâts infligés par les prochains sorts Enflammer. Les dissipations conférées par le glyphe de métamorphose et à la fin d’un duel permettent désormais d’annuler les dégâts infligés.",
     "Fixed an issue where extending Fire Breath with Double-time could cause Life-Giver's Flame to stop healing.": "Correction d’un problème à cause duquel le fait de prolonger la durée de Souffle de feu avec Tempo doublé pouvait mettre fin aux soins conférés par Flamme du don de vie.",
     "Fixed an issue where faction-specific mounts were hidden from the Mount Journal on characters of the opposite faction.": "Correction d’un problème à cause duquel les montures exclusives à une faction n’étaient pas visibles dans le codex des montures des personnages de la faction opposée.",
+    "Fixed an issue where gear from boxes purchased from the Traveling Raven could not be converted at the Matrix Catalyst.": "Correction d’un problème à cause duquel l’équipement provenant des coffres achetés auprès du corbeau voyageur ne pouvait pas être converti au catalyseur de la matrice.",
+    "Fixed an issue where gear from boxes purchased from the Traveling Raven could not be converted at the Matrix Catalyst. Players can now convert previously affected gear.": "Correction d’un problème à cause duquel l’équipement provenant des coffres achetés auprès du corbeau voyageur ne pouvait pas être converti au catalyseur de la matrice. Les personnages-joueurs peuvent désormais convertir les pièces d’équipement précédemment concernées par ce problème.",
     "Fixed an issue where level 80 boosted characters were not properly learning their class and spec's Mastery abilities.": "Correction d’un problème à cause duquel les personnages ayant bénéficié d’un Sésame pour le niveau 80 n’apprenaient pas correctement les techniques de Maîtrise de leur classe et de leur spécialisation.",
     "Fixed an issue where multiple completions of a Timewalking dungeon would not count toward the associated Trading Post activity.": "Correction d’un problème à cause duquel le fait de terminer plusieurs donjons des Marcheurs du temps n’était pas comptabilisé pour l’activité associée au comptoir.",
     "Fixed an issue where players who faction-changed could not use the group finder for dungeons and scenarios.": "Correction d’un problème à cause duquel les personnages-joueurs qui avaient changé de faction ne pouvaient pas utiliser la Recherche de groupe pour les donjons et les scénarios.",
@@ -2988,6 +2991,7 @@
     "Fixed an issue where the denizens of Pyrewood Village would not spawn around Dawn and Dusk for periods of time. Probably nothing to worry about; the villagers seem fine and love howling at night.": "Suppression d’un mur invisible qui bloquait malencontreusement le toit de la base de l’Alliance au goulet des Chanteguerres. Ne regardez pas vers le bas !",
     "Fixed an issue where the final boss of the invasion was not properly randomizing between the three different types.": "Correction d’un problème à cause duquel la sélection aléatoire du boss final de l’invasion parmi les trois types différents ne s’effectuait pas correctement.",
     "Fixed an issue where the kill credit for a boss may not register if it was the second time the boss had to be defeated in the same Labyrinth run.": "Correction d’un problème à cause duquel le crédit de mort d’un boss n’était pas enregistré lors de la seconde défaite d’un même boss en une seule session de labyrinthe.",
+    "Fixed an issue where the listed number of Ducat's required for some items from the Traveling Raven didn't match the achievements value.": "Correction d’un problème à cause duquel le nombre de ducats indiqué pour certains objets proposés par le corbeau voyageur ne correspondait pas à la valeur du haut fait.",
     "Fixed an issue where the low noise variant of Frozen Orb was not being used inside raids and dungeons.": "Correction d’un problème à cause duquel la variante moins bruyante d’Orbe gelé n’était pas utilisée dans les raids et les donjons.",
     "Fixed an issue where the portals at the end of a tale would sometimes repeat the current tale or not appear properly.": "Correction d’un problème à cause duquel les portails à la fin d’un récit pouvaient parfois répéter le récit actuel ou ne pas apparaître correctement.",
     "Fixed an issue where the scaling of Inferno would become reduced when Rain of Fire affected more than 5 targets.": "Correction d’un problème à cause duquel l’échelle d’Inferno était réduite lorsque Pluie de feu affectait plus de 5 cibles.",
@@ -3499,6 +3503,7 @@
     "Hot Motocross Bunmover 4600 Mount (Front)": "Monture Motocross P’tit-pain Chô 4600 (avant)",
     "Hotfixes: December 11, 2026": "Correctifs : 11 décembre 2026",
     "Hotfixes: December 2, 2026": "Correctifs : 2 décembre 2026",
+    "Hotfixes: December 21, 2026": "Correctifs : 21 décembre 2026",
     "Hotfixes: July 22, 2024": "Correctifs : 22 juillet 2024",
     "Hotfixes: November 5, 2026": "Correctifs : 5 novembre 2026",
     "Hotfixes: November 6, 2026": "Correctifs : 6 novembre 2026",
@@ -4789,6 +4794,7 @@
     "Players can group, run dungeons, and raid with others who have chosen the same ruleset.": "Vous pourrez néanmoins vous associer à d’autres personnes ayant choisi le même ensemble de règles que vous pour partir en donjon ou en raid ou faire des activités de groupe.",
     "Players can no longer cleanse Cursed Energy in the “Fools and Curses” scenario.": "Les personnages-joueurs ne peuvent plus purifier l’énergie maudite dans le scénario « Maudits inconscients ».",
     "Players can now call for aid while mounted on the quest \"At the Source\".": "Les personnages-joueurs peuvent désormais appeler à l’aide lorsqu’ils sont sur une monture pendant la quête « À la source ».",
+    "Players can now convert previously affected gear.": "Les personnages-joueurs peuvent désormais convertir les pièces d’équipement précédemment concernées par ce problème.",
     "Players can now exit combat with the Shade of Seabreaker Skoloth.": "Les personnages-joueurs peuvent désormais mettre fin au combat contre l’ombre du brisemer Skoloth.",
     "Players can now speak to Kinduru in De Empire's Rest antechamber to leave the labyrinth while on the Kindo'jan scenario.": "Vous pouvez désormais parler à Kinduru dans l’antichambre du Repos de l’Empire pour quitter le labyrinthe durant le scénario de Kindo’jan.",
     "Players can only earn and spend these points in Hardcore.": "Vous ne pourrez obtenir et dépenser ces points qu’en mode Extrême.",
@@ -4851,6 +4857,7 @@
     "Poisons can now be applied to weapons at the same time as temporary enchantments like Weightstones and Sharpening Stones.": "Il est désormais possible d’appliquer des poisons sur les armes en même temps que des enchantements temporaires tels que les pierres de lest et les pierres à aiguiser.",
     "Poisons gain more charges and can be used alongside temporary weapon enchantments, while updates across Assassination, Combat, and Subtlety create stronger options for daggers, other weapon types, Finishing Moves, Bleeds, and combat tricks.": "Les poisons disposent désormais d’un plus grand nombre de charges et peuvent être utilisés en combinaison avec des enchantements d’armes temporaires, tandis que les modifications apportées aux spécialisations Assassinat, Combat et Finesse élargissent les possibilités offertes par les dagues, les autres types d’armes, les coups de grâce, les effets de saignement et les techniques utilisables en combat.",
     "Possibly due to “Demonic Deceptions”, the Owlbeasts of Winterspring have attended a guided meditation retreat, expanding their pineal glands.": "En raison de possibles « manigances démoniaques », les chouettards de Berceau-de-l’hiver ont participé à une retraite de méditation guidée, développant ainsi leur glande pinéale.",
+    "Potions will now convert to Alkahest after defeating the Storyteller instead of when players leave the story.": "Les potions seront désormais converties en alkahest après la défaite du Conteur, et non plus lorsque les personnages-joueurs quittent le récit.",
     "Power Infusion will now correctly persist when used on allies.": "L’effet d’Infusion de puissance persiste désormais correctement lorsqu’il est utilisé sur des cibles alliées.",
     "Power Word: Radiance healing increased by 10% in PvP combat.": "Soins prodigués par Mot de pouvoir : Radiance augmentés de 10 % en combat JcJ.",
     "Power in Light: (New row 1 talent.) Increased Smite and Penance damage done to targets afflicted with your Holy Fire.": "Pouvoir dans la Lumière : (nouveau talent de 1re ligne). Augmente les dégâts infligés par Châtiment et Pénitence aux cibles affectées par vos Flammes sacrées.",
@@ -7400,6 +7407,8 @@
     "Zul’jin and his lieutenants are holding several hostages in Zul’Aman.": "Zul’jin et ses sbires détiennent plusieurs otages à Zul’Aman.",
     "Zul’jin and his lieutenants are holding several hostages in Zul’Aman. As soon as you and your raid breach the gates, the Amani will begin preparing to execute them.": "Zul’jin et ses sbires détiennent plusieurs otages à Zul’Aman. Dès l’instant où vous et vos troupes franchirez les portes, les Amani se prépareront à les exécuter.",
     "Zyg-ee Bound Silver: 2000": "Zyg’ee Argent entrelacé : 2 000",
+    "[With weekly maintenance] Fixed an issue that sometimes caused decor to rotate when saving.": "[Après le redémarrage des royaumes] Correction d’un problème à cause duquel les éléments de décoration pivotaient parfois lors de l’enregistrement.",
+    "[With weekly maintenance] Nebulous Voidcaches obtained from the Traveling Raven can now be looted even when players have reached their weekly Nebulous Voidcore cap. Players who previously opened an affected cache will receive a new Warbound cache containing an uncapped Nebulous Voidcore, mailed to the first character they log into following the weekly reset. Any caches currently held by players will no longer count toward their weekly cap after the reset.": "[Après le redémarrage des royaumes] Les caches du Vide nébuleuses obtenues auprès du corbeau voyageur peuvent désormais être fouillées même si les personnages-joueurs ont atteint leur limite hebdomadaire de noyaux du Vide nébuleux. Les personnes ayant précédemment ouvert une cache concernée recevront une nouvelle cache de bataillon contenant un noyau du Vide nébuleux non comptabilisé dans la limite hebdomadaire. Celle-ci sera envoyée par courrier au premier personnage avec lequel elles se connecteront après la réinitialisation hebdomadaire. Les caches actuellement détenues par les personnages-joueurs ne seront plus comptabilisées dans leur limite hebdomadaire après la réinitialisation.",
     "© 2026 Azeroth Music and Omnica Music, divisions of Blizzard Entertainment, Inc.": "© 2026 Azeroth Music et Omnica Music, des divisions de Blizzard Entertainment, Inc.",
     "​Developers’ notes: We’re increasing Subtlety’s ability damage to compensate for the changes to Subtlety's Shadow damage modifiers and any occurrences where those modifiers were previously applying their effects more than once.": "Commentaires de l’équipe de développement : nous augmentons les dégâts des techniques de Finesse afin de compenser les changements apportés à ses modificateurs de dégâts d’ombre, ainsi que les cas où leurs effets s’appliquaient auparavant plusieurs fois.",
     "‘Tis the season of giving!": "Célébrez la période des fêtes !",
@@ -7424,7 +7433,7 @@
     "“The Man in the Iron Chains\" can now be handed in to Mason Connery at the entrance to Alcaz Prison after being freed from his cell near the final boss of the dungeon.": "Correction d’un problème empêchant l’application de rendements décroissants lorsque les personnages-joueurs étourdissaient des créatures.",
     "“Vashj'ir: Call of Duty” will remain available to players who skipped directly to “Sea Legs”.": "« Vashj’ir : L’appel du devoir » sera toujours disponible pour les personnages-joueurs qui sont passés directement à « Le pied marin »."
   },
-  "pair_count": 6374,
+  "pair_count": 6383,
   "schema": 1,
   "source": "Official Blizzard World of Warcraft news",
   "sourceLanguage": "en-US",
@@ -13802,7 +13811,16 @@
     "Shadowbound Storybook can no longer be ridden while indoors.": "24315749",
     "The Dreaming Festive Reindeer is no longer napping at impossible-to-reach altitudes and has returned to the ground.": "24315749",
     "Tilywth Added additional visual effects and UI highlights to Puck's Discordant Fire cast to highlight its importance.": "24315749",
-    "Whenever an extra life is expended, the reviving player will now receive four additional potions.": "24315749"
+    "Whenever an extra life is expended, the reviving player will now receive four additional potions.": "24315749",
+    "December 21, 2026": "24315749",
+    "Fixed an issue where gear from boxes purchased from the Traveling Raven could not be converted at the Matrix Catalyst.": "24315749",
+    "Fixed an issue where gear from boxes purchased from the Traveling Raven could not be converted at the Matrix Catalyst. Players can now convert previously affected gear.": "24315749",
+    "Fixed an issue where the listed number of Ducat's required for some items from the Traveling Raven didn't match the achievements value.": "24315749",
+    "Hotfixes: December 21, 2026": "24315749",
+    "Players can now convert previously affected gear.": "24315749",
+    "Potions will now convert to Alkahest after defeating the Storyteller instead of when players leave the story.": "24315749",
+    "[With weekly maintenance] Fixed an issue that sometimes caused decor to rotate when saving.": "24315749",
+    "[With weekly maintenance] Nebulous Voidcaches obtained from the Traveling Raven can now be looted even when players have reached their weekly Nebulous Voidcore cap. Players who previously opened an affected cache will receive a new Warbound cache containing an uncapped Nebulous Voidcore, mailed to the first character they log into following the weekly reset. Any caches currently held by players will no longer count toward their weekly cap after the reset.": "24315749"
   },
   "targetLanguage": "fr-FR"
 }
