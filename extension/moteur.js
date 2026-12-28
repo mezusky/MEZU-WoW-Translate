@@ -1,0 +1,184 @@
+/* Mezusky : traduction des guides WoW en français de joueur.
+   1. On découpe la page en phrases sans casser les liens (chaque lien devient une balise numérotée).
+   2. Les noms de sorts et d'objets viennent de Wowhead (noms officiels français).
+   3. Chrome traduit sur l'ordinateur, gratuitement. Rien n'est envoyé ailleurs.
+   4. Si le résultat est douteux (lien ou nombre perdu), on garde le texte d'origine. */
+(() => {
+  if (globalThis.MZT) return;
+  const X = globalThis.MZT_LEX, R = globalThis.MZT_REGLES;
+  const BLOC = 'ADDRESS,ARTICLE,ASIDE,BLOCKQUOTE,BR,CENTER,DD,DETAILS,DIV,DL,DT,FIGCAPTION,FIGURE,FOOTER,FORM,H1,H2,H3,H4,H5,H6,HEADER,HR,LI,MAIN,NAV,OL,P,PRE,SECTION,SUMMARY,TABLE,TBODY,TD,TFOOT,TH,THEAD,TR,UL';
+  const ESBLOC = new Set(BLOC.split(','));
+  const SAUTE = new Set('SCRIPT,STYLE,NOSCRIPT,TEXTAREA,INPUT,SELECT,CODE,PRE,IFRAME,CANVAS,VIDEO,AUDIO,OBJECT,EMBED,SVG,svg,INS,TEMPLATE'.split(','));
+  const SAUTE_SEL = '[translate=no],.notranslate,.mzt,[contenteditable=true],.user-name,.guide-author,.comment-header,.wowhead-tooltip,.tooltip,#ad,[class*=talent-calc],[class*=ad-container]';
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const net = (s) => s.replace(/[\u200b\ufeff]/g, '').replace(/\s+/g, ' ');
+  const lit = (t) => new RegExp('(?<![\\p{L}\\p{N}])(?:' + t.sort((a, b) => b.length - a.length).map(esc).join('|') + ')(?![\\p{L}\\p{N}])', 'gu');
+  const liti = (t) => new RegExp('(?<![\\p{L}\\p{N}])(?:' + t.sort((a, b) => b.length - a.length).map(esc).join('|') + ')(?![\\p{L}\\p{N}])', 'giu');
+
+  // ---------- noms officiels ----------
+  const SORTE = '(item|spell|quest|npc|achievement|zone|event|object|currency|mount|item-set|faction|skill|battle-pet)';
+  const entite = (a) => {
+    const w = a.getAttribute && (a.getAttribute('data-wowhead') || ''); const h = (a.href || '') + '';
+    const m = w.match(new RegExp('(?:^|&)' + SORTE + '=(\\d+)')) || (/wowhead\.com/.test(h) && h.match(new RegExp('[/?&]' + SORTE + '=(\\d+)')));
+    return m ? m[1] + '/' + m[2] : '';
+  };
+  const ENV = [[/^\/forever\//, 16], [/^\/tbc\//, 5], [/^\/wotlk\//, 8], [/^\/cata\//, 11], [/^\/mop-classic\//, 15], [/^\/classic\//, 4], [/^\/(ptr|ptr-2)\//, 2], [/^\/beta\//, 3]];
+  const envDe = (href) => { try { const u = new URL(href, location.href); const e = ENV.find(([r]) => r.test(u.pathname + '/')); if (e) return e[1]; } catch (e) { /* */ } return 1; };
+  const NOMS = new Map(); // clé « env/sorte/id » -> nom français
+  const DITS = new Map(); // nom anglais vu dans un lien -> nom français
+  let ENV_PAGE = 1;
+  const cle = (a) => { const k = entite(a); return k ? (envDe(a.href) === 1 ? ENV_PAGE : envDe(a.href)) + '/' + k : ''; };
+  async function chercheNoms(racine, stock) {
+    const L = [...racine.querySelectorAll('a')].map((a) => [a, cle(a)]).filter((x) => x[1]);
+    const faire = [...new Set(L.map((x) => x[1]))].filter((k) => !NOMS.has(k));
+    if (stock && faire.length) { const s = await stock.lire(faire.map((k) => 'n:' + k)); for (const k of faire) if (s['n:' + k]) NOMS.set(k, s['n:' + k]); }
+    const reste = faire.filter((k) => !NOMS.has(k)).slice(0, 400), neuf = {};
+    let i = 0; const un = async () => {
+      while (i < reste.length) {
+        const k = reste[i++], [e, s, id] = k.split('/');
+        try { const r = await fetch(`https://nether.wowhead.com/tooltip/${s}/${id}?dataEnv=${e}&locale=2`, { credentials: 'omit' }); const n = r.ok && (await r.json()).name; NOMS.set(k, n || ''); if (n) neuf['n:' + k] = n; } catch (err) { NOMS.set(k, ''); }
+      }
+    };
+    await Promise.all([un(), un(), un(), un(), un(), un()]);
+    if (stock && Object.keys(neuf).length) stock.garder(neuf);
+    for (const [a, k] of L) { const fr = NOMS.get(k), en = net(a.textContent).trim(); if (fr && en.length > 3 && /^[A-Z]/.test(en) && en.length < 60 && !DITS.has(en)) DITS.set(en, fr); }
+  }
+
+  // ---------- phrases ----------
+  const classes = Object.keys(X.classes), specs = Object.keys(X.specs);
+  const reDuo = new RegExp('\\b(' + specs.join('|') + ') (' + classes.join('|') + ')s?\\b', 'g');
+  const reClasse = new RegExp('\\b(' + classes.join('|') + ')(s?)\\b', 'g');
+  const pl = (m, s) => (s ? m.replace(/^(\S+)/, (x) => (/[sx]$/.test(x) ? x : x + 's')) : m);
+  const reJargon = liti(Object.keys(X.jargon)), reNoms = lit(Object.keys(X.noms)), reGarde = lit(R.GARDER.slice());
+  let reDits = null, nDits = 0;
+  const maj1 = (s, m) => (/^\p{Lu}/u.test(m) && s ? s[0].toUpperCase() + s.slice(1) : s);
+  const titre = (t) => { const k = net(t).trim().toLowerCase().replace(/\s*:$/, ''); const f = R.TITRES[k]; if (!f) return ''; const b = net(t).trim(); return (b === b.toUpperCase() && b.length > 3 && !/^(FAQ|PVP|PVE)$/.test(b) ? f.toUpperCase() : f) + (/:$/.test(b) ? '\u00a0:' : ''); };
+  function prepare(t, poser) {
+    if (DITS.size !== nDits) { nDits = DITS.size; reDits = lit([...DITS.keys()]); }
+    if (reDits) t = t.replace(reDits, (m) => poser(null, DITS.get(m)));
+    t = t.replace(reGarde, (m) => poser(null, m));
+    const hors = (f) => t.split(/(<a id=\d+>.*?<\/a>)/).map((p, i) => (i % 2 ? p : f(p))).join('');
+    t = hors((p) => {
+      for (const [r, b] of R.AVANT) p = p.replace(r, b);
+      return p.replace(reDuo, (m, s, c) => X.classes[c] + ' ' + X.specs[s]).replace(reClasse, (m, c, s) => pl(X.classes[c], s))
+        .replace(reNoms, (m) => X.noms[m]).replace(reJargon, (m) => maj1(X.jargon[m.toLowerCase()] || m, m));
+    });
+    return t;
+  }
+  const finit = (t) => { for (const [r, b] of R.APRES) t = t.replace(r, b); return t; };
+  const nombres = (s) => (s.replace(/<[^>]*>/g, ' ').replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').match(/\d+(?:[.,]\d+)?/g) || []).map((x) => x.replace(',', '.').replace(/\.0+$/, '')).sort().join(' ');
+  const dejaFr = (s) => { const f = (s.match(/(?<!\p{L})(le|la|les|des|une|est|sont|vous|votre|dans|avec|pour|que|qui|sur|et)(?!\p{L})/giu) || []).length, e = (s.match(/\b(the|and|you|your|with|for|that|is|are|of|to|in|on)\b/gi) || []).length; return f > 2 && f > e * 2; };
+
+  // découpe : suites d'éléments « en ligne » entre deux blocs
+  const enLigne = (n) => {
+    if (ESBLOC.has(n.tagName)) return false;
+    if (n.querySelector && n.querySelector(BLOC)) return false;
+    if (n.tagName === 'A' || n.tagName === 'B' || n.tagName === 'I' || n.tagName === 'EM' || n.tagName === 'STRONG') { const d = getComputedStyle(n).display; return d !== 'block' && d !== 'flex' && d !== 'grid'; }
+    return /^(inline|contents)$/.test(getComputedStyle(n).display);
+  };
+  const saute = (n) => SAUTE.has(n.tagName) || (n.matches && n.matches(SAUTE_SEL));
+  function morceaux(el, L = []) {
+    let cur = []; const fin = () => { if (cur.some((n) => !(n.nodeType === 1 && saute(n)) && /\p{L}{2}/u.test(n.textContent))) L.push(cur); cur = []; };
+    for (const n of [...el.childNodes]) {
+      if (n.nodeType === 3) cur.push(n);
+      else if (n.nodeType === 1) { if (saute(n)) { if (!/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(n.tagName)) fin(); continue; } if (enLigne(n)) cur.push(n); else { fin(); if (n.tagName !== 'BR') morceaux(n, L); } }
+    }
+    fin(); return L;
+  }
+
+  // ---------- traduction d'un morceau ----------
+  const FAIT = new WeakSet(), MEMO = new Map();
+  let TR = null; const bilan = { ok: 0, titre: 0, garde: 0, ratés: [] };
+  async function traduit(src) { if (MEMO.has(src)) return MEMO.get(src); const o = await TR.translate(src); MEMO.set(src, o); return o; }
+  const etiq = (s) => [...s.matchAll(/<a id=["']?(\d+)["']?>/gi)].map((m) => +m[1]).sort((a, b) => a - b).join();
+  const bon = (src, out) => etiq(src) === etiq(out) && (out.match(/<\/a>/gi) || []).length === (src.match(/<\/a>/g) || []).length && nombres(src) === nombres(out) && out.replace(/<[^>]*>/g, '').length > src.replace(/<[^>]*>/g, '').length * 0.45;
+  async function phrase(src) {
+    let out = await traduit(src); if (bon(src, out)) return out;
+    const P = src.split(/(?<=[.!?:;](?:<\/a>)?)\s+(?=(?:<a id=\d+>)?["“(]?[A-ZÀ-Ý0-9<])/); if (P.length < 2) return null;
+    // on ne coupe jamais au milieu d'une balise ouverte
+    const Q = []; let b = ''; for (const p of P) { b += (b ? ' ' : '') + p; if ((b.match(/<a /g) || []).length === (b.match(/<\/a>/g) || []).length) { Q.push(b); b = ''; } } if (b) Q.push(b);
+    const S = []; let n = 0; for (const p of Q) { const o = await traduit(p); if (bon(p, o)) { S.push(o); n++; } else S.push(p); }
+    return n ? S.join(' ') : null;
+  }
+  const poseNom = (el, nom) => { const w = document.createTreeWalker(el, 4); let x, g = null; while ((x = w.nextNode())) { if (/\S/.test(x.nodeValue) && (!g || x.nodeValue.length > g.nodeValue.length)) g = x; } if (g) { g.nodeValue = g.nodeValue.match(/^\s*/)[0] + nom + g.nodeValue.match(/\s*$/)[0]; FAIT.add(g); } };
+  const vu = {};
+  const reMots = lit(Object.keys(R.MOTS));
+  function texte(t) { // texte final, avec au plus deux explications par mot et par page
+    const f = document.createDocumentFragment(); let p = 0; const add = (s) => { if (s) { const n = document.createTextNode(s); FAIT.add(n); f.append(n); } };
+    if (MZT.mots) for (const m of t.matchAll(reMots)) { if ((vu[m[0]] = (vu[m[0]] || 0) + 1) > 2) continue; add(t.slice(p, m.index)); const s = document.createElement('span'); s.className = 'mzt-mot'; s.dataset.mzt = R.MOTS[m[0]]; s.tabIndex = 0; const n = document.createTextNode(m[0]); FAIT.add(n); s.append(n); f.append(s); p = m.index + m[0].length; }
+    add(t.slice(p)); return f;
+  }
+  async function morceau(run) {
+    const pleins = run.filter((n) => /\p{L}/u.test(n.textContent)); if (!pleins.length) return;
+    const brut = net(run.map((n) => n.textContent).join('')).trim();
+    const txts = []; for (const n of run) { if (n.nodeType === 3) txts.push(n); else { const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) txts.push(x); } }
+    if (txts.filter((x) => /\p{L}/u.test(x.nodeValue)).every((x) => FAIT.has(x)) || dejaFr(brut)) return;
+    // titres et petits boutons : dictionnaire exact
+    const seuls = txts.filter((x) => /\S/.test(x.nodeValue)); const T = seuls.length === 1 && titre(brut);
+    if (T) { const x = seuls[0]; x.nodeValue = x.nodeValue.match(/^\s*/)[0] + T + x.nodeValue.match(/\s*$/)[0]; FAIT.add(x); bilan.titre++; return; }
+    if (/^[\d\s.,:%+\-–/()xX]*$/.test(brut)) return;
+    const M = [], avant = [], apres = []; const pose = (el, t) => { M.push([el, t]); return `<a id=${M.length - 1}>${t}</a>`; };
+    const lire = (n) => {
+      if (n.nodeType === 3) return n.nodeValue.replace(/[<>]/g, ' '); if (n.nodeType !== 1) return '';
+      if (!/\S/.test(n.textContent) || saute(n)) return pose(n, '•');
+      const k = n.tagName === 'A' ? NOMS.get(cle(n)) : ''; if (k) return pose(n, k);
+      const i = M.length; M.push([n, null]); return `<a id=${i}>` + [...n.childNodes].map((c) => (c.nodeType === 1 && !/\S/.test(c.textContent) ? '' : lire(c))).join('') + '</a>';
+    };
+    // éléments sans texte (icônes) au début et à la fin : on n'y touche pas
+    const corps = run.slice(); while (corps.length && !/\S/.test(corps[0].textContent)) avant.push(corps.shift()); while (corps.length && !/\S/.test(corps[corps.length - 1].textContent)) apres.unshift(corps.pop());
+    let s = net(corps.map(lire).join('')); const d = s.match(/^\s*/)[0], q = s.match(/\s*$/)[0]; s = s.trim();
+    // le texte entre les balises passe par le dictionnaire de joueur
+    s = s.split(/(<\/?a[^>]*>)/).map((p, i) => (i % 2 ? p : p)).join('');
+    const T2 = s.split(/(<a id=\d+>|<\/a>)/); let prof = []; for (let i = 0; i < T2.length; i++) { const p = T2[i]; const o = p.match(/^<a id=(\d+)>$/); if (o) prof.push(+o[1]); else if (p === '</a>') prof.pop(); else if (p && !(prof.length && M[prof[prof.length - 1]][1] !== null)) T2[i] = prepare(p, pose); }
+    s = T2.join('');
+    const seulNom = /^<a id=(\d+)>[^<]*<\/a>$/.exec(s); let out;
+    if (seulNom && M[seulNom[1]][1] !== null) out = s;
+    else if (!/[A-Za-z]{2}/.test(s.replace(/<a id=\d+>[^<]*<\/a>/g, ''))) out = s;
+    else { out = await phrase(s).catch(() => null); }
+    if (!out) { // on garde l'anglais, mais avec les vrais noms français
+      bilan.garde++; if (bilan.ratés.length < 40) bilan.ratés.push(s.slice(0, 140)); for (const n of corps) if (n.nodeType === 1) for (const a of [n, ...n.querySelectorAll('a')]) { const k = a.tagName === 'A' && NOMS.get(cle(a)); if (k) poseNom(a, k); } txts.forEach((x) => FAIT.add(x)); return;
+    }
+    // reconstruction
+    if (!run[0].parentNode) return;
+    const racine = document.createDocumentFragment(), pile = [racine]; let c = 0; const re = /<a id=["']?(\d+)["']?>|<\/a>/gi; const parts = []; let m; while ((m = re.exec(out))) { parts.push(out.slice(c, m.index), m[0], m[1]); c = m.index + m[0].length; } parts.push(out.slice(c));
+    // les textes passent par les retouches, en gardant les espaces du bord
+    const ret = (t) => { const a = t.match(/^\s*/)[0] ? ' ' : '', z = t.length > 1 && /\s$/.test(t) ? ' ' : ''; const b = finit(t.trim()); return /\S/.test(b) ? (/^[\u00a0]?[.,;:!?]/.test(b) && !/^[\u00a0]/.test(b) ? '' : a) + b + z : (t ? ' ' : ''); };
+    const icones = new Map(); for (const [el] of M) if (el && !NOMS.get(cle(el))) icones.set(el, [...el.childNodes].filter((x) => x.nodeType === 1 && !/\S/.test(x.textContent)));
+    const marque = document.createComment('mzt'); corps[0].before(marque); corps.forEach((n) => n.remove());
+    let saut = null;
+    for (let i = 0; i < parts.length; i += 3) {
+      if (saut === null && parts[i]) pile[pile.length - 1].append(texte(ret(parts[i])));
+      const b = parts[i + 1]; if (!b) continue;
+      if (b === '</a>' || b === '</A>') { if (saut !== null && --saut === 0) saut = null; else if (saut === null && pile.length > 1) pile.pop(); continue; }
+      const [el, t] = M[+parts[i + 2]]; if (saut !== null) { saut++; continue; }
+      if (!el) { const n = document.createTextNode(t); FAIT.add(n); pile[pile.length - 1].append(n); saut = 1; } else if (t !== null) { if (t !== '•') { poseNom(el, t); fr(el); } pile[pile.length - 1].append(el); saut = 1; } else { el.replaceChildren(...(icones.get(el) || [])); pile[pile.length - 1].append(el); pile.push(el); }
+    }
+    if (d) racine.prepend(' '); if (q) racine.append(' ');
+    // majuscule au début
+    const w = document.createTreeWalker(racine, 4); let x; while ((x = w.nextNode())) if (/\S/.test(x.nodeValue)) { if (/^[A-Z"“(]/.test(brut)) { const y = x.nodeValue.replace(/^(\s*["“(«]?\s*)(\p{Ll})/u, (m0, a, b) => a + b.toUpperCase()); if (y !== x.nodeValue) x.nodeValue = y; } break; }
+    marque.replaceWith(racine); bilan.ok++;
+  }
+  // les infobulles Wowhead passent en français
+  const fr = (a) => { if (a.tagName !== 'A') return; const w = a.getAttribute('data-wowhead') || ''; if (!/domain=/.test(w)) a.setAttribute('data-wowhead', (w ? w + '&' : '') + 'domain=' + (envDe(a.href) === 16 || ENV_PAGE === 16 ? 'fr.forever' : 'fr')); };
+
+  // ---------- page ----------
+  const RACINES = ['#main-contents', '#guide-body', '.page_content', '#content', 'main', 'article', 'body'];
+  const racine = () => { for (const s of RACINES) { const e = document.querySelector(s); if (e && e.textContent.length > 300) return e; } return document.body; };
+  async function passe(el, stock) {
+    await chercheNoms(el, stock);
+    const L = morceaux(el); const h = innerHeight; const y = (r) => { const n = r.find((k) => k.nodeType === 1) || r[0].parentElement; const b = n.getBoundingClientRect(); return b.width ? (b.bottom < 0 ? 5e5 - b.bottom : b.top) : 9e5; };
+    const T = L.map((r) => [y(r), r]).sort((a, b) => a[0] - b[0]); let i = 0;
+    for (const [, r] of T) { try { await morceau(r); } catch (e) { bilan.ratés.push('! ' + e.message); } if (++i % 12 === 0) { MZT.etat && MZT.etat(i / T.length); await new Promise((k) => setTimeout(k)); } }
+  }
+  let obs = null, attente = null, neufs = new Set(), travail = Promise.resolve();
+  const MZT = globalThis.MZT = {
+    mots: true, bilan, NOMS, DITS, etat: null,
+    async prete() { return !('Translator' in self) ? 'absent' : Translator.availability({ sourceLanguage: 'en', targetLanguage: 'fr' }); },
+    async lance({ stock = null, suivi = null } = {}) {
+      TR = TR || await Translator.create({ sourceLanguage: 'en', targetLanguage: 'fr', monitor(m) { m.addEventListener('downloadprogress', (e) => suivi && suivi(e.loaded)); } });
+      ENV_PAGE = envDe(location.href); const el = racine(); travail = travail.then(() => passe(el, stock)); await travail;
+      if (!obs) { obs = new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && !saute(n) && !n.closest('.mzt') && /\p{L}{3}/u.test(n.textContent)) neufs.add(n); if (neufs.size) { clearTimeout(attente); attente = setTimeout(() => { const A = [...neufs].filter((n) => n.isConnected); neufs.clear(); const B = A.filter((n) => !A.some((k) => k !== n && k.contains(n))); travail = travail.then(async () => { for (const n of B) await passe(enLigne(n) && n.parentElement ? n.parentElement : n, stock); }); }, 500); } }); obs.observe(el, { childList: true, subtree: true }); }
+      return bilan;
+    }
+  };
+})();
