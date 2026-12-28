@@ -267,7 +267,7 @@
     let T = L.map((r) => [y(r), r]).sort((a, b) => a[0] - b[0]), i = 0, haut = scrollY; const total = T.length;
     while (T.length) { const r = T.shift()[1]; if (Math.abs(scrollY - haut) > h / 2) { haut = scrollY; T = T.map((k) => [y(k[1]), k[1]]).sort((a, b) => a[0] - b[0]); } try { await morceau(r); } catch (e) { bilan.ratés.push('! ' + e.message); } if (++i % 12 === 0) { MZT.etat && MZT.etat(i / total); await new Promise((k) => setTimeout(k)); } }
   }
-  let obs = null, attente = null, neufs = new Set(), travail = Promise.resolve();
+  let obs = null, attente = null, neufs = new Set(), travail = Promise.resolve(), suite = Promise.resolve();
   const MZT = globalThis.MZT = {
     mots: true, bilan, NOMS, DITS, etat: null,
     // la phrase sélectionnée : son anglais d'origine et ce qu'on affiche
@@ -279,8 +279,17 @@
     async prete() { return !('Translator' in self) ? 'absent' : Translator.availability({ sourceLanguage: 'en', targetLanguage: 'fr' }); },
     async lance({ stock = null, suivi = null } = {}) {
       TR = TR || await Translator.create({ sourceLanguage: 'en', targetLanguage: 'fr', monitor(m) { m.addEventListener('downloadprogress', (e) => suivi && suivi(e.loaded)); } });
-      ENV_PAGE = envPage(); spePage(); const el = racine(); if (stock && !APPRIS.lu) { APPRIS.lu = 1; const a = await stock.lire(['d:v', 'd:r']); Object.assign(APPRIS.v, a['d:v']); Object.assign(APPRIS.r, a['d:r']); } travail = travail.then(() => passe(el, stock)); await travail;
-      if (!obs) { obs = new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && !saute(n) && !n.closest('.mzt') && /\p{L}{3}/u.test(n.textContent)) neufs.add(n); if (neufs.size) { clearTimeout(attente); attente = setTimeout(() => { const A = [...neufs].filter((n) => n.isConnected); neufs.clear(); const B = A.filter((n) => !A.some((k) => k !== n && k.contains(n))); travail = travail.then(async () => { for (const n of B) await passe(enLigne(n) && n.parentElement ? n.parentElement : n, stock); }); }, 500); } }); obs.observe(WH ? el : document.body, { childList: true, subtree: true }); }
+      ENV_PAGE = envPage(); spePage(); const el = racine();
+      if (stock && !APPRIS.lu) { APPRIS.lu = 1; const a = await stock.lire(['d:v', 'd:r']); Object.assign(APPRIS.v, a['d:v']); Object.assign(APPRIS.r, a['d:r']); }
+      if (!obs) { // les morceaux que le site ajoute ou remet en anglais sont repris tout de suite, sans attendre la fin de la page
+        const aFaire = (n) => { const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) if (/\p{L}{2}/u.test(x.nodeValue) && !FAIT.has(x)) return true; return false; };
+        obs = new MutationObserver((ms) => {
+          for (const m of ms) for (const k of m.addedNodes) { const n = k.nodeType === 3 ? k.parentElement : k; if (n && n.nodeType === 1 && n.isConnected && !saute(n) && !n.closest('.mzt') && aFaire(n)) neufs.add(n); }
+          if (neufs.size && !attente) attente = setTimeout(() => { attente = null; const A = [...neufs].filter((n) => n.isConnected); neufs.clear(); const B = A.filter((n) => !A.some((k) => k !== n && k.contains(n))); suite = suite.then(async () => { for (const n of B) if (n.isConnected) await passe(enLigne(n) && n.parentElement ? n.parentElement : n, stock); }).catch(() => {}); }, 300);
+        });
+        obs.observe(WH ? el : document.body, { childList: true, subtree: true });
+      }
+      travail = travail.then(() => passe(el, stock)); await travail;
       return bilan;
     }
   };
