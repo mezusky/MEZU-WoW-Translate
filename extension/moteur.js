@@ -53,7 +53,7 @@
   const reJargon = liti(Object.keys(X.jargon)), reNoms = lit(Object.keys(X.noms)), reGarde = lit(R.GARDER.slice());
   let reDits = null, nDits = 0;
   const maj1 = (s, m) => (/^\p{Lu}/u.test(m) && s ? s[0].toUpperCase() + s.slice(1) : s);
-  const titre = (t) => { const k = net(t).trim().toLowerCase().replace(/\s*:$/, ''); const f = R.TITRES[k] || titreClasse(t); if (!f) return ''; const b = net(t).trim(); return (b === b.toUpperCase() && b.length > 3 && !/^(FAQ|PVP|PVE)$/.test(b) ? f.toUpperCase() : f) + (/:$/.test(b) ? '\u00a0:' : ''); };
+  const titre = (t) => { const k = net(t).trim().toLowerCase().replace(/\s*:$/, ''); let f = R.TITRES[k] || titreClasse(t); if (!f) { const p = net(t).trim().match(/^(.{3,40}?)\s*([(–—:-].{2,60})$/); const g = p && R.TITRES[p[1].toLowerCase().trim()]; if (g) { let q = p[2]; for (const [en, fr] of DITS) q = q.split(en).join(fr); if (/^[(]/.test(q) || !/ (the|and|of|to|for|in) /i.test(q)) f = g + ' ' + q; } } if (!f) return ''; const b = net(t).trim(); return (b === b.toUpperCase() && b.length > 3 && !/^(FAQ|PVP|PVE)$/.test(b) ? f.toUpperCase() : f) + (/:$/.test(b) ? '\u00a0:' : ''); };
   const DU = (c) => (/^[ÉEAIOUH]/.test(c) ? 'de l’' : 'du ') + c;
   const reTD = new RegExp('^(best |the best )?(?:wow:? ?)?(?:forever )?(' + specs.join('|') + ') (' + classes.join('|') + ')s?\\b[ :\\-–—]*(.*)$', 'i');
   const reTF = new RegExp('^(best |the best )?(.{3,40}?) for (?:a |the )?(' + specs.join('|') + ') (' + classes.join('|') + ')s?\\b(?: (?:dps|tanks?|healers?|healing))?(.*)$', 'i');
@@ -133,7 +133,8 @@
     if (n > 2.5 && /[;,–—]| - /.test(q)) { // phrase longue mal partie : on la coupe en deux
       const c = q.split(/(?<=[;,–—]|\s-)\s+(?=(?:and|but|or|which|so|then|because|while|if|when|with|as|to|you|it|this|use)\b)/i); if (c.length > 1 && c.every((x) => (x.match(/<a /g) || []).length === (x.match(/<\/a>/g) || []).length)) { const o = []; for (const x of c) { const y = await traduit(x); o.push(bon(x, y) ? y.replace(/^\p{Lu}(?=\p{Ll})/u, (z) => (o.length ? z.toLowerCase() : z)).replace(/[.]$/, (z) => (x.endsWith('.') ? z : '')) : x); } const C = o.join(' '), k = note(q, C, M, p); if (k < n) { best = C; n = k; } }
     }
-    if (n >= 6) { const st = []; const z = p.replace(/<a id=(\d+)>|<\/a>/g, (m, i) => { if (i === undefined) return st.pop() ? '' : m; const f = M[i][0] && M[i][1] === null && !M[i][0].matches('a') && !M[i][0].querySelector('img,svg'); st.push(f); return f ? '' : m; }); if (z !== p) { const o = await traduit(z), k = note(z, o, M); if (k < n) { best = o; n = k; } } }
+    if (n >= 6) { const st = []; const z = p.replace(/<a id=(\d+)>|<\/a>/g, (m, i) => { if (i === undefined) return st.pop() ? '' : m; const f = M[i][0] && M[i][1] === null && !M[i][0].matches('a') && !M[i][0].querySelector('img,svg'); st.push(f); return f ? '' : m; }); if (z !== p) { const o = await traduit(z), k = note(z, o, M); if (k < n) { best = o; n = k; } }
+      if (n >= 6) { const N = {}; const y = z.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, i, x) => { N[i] = x; return 'Zq' + i; }); if (!/</.test(y)) { const o = (await traduit(y)).replace(/zq\s?(\d+)/gi, (m, i) => (N[i] === undefined ? m : `<a id=${i}>${N[i]}</a>`)), k = note(z, o, M); if (k < n) { best = o; n = k; } } } }
     return n < 6 ? best : null;
   }
   async function phrase(src, M) {
@@ -180,6 +181,7 @@
     if (!out) { // on garde l'anglais, mais avec les vrais noms français
       bilan.garde++; for (const n of corps) if (n.nodeType === 1) for (const a of [n, ...n.querySelectorAll('a')]) { const k = a.tagName === 'A' && NOMS.get(cle(a)); if (k) poseNom(a, k); } txts.forEach((x) => FAIT.add(x)); return;
     }
+    out = out.replace(/(\p{L})\.\s*(<a id=["']?\d+["']?>[^<]{2,40}<\/a>)\s*\.\s*$/u, '$1 $2.');
     // les mots posés (sans lien) rentrent dans le texte, avec les bonnes élisions
     out = out.replace(/<a id=["']?(\d+)["']?>[^<]*<\/a>/gi, (m, i) => (M[i][0] ? m : '\u2060' + M[i][1] + '\u2061')).replace(/(\p{L})\. \u2060([^\u2061]*)\u2061\s*\./gu, '$1 \u2060$2\u2061.')
       .replace(/\u2061(?=[\p{L}\d(])/gu, '\u2061 ').replace(/([\p{L}\d,])\u2060/gu, '$1 \u2060')
