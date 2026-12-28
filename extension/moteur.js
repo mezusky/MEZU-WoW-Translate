@@ -41,8 +41,8 @@
     };
     await Promise.all([un(), un(), un(), un(), un(), un()]);
     if (stock && Object.keys(neuf).length) stock.garder(neuf);
-    for (const [en, f] of [...DITS]) { const m = en.match(/^Seal of (?:the )?(Command|Righteousness|Crusader)$/); if (m && !DITS.has(m[1])) DITS.set(m[1], f); }
     for (const [a, k] of L) { const fr = NOMS.get(k), en = net(a.textContent).trim(); if (fr && en.length > 3 && /^[A-Z]/.test(en) && en.length < 60 && !DITS.has(en)) DITS.set(en, fr); }
+    for (const [en, f] of [...DITS]) { const m = en.match(/^Seal of (?:the )?(Command|Righteousness|Crusader)$/); if (m && !DITS.has(m[1])) DITS.set(m[1], f); }
   }
 
   // ---------- phrases ----------
@@ -56,21 +56,24 @@
   const titre = (t) => { const k = net(t).trim().toLowerCase().replace(/\s*:$/, ''); const f = R.TITRES[k] || titreClasse(t); if (!f) return ''; const b = net(t).trim(); return (b === b.toUpperCase() && b.length > 3 && !/^(FAQ|PVP|PVE)$/.test(b) ? f.toUpperCase() : f) + (/:$/.test(b) ? '\u00a0:' : ''); };
   const DU = (c) => (/^[ÉEAIOUH]/.test(c) ? 'de l’' : 'du ') + c;
   const reTD = new RegExp('^(best |the best )?(?:wow:? ?)?(?:forever )?(' + specs.join('|') + ') (' + classes.join('|') + ')s?\\b[ :\\-–—]*(.*)$', 'i');
+  const reTF = new RegExp('^(best |the best )?(.{3,40}?) for (?:a |the )?(' + specs.join('|') + ') (' + classes.join('|') + ')s?\\b(?: (?:dps|tanks?|healers?|healing))?(.*)$', 'i');
   const casse = (o, k) => Object.keys(o).find((x) => x.toLowerCase() === k.toLowerCase());
   // titres du genre « Best Affliction Warlock AoE Rotation in Midnight Season 2 »
   function titreClasse(t) {
-    const m = net(t).trim().match(reTD); if (!m) return ''; let r = m[4].trim(), fin = '';
+    let q = net(t).trim().replace(/^all (?:the )?/i, ''); const v = q.match(reTF); if (v) q = v[3] + ' ' + v[4] + ' ' + v[2] + ' ' + v[5];
+    const m = q.match(reTD); if (!m) return ''; let r = m[4].trim(), fin = '';
     r = r.replace(/[\s\-–—]*(?:in |for |on )?(?:wow:? ?)?(midnight|forever|classic|the war within)?\s*(?:season (\d+))?\s*(?:\(?patch ([\d.]+)\)?)?$/i, (z, e, n, p) => { if (e) fin = ' dans ' + e[0].toUpperCase() + e.slice(1).toLowerCase(); if (n) fin += (e ? ', ' : ' en ') + 'saison ' + n; if (p) fin += ' (' + p + ')'; return ''; }).trim();
-    const g = /\bguides?$/i.test(r); r = r.replace(/\s*guides?$/i, '').replace(/^for\s+/i, '').trim(); const duo = DU(X.classes[casse(X.classes, m[3])]) + ' ' + X.specs[casse(X.specs, m[2])];
+    const g = /\bguides?$/i.test(r); r = r.replace(/\s*guides?$/i, '').replace(/^for\s+/i, '').replace(/^(?:dps|pve|tank|healer|healing)\s+(?=\S)/i, '').replace(/^(?:dps|pve)\s+(?=\S)/i, '').trim(); const duo = DU(X.classes[casse(X.classes, m[3])]) + ' ' + X.specs[casse(X.specs, m[2])];
     if (!r) return (g ? 'Guide ' : '') + (g ? duo : duo.replace(/^du |^de l’/, '')) + fin;
     const k = R.TITRES[r.toLowerCase()] || (g && R.TITRES[r.toLowerCase() + ' guide']); return k ? (g ? 'Guide\u00a0: ' + k[0].toLowerCase() + k.slice(1) : k) + ' ' + duo + fin : '';
   }
   let SPE = null; // la spé du guide, quand elle est citée seule (« Retribution » -> Vindicte)
   function spePage() { const m = (document.title + ' ' + location.pathname.replace(/[-/]/g, ' ')).match(new RegExp('\\b(' + specs.join('|') + ')\\b(?=.*\\b(' + classes.join('|') + ')\\b)|\\b(' + classes.join('|') + ')\\b.*?\\b(' + specs.join('|') + ')\\b', 'i')); if (!m) return; const s = casse(X.specs, m[1] || m[4]); if (X.specs[s] === s) return; const c = { Retribution: 'Retribution|Ret', Restoration: 'Restoration|Resto', Protection: 'Protection|Prot' }[s] || s; SPE = [new RegExp('\\b(?:' + c + ')\\b(?! (?:Aura|Shock|Light|Strike|Power|damage|spell|Wrath|Nova))', 'g'), '⟦' + X.specs[s] + '⟧']; }
   function prepare(t, poser) {
+    for (const [r, b] of R.DEBUT) t = t.replace(r, b);
     if (DITS.size !== nDits) { nDits = DITS.size; reDits = lit([...DITS.keys()]); }
-    if (reDits) t = t.replace(reDits, (m) => poser(null, DITS.get(m)));
-    t = t.replace(reGarde, (m) => poser(null, m));
+    if (reDits) t = t.replace(reDits, (m) => poser(null, DITS.get(m), 1));
+    t = t.replace(reGarde, (m) => poser(null, m, 1));
     const hors = (f) => t.split(/(<a id=\d+>.*?<\/a>)/).map((p, i) => (i % 2 ? p : f(p))).join('');
     t = hors((p) => {
       for (const [r, b] of R.AVANT) p = p.replace(r, b);
@@ -82,10 +85,12 @@
       for (const [r, b] of R.POSES) p = p.replace(r, b);
       return p;
     });
-    return t.replace(/⟦([^⟧]*)⟧/g, (m, x) => poser(null, x));
+    return t.replace(/⟦([^⟧]*)⟧/g, (m, x) => poser(null, x, /^(?:Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier|Évocateur)s? /.test(x)));
   }
   const finit = (t) => { for (const [r, b] of R.APRES) t = t.replace(r, b); return t; };
   const nombres = (s) => (s.replace(/<[^>]*>/g, ' ').replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').match(/\d+(?:[.,]\d+)?/g) || []).map((x) => x.replace(',', '.').replace(/\.0+$/, '')).sort().join(' ');
+  const LETTRES = { 1: /(?<!\p{L})une?(?!\p{L})/iu, 2: /deux/i, 3: /trois/i, 4: /quatre/i, 5: /cinq/i, 6: /six/i, 8: /huit/i, 10: /dix/i };
+  const memesNombres = (a, b) => { const A = nombres(a).split(' ').filter(Boolean), B = nombres(b).split(' ').filter(Boolean); for (const n of A) { const i = B.indexOf(n); if (i >= 0) B.splice(i, 1); else if (!(LETTRES[n] && LETTRES[n].test(b))) return false; } return !B.length || /\b(one|two|three|four|five|six|eight|ten|hundred|second|first|half)\b/i.test(a); };
   const dejaFr = (s) => { const f = (s.match(/(?<!\p{L})(le|la|les|des|une|est|sont|vous|votre|dans|avec|pour|que|qui|sur|et)(?!\p{L})/giu) || []).length, e = (s.match(/\b(the|and|you|your|with|for|that|is|are|of|to|in|on)\b/gi) || []).length; return f > 2 && f > e * 2; };
 
   // découpe : suites d'éléments « en ligne » entre deux blocs
@@ -110,9 +115,9 @@
   let TR = null; const bilan = { ok: 0, titre: 0, garde: 0, ratés: [] };
   async function traduit(src) { if (MEMO.has(src)) return MEMO.get(src); const o = await TR.translate(src); MEMO.set(src, o); return o; }
   const etiq = (s) => [...s.matchAll(/<a id=["']?(\d+)["']?>/gi)].map((m) => +m[1]).sort((a, b) => a - b).join();
-  const bon = (src, out) => etiq(src) === etiq(out) && (out.match(/<\/a>/gi) || []).length === (src.match(/<\/a>/g) || []).length && nombres(src) === nombres(out) && out.replace(/<[^>]*>/g, '').length > src.replace(/<[^>]*>/g, '').length * 0.45;
+  const bon = (src, out) => etiq(src) === etiq(out) && (out.match(/<\/a>/gi) || []).length === (src.match(/<\/a>/g) || []).length && memesNombres(src, out) && out.replace(/<[^>]*>/g, '').length > src.replace(/<[^>]*>/g, '').length * 0.45;
   // Deux façons de traduire chaque phrase, on garde la meilleure.
-  const plat = (s, M) => s.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, i, x) => (M[i][0] ? m : x[0].toUpperCase() + x.slice(1)));
+  const plat = (s, M) => s.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, i, x) => (M[i][0] || M[i][2] ? m : x[0].toUpperCase() + x.slice(1)));
   const nu = (s) => s.replace(/<[^>]*>/g, '');
   const reste = (s) => (nu(s).match(/\b(the|and|your|you|with|for|that|this|which|are|is|will|have|has|when|while|should|from|into|more|than|be|of|to|it|as|by|deals?|use|cast)\b/gi) || []).length;
   function note(src, out, M, brut) {
@@ -128,6 +133,7 @@
     if (n > 2.5 && /[;,–—]| - /.test(q)) { // phrase longue mal partie : on la coupe en deux
       const c = q.split(/(?<=[;,–—]|\s-)\s+(?=(?:and|but|or|which|so|then|because|while|if|when|with|as|to|you|it|this|use)\b)/i); if (c.length > 1 && c.every((x) => (x.match(/<a /g) || []).length === (x.match(/<\/a>/g) || []).length)) { const o = []; for (const x of c) { const y = await traduit(x); o.push(bon(x, y) ? y.replace(/^\p{Lu}(?=\p{Ll})/u, (z) => (o.length ? z.toLowerCase() : z)).replace(/[.]$/, (z) => (x.endsWith('.') ? z : '')) : x); } const C = o.join(' '), k = note(q, C, M, p); if (k < n) { best = C; n = k; } }
     }
+    if (n >= 6) { const st = []; const z = p.replace(/<a id=(\d+)>|<\/a>/g, (m, i) => { if (i === undefined) return st.pop() ? '' : m; const f = M[i][0] && M[i][1] === null && !M[i][0].matches('a') && !M[i][0].querySelector('img,svg'); st.push(f); return f ? '' : m; }); if (z !== p) { const o = await traduit(z), k = note(z, o, M); if (k < n) { best = o; n = k; } } }
     return n < 6 ? best : null;
   }
   async function phrase(src, M) {
@@ -153,7 +159,7 @@
     const seuls = txts.filter((x) => /\S/.test(x.nodeValue)); const T = seuls.length === 1 && titre(brut);
     if (T) { const x = seuls[0]; x.nodeValue = x.nodeValue.match(/^\s*/)[0] + T + x.nodeValue.match(/\s*$/)[0]; FAIT.add(x); bilan.titre++; return; }
     if (/^[\d\s.,:%+\-–/()xX]*$/.test(brut)) return;
-    const M = [], avant = [], apres = []; const pose = (el, t) => { M.push([el, t]); return `<a id=${M.length - 1}>${t}</a>`; };
+    const M = [], avant = [], apres = []; const pose = (el, t, g) => { M.push([el, t, g]); return `<a id=${M.length - 1}>${t}</a>`; };
     const lire = (n) => {
       if (n.nodeType === 3) return n.nodeValue.replace(/[<>]/g, ' '); if (n.nodeType !== 1) return '';
       if (!/\S/.test(n.textContent) || saute(n)) return pose(n, '•');
@@ -175,7 +181,7 @@
       bilan.garde++; for (const n of corps) if (n.nodeType === 1) for (const a of [n, ...n.querySelectorAll('a')]) { const k = a.tagName === 'A' && NOMS.get(cle(a)); if (k) poseNom(a, k); } txts.forEach((x) => FAIT.add(x)); return;
     }
     // les mots posés (sans lien) rentrent dans le texte, avec les bonnes élisions
-    out = out.replace(/<a id=["']?(\d+)["']?>[^<]*<\/a>/gi, (m, i) => (M[i][0] ? m : '\u2060' + M[i][1] + '\u2061'))
+    out = out.replace(/<a id=["']?(\d+)["']?>[^<]*<\/a>/gi, (m, i) => (M[i][0] ? m : '\u2060' + M[i][1] + '\u2061')).replace(/(\p{L})\. \u2060([^\u2061]*)\u2061\s*\./gu, '$1 \u2060$2\u2061.')
       .replace(/\u2061(?=[\p{L}\d(])/gu, '\u2061 ').replace(/([\p{L}\d,])\u2060/gu, '$1 \u2060')
       .replace(/(^|[\s(])(le|la|de|que|ne|se) \u2060(?=[aeiouyàâéèêîôûAEIOUYÀÂÉÈÊÎÔÛ])/gi, (m, p, q) => p + q.slice(0, -1) + '’')
       .replace(/(^|[\s(])(l|d|qu)['’] ?\u2060(?=[^aeiouyàâéèêîôûAEIOUYÀÂÉÈÊÎÔÛ])/gi, (m, p, q) => p + ({ l: 'le', L: 'Le', d: 'de', D: 'De', qu: 'que', Qu: 'Que' }[q] || q) + ' ')
