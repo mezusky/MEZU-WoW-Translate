@@ -15,6 +15,8 @@
     montre('Traduction en cours…'); MZT.etat = (p) => montre(`Traduction… ${Math.round(p * 100)} %`);
     try { await MZT.lance({ stock, suivi: (p) => montre(`Préparation du français… ${Math.round(p * 100)} %`) }); MZT.etat = null; montre('Traduit par Mezusky', 'Voir en anglais', () => recharge(true)); } catch (e) { MZT.etat = null; montre('', 'Traduire en français', va); }
   }
+  // sites qui changent de page sans se recharger
+  let ici = location.pathname; setInterval(() => { if (location.pathname !== ici) { ici = location.pathname; if (/en anglais/.test(k.textContent)) setTimeout(va, 900); } }, 700);
   if (anglais) montre('', 'Voir en français', () => recharge(false)); else if (dit === 'available' && tradAuto) va(); else montre('', 'Traduire en français', va);
 
   // explications au survol, au clavier et au doigt

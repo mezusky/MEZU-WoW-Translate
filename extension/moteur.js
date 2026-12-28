@@ -27,6 +27,21 @@
   const NOMS = new Map(); // clé « env/sorte/id » -> nom français
   const DITS = new Map(); // nom anglais vu dans un lien -> nom français
   let ENV_PAGE = 1;
+  // ailleurs que sur Wowhead, les liens ne disent pas toujours quel sort c'est : on reconnaît son nom anglais
+  const WH = /(^|\.)wowhead\.com$/.test(location.hostname), SO = globalThis.MZT_SORTS || { S: {}, V: {} }, APPRIS = { v: {}, r: {} };
+  const ENV_SITE = [[/^(www\.)?mobalytics\.gg$/, 16], [/^forever\.warcraftlogs\.com$/, 16], [/wow-forever\.gg$/, 16], [/warcraftmaps\.com$/, 16], [/ahledger\.com$/, 16], [/^(classic|vanilla|sod|fresh)\.warcraftlogs\.com$/, 4]];
+  const envPage = () => { if (WH) return envDe(location.href); const e = ENV_SITE.find(([x]) => x.test(location.hostname)); return e ? e[1] : /\/(wow-)?forever(\/|-|$)/.test(location.pathname) ? 16 : /wow-?classic|\/classic(\/|-|$)/.test(location.pathname) ? 4 : 1; };
+  const ere = () => (ENV_PAGE > 3 ? 'v' : 'r');
+  const a1 = (o, k) => (Object.hasOwn(o, k) ? o[k] : '');
+  const nomFr = (t) => { t = net(t).trim().replace(/’/g, "'").replace(/ \(?rank \d+\)?$/i, ''); if (t.length < 3 || t.length > 60 || !/^[A-Z]/.test(t) || R.GARDER.includes(t)) return ''; const v = ere() === 'v'; return a1(APPRIS[ere()], t) || (v ? a1(SO.V, t) || a1(SO.S, t) : a1(SO.S, t) || a1(SO.V, t)); };
+  const nomEl = (n) => { if (WH || !/^(A|SPAN|B|STRONG|EM|I|U|MARK)$/.test(n.tagName)) return ''; const t = net(n.textContent).trim(); if (!/ /.test(t) && !/^(A|SPAN)$/.test(n.tagName)) return ''; return nomFr(t); };
+  const nom = (n) => (n.tagName === 'A' && NOMS.get(cle(n))) || nomEl(n);
+  const RE_NOM = /\p{Lu}[\p{L}'’-]+(?::)?(?: (?:of|the|and|to|on|in|\p{Lu}[\p{L}'’:-]+))+/gu;
+  function nomsDuTexte(racine) { // « Curse of Agony » écrit en toutes lettres, « Wrack » vu une fois dans une étiquette
+    if (WH) return; const T = racine.textContent; const vus = new Set();
+    for (const [m] of T.matchAll(RE_NOM)) { if (vus.has(m)) continue; vus.add(m); const q = m.split(' '); for (let i = 0; i < q.length; i++) for (let j = q.length; j > i + 1; j--) { const k = q.slice(i, j).join(' ').replace(/[:'’-]+$/, ''); if (Object.hasOwn(X.classes, q[j - 1].replace(/s$/, ''))) continue; const f = nomFr(k); if (f) { if (!DITS.has(k)) DITS.set(k, f); i = j - 1; break; } } }
+    for (const n of racine.querySelectorAll('a,span')) { if (n.childElementCount > 3) continue; const t = net(n.textContent).trim(); if (/^[A-Z][a-z'’-]{3,20}$/.test(t) && !DITS.has(t) && !Object.hasOwn(X.classes, t) && !Object.hasOwn(X.specs, t) && !R.TITRES[t.toLowerCase()]) { const f = nomFr(t); if (f) DITS.set(t, f); } }
+  }
   const cle = (a) => { const k = entite(a); return k ? (envDe(a.href) === 1 ? ENV_PAGE : envDe(a.href)) + '/' + k : ''; };
   async function chercheNoms(racine, stock) {
     const L = [...racine.querySelectorAll('a')].map((a) => [a, cle(a)]).filter((x) => x[1]);
@@ -42,6 +57,8 @@
     await Promise.all([un(), un(), un(), un(), un(), un()]);
     if (stock && Object.keys(neuf).length) stock.garder(neuf);
     for (const [a, k] of L) { const fr = NOMS.get(k), en = net(a.textContent).trim(); if (fr && en.length > 3 && /^[A-Z]/.test(en) && en.length < 60 && !DITS.has(en)) DITS.set(en, fr); }
+    if (WH && stock && L.length) { const e = ere(), o = {}; for (const [en, f] of DITS) if (a1(APPRIS[e], en) !== f && nomFr(en) !== f) o[en] = f; if (Object.keys(o).length) { Object.assign(APPRIS[e], o); stock.garder({ ['d:' + e]: APPRIS[e] }); } }
+    nomsDuTexte(racine);
     for (const [en, f] of [...DITS]) { const m = en.match(/^Seal of (?:the )?(Command|Righteousness|Crusader)$/); if (m && !DITS.has(m[1])) DITS.set(m[1], f); }
   }
 
@@ -167,7 +184,7 @@
     const lire = (n) => {
       if (n.nodeType === 3) return n.nodeValue.replace(/[<>]/g, ' '); if (n.nodeType !== 1) return '';
       if (!/\S/.test(n.textContent) || saute(n)) return pose(n, '•');
-      const k = n.tagName === 'A' ? NOMS.get(cle(n)) : ''; if (k) return pose(n, k);
+      const k = nom(n); if (k) return pose(n, k);
       const i = M.length; M.push([n, null]); return `<a id=${i}>` + [...n.childNodes].map((c) => (c.nodeType === 1 && !/\S/.test(c.textContent) ? '' : lire(c))).join('') + '</a>';
     };
     // éléments sans texte (icônes) au début et à la fin : on n'y touche pas
@@ -185,7 +202,7 @@
     else if (!/[A-Za-z]{2}/.test(s.replace(/<a id=\d+>[^<]*<\/a>/g, ''))) out = s;
     else { out = await phrase(s, M).catch(() => null); }
     if (!out) { // on garde l'anglais, mais avec les vrais noms français
-      bilan.garde++; for (const n of corps) if (n.nodeType === 1) for (const a of [n, ...n.querySelectorAll('a')]) { const k = a.tagName === 'A' && NOMS.get(cle(a)); if (k) poseNom(a, k); } txts.forEach((x) => FAIT.add(x)); return;
+      bilan.garde++; for (const n of corps) if (n.nodeType === 1) for (const a of [n, ...n.querySelectorAll('a,span')]) { const k = nom(a); if (k) poseNom(a, k); } txts.forEach((x) => FAIT.add(x)); return;
     }
     out = out.replace(/(\p{L})\.\s*(<a id=["']?\d+["']?>[^<]{2,40}<\/a>)\s*\.\s*$/u, '$1 $2.');
     // les mots posés (sans lien) rentrent dans le texte, avec les bonnes élisions
@@ -201,7 +218,7 @@
     const racine = document.createDocumentFragment(), pile = [racine]; let c = 0; const re = /<a id=["']?(\d+)["']?>|<\/a>/gi; const parts = []; let m; while ((m = re.exec(out))) { parts.push(out.slice(c, m.index), m[0], m[1]); c = m.index + m[0].length; } parts.push(out.slice(c));
     // les textes passent par les retouches, en gardant les espaces du bord
     const ret = (t) => { const a = t.match(/^\s*/)[0] ? ' ' : '', z = t.length > 1 && /\s$/.test(t) ? ' ' : ''; const b = finit(t.trim()); return /\S/.test(b) ? (/^[\u00a0]?[.,;:!?]/.test(b) && !/^[\u00a0]/.test(b) ? '' : a) + b + z : (t ? ' ' : ''); };
-    const icones = new Map(); for (const [el] of M) if (el && !NOMS.get(cle(el))) icones.set(el, [...el.childNodes].filter((x) => x.nodeType === 1 && !/\S/.test(x.textContent)));
+    const icones = new Map(); for (const [el] of M) if (el && !nom(el)) icones.set(el, [...el.childNodes].filter((x) => x.nodeType === 1 && !/\S/.test(x.textContent)));
     const marque = document.createComment('mzt'); corps[0].before(marque); corps.forEach((n) => n.remove());
     let saut = null;
     for (let i = 0; i < parts.length; i += 3) {
@@ -245,8 +262,8 @@
     async prete() { return !('Translator' in self) ? 'absent' : Translator.availability({ sourceLanguage: 'en', targetLanguage: 'fr' }); },
     async lance({ stock = null, suivi = null } = {}) {
       TR = TR || await Translator.create({ sourceLanguage: 'en', targetLanguage: 'fr', monitor(m) { m.addEventListener('downloadprogress', (e) => suivi && suivi(e.loaded)); } });
-      ENV_PAGE = envDe(location.href); spePage(); const el = racine(); travail = travail.then(() => passe(el, stock)); await travail;
-      if (!obs) { obs = new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && !saute(n) && !n.closest('.mzt') && /\p{L}{3}/u.test(n.textContent)) neufs.add(n); if (neufs.size) { clearTimeout(attente); attente = setTimeout(() => { const A = [...neufs].filter((n) => n.isConnected); neufs.clear(); const B = A.filter((n) => !A.some((k) => k !== n && k.contains(n))); travail = travail.then(async () => { for (const n of B) await passe(enLigne(n) && n.parentElement ? n.parentElement : n, stock); }); }, 500); } }); obs.observe(el, { childList: true, subtree: true }); }
+      ENV_PAGE = envPage(); spePage(); const el = racine(); if (stock && !APPRIS.lu) { APPRIS.lu = 1; const a = await stock.lire(['d:v', 'd:r']); Object.assign(APPRIS.v, a['d:v']); Object.assign(APPRIS.r, a['d:r']); } travail = travail.then(() => passe(el, stock)); await travail;
+      if (!obs) { obs = new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && !saute(n) && !n.closest('.mzt') && /\p{L}{3}/u.test(n.textContent)) neufs.add(n); if (neufs.size) { clearTimeout(attente); attente = setTimeout(() => { const A = [...neufs].filter((n) => n.isConnected); neufs.clear(); const B = A.filter((n) => !A.some((k) => k !== n && k.contains(n))); travail = travail.then(async () => { for (const n of B) await passe(enLigne(n) && n.parentElement ? n.parentElement : n, stock); }); }, 500); } }); obs.observe(WH ? el : document.body, { childList: true, subtree: true }); }
       return bilan;
     }
   };
