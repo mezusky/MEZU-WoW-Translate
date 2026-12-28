@@ -52,7 +52,18 @@
   const reJargon = liti(Object.keys(X.jargon)), reNoms = lit(Object.keys(X.noms)), reGarde = lit(R.GARDER.slice());
   let reDits = null, nDits = 0;
   const maj1 = (s, m) => (/^\p{Lu}/u.test(m) && s ? s[0].toUpperCase() + s.slice(1) : s);
-  const titre = (t) => { const k = net(t).trim().toLowerCase().replace(/\s*:$/, ''); const f = R.TITRES[k]; if (!f) return ''; const b = net(t).trim(); return (b === b.toUpperCase() && b.length > 3 && !/^(FAQ|PVP|PVE)$/.test(b) ? f.toUpperCase() : f) + (/:$/.test(b) ? '\u00a0:' : ''); };
+  const titre = (t) => { const k = net(t).trim().toLowerCase().replace(/\s*:$/, ''); const f = R.TITRES[k] || titreClasse(t); if (!f) return ''; const b = net(t).trim(); return (b === b.toUpperCase() && b.length > 3 && !/^(FAQ|PVP|PVE)$/.test(b) ? f.toUpperCase() : f) + (/:$/.test(b) ? '\u00a0:' : ''); };
+  const DU = (c) => (/^[ÉEAIOUH]/.test(c) ? 'de l’' : 'du ') + c;
+  const reTD = new RegExp('^(best |the best )?(?:wow:? ?)?(?:forever )?(' + specs.join('|') + ') (' + classes.join('|') + ')s?\\b[ :\\-–—]*(.*)$', 'i');
+  const casse = (o, k) => Object.keys(o).find((x) => x.toLowerCase() === k.toLowerCase());
+  // titres du genre « Best Affliction Warlock AoE Rotation in Midnight Season 2 »
+  function titreClasse(t) {
+    const m = net(t).trim().match(reTD); if (!m) return ''; let r = m[4].trim(), fin = '';
+    r = r.replace(/[\s\-–—]*(?:in |for |on )?(?:wow:? ?)?(midnight|forever|classic|the war within)?\s*(?:season (\d+))?\s*(?:\(?patch ([\d.]+)\)?)?$/i, (z, e, n, p) => { if (e) fin = ' dans ' + e[0].toUpperCase() + e.slice(1).toLowerCase(); if (n) fin += (e ? ', ' : ' en ') + 'saison ' + n; if (p) fin += ' (' + p + ')'; return ''; }).trim();
+    const g = /\bguides?$/i.test(r); r = r.replace(/\s*guides?$/i, '').replace(/^for\s+/i, '').trim(); const duo = DU(X.classes[casse(X.classes, m[3])]) + ' ' + X.specs[casse(X.specs, m[2])];
+    if (!r) return (g ? 'Guide ' : '') + (g ? duo : duo.replace(/^du |^de l’/, '')) + fin;
+    const k = R.TITRES[r.toLowerCase()]; return k ? (g ? 'Guide\u00a0: ' + k[0].toLowerCase() + k.slice(1) : k) + ' ' + duo + fin : '';
+  }
   function prepare(t, poser) {
     if (DITS.size !== nDits) { nDits = DITS.size; reDits = lit([...DITS.keys()]); }
     if (reDits) t = t.replace(reDits, (m) => poser(null, DITS.get(m)));
@@ -60,10 +71,12 @@
     const hors = (f) => t.split(/(<a id=\d+>.*?<\/a>)/).map((p, i) => (i % 2 ? p : f(p))).join('');
     t = hors((p) => {
       for (const [r, b] of R.AVANT) p = p.replace(r, b);
-      return p.replace(reDuo, (m, s, c) => X.classes[c] + ' ' + X.specs[s]).replace(reClasse, (m, c, s) => pl(X.classes[c], s))
-        .replace(reNoms, (m) => X.noms[m]).replace(reJargon, (m) => maj1(X.jargon[m.toLowerCase()] || m, m));
+      p = p.replace(reDuo, (m, s, c) => '⟦' + X.classes[c] + ' ' + X.specs[s] + '⟧');
+      p = p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(reNoms, (m) => '⟦' + X.noms[m] + '⟧'))).join('');
+      p = p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(reJargon, (m) => '⟦' + (X.jargon[m.toLowerCase()] || m) + '⟧'))).join('');
+      return p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(reClasse, (m, c, s) => pl(X.classes[c], s)))).join('');
     });
-    return t;
+    return t.replace(/⟦([^⟧]*)⟧/g, (m, x) => poser(null, x));
   }
   const finit = (t) => { for (const [r, b] of R.APRES) t = t.replace(r, b); return t; };
   const nombres = (s) => (s.replace(/<[^>]*>/g, ' ').replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').match(/\d+(?:[.,]\d+)?/g) || []).map((x) => x.replace(',', '.').replace(/\.0+$/, '')).sort().join(' ');
@@ -151,12 +164,23 @@
       const b = parts[i + 1]; if (!b) continue;
       if (b === '</a>' || b === '</A>') { if (saut !== null && --saut === 0) saut = null; else if (saut === null && pile.length > 1) pile.pop(); continue; }
       const [el, t] = M[+parts[i + 2]]; if (saut !== null) { saut++; continue; }
-      if (!el) { const n = document.createTextNode(t); FAIT.add(n); pile[pile.length - 1].append(n); saut = 1; } else if (t !== null) { if (t !== '•') { poseNom(el, t); fr(el); } pile[pile.length - 1].append(el); saut = 1; } else { el.replaceChildren(...(icones.get(el) || [])); pile[pile.length - 1].append(el); pile.push(el); }
+      if (!el) { pile[pile.length - 1].append(texte(t)); saut = 1; } else if (t !== null) { if (t !== '•') { poseNom(el, t); fr(el); } pile[pile.length - 1].append(el); saut = 1; } else { el.replaceChildren(...(icones.get(el) || [])); pile[pile.length - 1].append(el); pile.push(el); }
     }
     if (d) racine.prepend(' '); if (q) racine.append(' ');
+    recolle(racine);
     // majuscule au début
     const w = document.createTreeWalker(racine, 4); let x; while ((x = w.nextNode())) if (/\S/.test(x.nodeValue)) { if (/^[A-Z"“(]/.test(brut)) { const y = x.nodeValue.replace(/^(\s*["“(«]?\s*)(\p{Ll})/u, (m0, a, b) => a + b.toUpperCase()); if (y !== x.nodeValue) x.nodeValue = y; } break; }
     marque.replaceWith(racine); bilan.ok++;
+  }
+  // « de le », « l’Démoniste » : retouches entre deux morceaux de texte voisins
+  function recolle(f) {
+    const w = document.createTreeWalker(f, 4), L = []; let x; while ((x = w.nextNode())) if (x.nodeValue) L.push(x);
+    for (let i = 0; i + 1 < L.length; i++) {
+      const a = L[i], b = L[i + 1].nodeValue.replace(/^[\s\u00a0]+/, ''); let v = a.nodeValue; const voy = /^[AEIOUYÀÂÉÈÊÎÔÛaeiouyàâéèêîôû]/.test(b) || /^h(?!éros|aut|ors|ache|âte)/i.test(b);
+      if (voy) v = v.replace(/(^|[\s(])(le|la|de|que|ne|se|me|te|je)\s$/i, (m, p, q) => p + q.slice(0, -1) + '’'); else v = v.replace(/(^|[\s(])(l|d|qu)['’]\s?$/i, (m, p, q) => p + ({ l: 'le', L: 'Le', d: 'de', D: 'De', qu: 'que', Qu: 'Que' }[q] || q) + ' ');
+      if (/^(Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier)/.test(b)) v = v.replace(/(^|\s)de (le )?$/i, '$1du ').replace(/(^|\s)(la|les) $/i, (m, p) => p + 'le '); 
+      if (v !== a.nodeValue) a.nodeValue = v;
+    }
   }
   // les infobulles Wowhead passent en français
   const fr = (a) => { if (a.tagName !== 'A') return; const w = a.getAttribute('data-wowhead') || ''; if (!/domain=/.test(w)) a.setAttribute('data-wowhead', (w ? w + '&' : '') + 'domain=' + (envDe(a.href) === 16 || ENV_PAGE === 16 ? 'fr.forever' : 'fr')); };
