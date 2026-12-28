@@ -256,8 +256,9 @@
   async function passe(el, stock) {
     await chercheNoms(el, stock);
     const L = morceaux(el); const h = innerHeight; const y = (r) => { const n = r.find((k) => k.nodeType === 1) || r[0].parentElement; const b = n.getBoundingClientRect(); return b.width ? (b.bottom < 0 ? 5e5 - b.bottom : b.top) : 9e5; };
-    const T = L.map((r) => [y(r), r]).sort((a, b) => a[0] - b[0]); let i = 0;
-    for (const [, r] of T) { try { await morceau(r); } catch (e) { bilan.ratés.push('! ' + e.message); } if (++i % 12 === 0) { MZT.etat && MZT.etat(i / T.length); await new Promise((k) => setTimeout(k)); } }
+    // le plus proche de ce que tu lis d'abord, même si tu défiles pendant la traduction
+    let T = L.map((r) => [y(r), r]).sort((a, b) => a[0] - b[0]), i = 0, haut = scrollY; const total = T.length;
+    while (T.length) { const r = T.shift()[1]; if (Math.abs(scrollY - haut) > h / 2) { haut = scrollY; T = T.map((k) => [y(k[1]), k[1]]).sort((a, b) => a[0] - b[0]); } try { await morceau(r); } catch (e) { bilan.ratés.push('! ' + e.message); } if (++i % 12 === 0) { MZT.etat && MZT.etat(i / total); await new Promise((k) => setTimeout(k)); } }
   }
   let obs = null, attente = null, neufs = new Set(), travail = Promise.resolve();
   const MZT = globalThis.MZT = {
