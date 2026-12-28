@@ -9,7 +9,7 @@
   const BLOC = 'ADDRESS,ARTICLE,ASIDE,BLOCKQUOTE,BR,CENTER,DD,DETAILS,DIV,DL,DT,FIGCAPTION,FIGURE,FOOTER,FORM,H1,H2,H3,H4,H5,H6,HEADER,HR,LI,MAIN,NAV,OL,P,PRE,SECTION,SUMMARY,TABLE,TBODY,TD,TFOOT,TH,THEAD,TR,UL';
   const ESBLOC = new Set(BLOC.split(','));
   const SAUTE = new Set('SCRIPT,STYLE,NOSCRIPT,TEXTAREA,INPUT,SELECT,CODE,PRE,IFRAME,CANVAS,VIDEO,AUDIO,OBJECT,EMBED,SVG,svg,INS,TEMPLATE'.split(','));
-  const SAUTE_SEL = '[translate=no],.notranslate,.mzt,[contenteditable=true],.user-name,.guide-author,.guide-content-byline a,[class*=author-name],.author-social-links-name,.comment-header,.wowhead-tooltip,.tooltip,#ad,[class*=talent-calc],[class*=ad-container]';
+  const SAUTE_SEL = '[translate=no],.notranslate,.mzt,[contenteditable=true],.user-name,.guide-author,.guide-content-byline a,[class*=author-name],[href*="/profile/"],[href*="/creators/"],[href*="/user/"],[href*="/users/"],[href*="/members/"],[class*=username],[rel~=author],.author-social-links-name,.comment-header,.wowhead-tooltip,.tooltip,#ad,[class*=talent-calc],[class*=ad-container]';
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const net = (s) => s.replace(/[\u200b\ufeff]/g, '').replace(/\s+/g, ' ');
   const lit = (t) => new RegExp('(?<![\\p{L}\\p{N}])(?:' + t.sort((a, b) => b.length - a.length).map(esc).join('|') + ')(?![\\p{L}\\p{N}])', 'gu');
@@ -113,6 +113,7 @@
   // découpe : suites d'éléments « en ligne » entre deux blocs
   const enLigne = (n) => {
     if (ESBLOC.has(n.tagName)) return false;
+    if (!WH && n.tagName === 'SPAN' && n.textContent.length < 60 && (/^(P|LI)$/.test((n.parentElement || n).tagName) || nomEl(n))) { const d = getComputedStyle(n).display; if (/^inline/.test(d)) return true; }
     if (n.querySelector && n.querySelector(BLOC)) return false;
     if (n.tagName === 'A' || n.tagName === 'B' || n.tagName === 'I' || n.tagName === 'EM' || n.tagName === 'STRONG') { const d = getComputedStyle(n).display; return d !== 'block' && d !== 'flex' && d !== 'grid'; }
     return /^(inline|contents)$/.test(getComputedStyle(n).display);
