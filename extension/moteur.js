@@ -9,7 +9,7 @@
   const BLOC = 'ADDRESS,ARTICLE,ASIDE,BLOCKQUOTE,BR,CENTER,DD,DETAILS,DIV,DL,DT,FIGCAPTION,FIGURE,FOOTER,FORM,H1,H2,H3,H4,H5,H6,HEADER,HR,LI,MAIN,NAV,OL,P,PRE,SECTION,SUMMARY,TABLE,TBODY,TD,TFOOT,TH,THEAD,TR,UL';
   const ESBLOC = new Set(BLOC.split(','));
   const SAUTE = new Set('SCRIPT,STYLE,NOSCRIPT,TEXTAREA,INPUT,SELECT,CODE,PRE,IFRAME,CANVAS,VIDEO,AUDIO,OBJECT,EMBED,SVG,svg,INS,TEMPLATE'.split(','));
-  const SAUTE_SEL = '[translate=no],.notranslate,.mzt,[contenteditable=true],.user-name,.guide-author,.comment-header,.wowhead-tooltip,.tooltip,#ad,[class*=talent-calc],[class*=ad-container]';
+  const SAUTE_SEL = '[translate=no],.notranslate,.mzt,[contenteditable=true],.user-name,.guide-author,.guide-content-byline a,[class*=author-name],.author-social-links-name,.comment-header,.wowhead-tooltip,.tooltip,#ad,[class*=talent-calc],[class*=ad-container]';
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const net = (s) => s.replace(/[\u200b\ufeff]/g, '').replace(/\s+/g, ' ');
   const lit = (t) => new RegExp('(?<![\\p{L}\\p{N}])(?:' + t.sort((a, b) => b.length - a.length).map(esc).join('|') + ')(?![\\p{L}\\p{N}])', 'gu');
@@ -122,6 +122,7 @@
   const reste = (s) => (nu(s).match(/\b(the|and|your|you|with|for|that|this|which|are|is|will|have|has|when|while|should|from|into|more|than|be|of|to|it|as|by|deals?|use|cast)\b/gi) || []).length;
   function note(src, out, M, brut) {
     if (!bon(src, out)) return 99; const a = nu(src), b = nu(out); let n = Math.max(0, 1.02 - b.length / a.length) * 9 + Math.max(0, b.length / a.length - 1.5) * 3 + reste(out) * 1.2;
+    if (a.trim() === b.trim() && a.trim().split(/\s+/).length > 3) n += 7; // rendu tel quel : pas traduit
     if (R.ABSURDE.test(b)) n += 3; const bas = b.toLowerCase();
     if (brut) for (const m of brut.matchAll(/<a id=(\d+)>([^<]*)<\/a>/g)) if (!M[m[1]][0] && !bas.replace(/['’]/g, '').includes(m[2].toLowerCase().replace(/['’]/g, '').slice(0, 7))) n += 0.8;
     return n;
@@ -133,6 +134,8 @@
     if (n > 2.5 && /[;,–—]| - /.test(q)) { // phrase longue mal partie : on la coupe en deux
       const c = q.split(/(?<=[;,–—]|\s-)\s+(?=(?:and|but|or|which|so|then|because|while|if|when|with|as|to|you|it|this|use)\b)/i); if (c.length > 1 && c.every((x) => (x.match(/<a /g) || []).length === (x.match(/<\/a>/g) || []).length)) { const o = []; for (const x of c) { const y = await traduit(x); o.push(bon(x, y) ? y.replace(/^\p{Lu}(?=\p{Ll})/u, (z) => (o.length ? z.toLowerCase() : z)).replace(/[.]$/, (z) => (x.endsWith('.') ? z : '')) : x); } const C = o.join(' '), k = note(q, C, M, p); if (k < n) { best = C; n = k; } }
     }
+    if (n >= 6 && /, /.test(q)) { // le traducteur rend parfois la phrase telle quelle : morceau par morceau, ça passe
+      const c = q.split(/(?<=,)\s+/); if (c.every((x) => (x.match(/<a /g) || []).length === (x.match(/<\/a>/g) || []).length)) { const o = []; for (const x of c) o.push((await traduit(x)).replace(/^\p{Lu}(?=\p{Ll})/u, (z) => (o.length ? z.toLowerCase() : z))); const y = o.join(' '), k = note(q, y, M, p); if (k < n) { best = y; n = k; } } }
     if (n >= 6) { const st = []; const z = p.replace(/<a id=(\d+)>|<\/a>/g, (m, i) => { if (i === undefined) return st.pop() ? '' : m; const f = M[i][0] && M[i][1] === null && !M[i][0].matches('a') && !M[i][0].querySelector('img,svg'); st.push(f); return f ? '' : m; }); if (z !== p) { const o = await traduit(z), k = note(z, o, M); if (k < n) { best = o; n = k; } }
       if (n >= 6) { const N = {}; const y = z.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, i, x) => { N[i] = x; return 'Zq' + i; }); if (!/</.test(y)) { const o = (await traduit(y)).replace(/zq\s?(\d+)/gi, (m, i) => (N[i] === undefined ? m : `<a id=${i}>${N[i]}</a>`)), k = note(z, o, M); if (k < n) { best = o; n = k; } } } }
     return n < 6 ? best : null;
