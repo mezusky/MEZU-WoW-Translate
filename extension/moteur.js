@@ -175,8 +175,10 @@
     const T2 = s.split(/(<a id=\d+>|<\/a>)/); let prof = []; for (let i = 0; i < T2.length; i++) { const p = T2[i]; const o = p.match(/^<a id=(\d+)>$/); if (o) prof.push(+o[1]); else if (p === '</a>') prof.pop(); else if (p && !(prof.length && M[prof[prof.length - 1]][1] !== null)) T2[i] = prepare(p, pose); }
     s = T2.join('');
     for (const [r, b] of R.PHRASE) s = s.replace(r, b);
+    let direct = ''; for (const [r, b] of R.DIRECT) if (r.test(s)) direct = s.replace(r, b);
     const seulNom = /^<a id=(\d+)>[^<]*<\/a>$/.exec(s); let out;
-    if (seulNom && M[seulNom[1]][1] !== null) out = s;
+    if (direct) out = direct;
+    else if (seulNom && M[seulNom[1]][1] !== null) out = s;
     else if (!/[A-Za-z]{2}/.test(s.replace(/<a id=\d+>[^<]*<\/a>/g, ''))) out = s;
     else { out = await phrase(s, M).catch(() => null); }
     if (!out) { // on garde l'anglais, mais avec les vrais noms français

@@ -32,6 +32,10 @@ globalThis.MZT_REGLES = {
   // après la pose des mots français : on aide Chrome à mettre les bons articles
   // sur la phrase complète, liens compris
   PHRASE: [[/^Apply (<a id=\d+>[^<]*<\/a>) debuff (?:against|on|to) /, 'Keep $1 active on ']],
+  // phrases que le traducteur refuse : la version française toute faite
+  DIRECT: [
+    [/^Keep (<a id=\d+>[^<]*<\/a>) active on enemies that will survive more than a few seconds(?: <a id=(\d+)>\(then switch to (<a id=\d+>[^<]*<\/a>)\)<\/a>)?\.?$/, (m, a, i, b) => `Gardez ${a} actif sur les ennemis qui vivront plus de quelques secondes${b ? ` <a id=${i}>(puis passez à ${b})</a>` : ''}.`]
+  ],
   POSES: [
     [/(⟦(?:Vindicte|Sacré|Protection|Fureur|Armes|Ombre|Discipline|Givre|Feu|Arcanes|Farouche|Gardien|Équilibre|Sang|Impie|Survie|Précision|Finesse|Assassinat|Restauration|Élémentaire|Amélioration|Destruction|Démonologie)⟧) (playstyle|build|tree|talents?|gameplay|⟦[^⟧]+⟧)/g, '$2 of $1'],
     [/(?<!\b(?:the|a|an|your|our|this|every|any|each|other|all|most|as)\s)(⟦(?:Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier|Évocateur)[^⟧]*⟧)(?= (?:is|has|can|will|does|gets|gains|plays|relies|wants|needs|uses|brings|and|in|with|at|for|on|to|by|as|or)\b|[,.:;!?]|$)/g, 'the $1'],
@@ -53,6 +57,7 @@ globalThis.MZT_REGLES = {
     [/\bspécialisations?\b/gi, m => /s$/i.test(m) ? 'spés' : 'spé'], [/\bséquence d['’]ouverture\b/gi, 'opener'], [/\bdébuffs?\b/gi, m => /s$/i.test(m) ? 'debuffs' : 'debuff'], [/\baffaiblissements?\b/gi, m => /s$/i.test(m) ? 'debuffs' : 'debuff'], [/\bconstructions?\b/gi, m => /s$/i.test(m) ? 'builds' : 'build'],
     [/\bmeilleur dans la fente\b|\bmeilleur dans l['’]emplacement\b/gi, 'BiS'], [/\bcapacité(s)? passive(s)?\b/gi, m => m], [/\bressources?s\b/gi, 'ressources'], [/à minuit(?!\w)/gi, 'dans Midnight'], [/\bL['’]Démoniste/g, 'Le Démoniste'], [/\bl['’]Démoniste/g, 'le Démoniste'], [/\b([DdLl])['’](Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Démoniste|Chevalier)/g, (m, a, b) => ({ D: 'Du ', d: 'du ', L: 'Le ', l: 'le ' })[a] + b],
     [/\b(de|à) le (?=[A-ZÉ])/g, (m, a) => a === 'de' ? 'du ' : 'au '], [/\bs?ort utilisé en attendant\b/gi, 'sort de remplissage'], [/\bsorts utilisés en attendant\b/gi, 'sorts de remplissage'], [/\bcoups critiques? notes?\b/gi, 'score de critique'], [/\bcrit\b/gi, 'critique'],
+    [/\btaux de proc(?:édures?|essus|édés?)\b/gi, 'taux de proc'], [/\bsaints dégâts\b/gi, 'dégâts sacrés'], [/\bdégâts saints\b/gi, 'dégâts sacrés'], [/\bancienne talent\b/gi, 'ancien talent'], [/\bchance plate\b/gi, 'chance fixe'], [/\battaquer la mêlée\b/gi, 'frapper au corps à corps'], [/([.!?] )(l|d|c|j|qu)(?=['’])/g, (m, a, b) => a + b[0].toUpperCase() + b.slice(1)],
     [/ {2,}/g, ' '], [/ ([,.])/g, '$1'], [/\s*([;:!?])(?=\s|$)/g, '\u00a0$1'], [/(\d)\s*%/g, '$1\u00a0%'], [/(\d+)\.(\d+)(?=\s?(%|s\b|sec|x\b))/g, '$1,$2']
   ],
   MOTS: {
