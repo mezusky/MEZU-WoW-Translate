@@ -174,6 +174,7 @@
     s = s.split(/(<\/?a[^>]*>)/).map((p, i) => (i % 2 ? p : p)).join('');
     const T2 = s.split(/(<a id=\d+>|<\/a>)/); let prof = []; for (let i = 0; i < T2.length; i++) { const p = T2[i]; const o = p.match(/^<a id=(\d+)>$/); if (o) prof.push(+o[1]); else if (p === '</a>') prof.pop(); else if (p && !(prof.length && M[prof[prof.length - 1]][1] !== null)) T2[i] = prepare(p, pose); }
     s = T2.join('');
+    for (const [r, b] of R.PHRASE) s = s.replace(r, b);
     const seulNom = /^<a id=(\d+)>[^<]*<\/a>$/.exec(s); let out;
     if (seulNom && M[seulNom[1]][1] !== null) out = s;
     else if (!/[A-Za-z]{2}/.test(s.replace(/<a id=\d+>[^<]*<\/a>/g, ''))) out = s;
