@@ -34,7 +34,7 @@
   const ere = () => (ENV_PAGE > 3 ? 'v' : 'r');
   const a1 = (o, k) => (Object.hasOwn(o, k) ? o[k] : '');
   const nomFr = (t) => { t = net(t).trim().replace(/’/g, "'").replace(/ \(?rank \d+\)?$/i, ''); if (t.length < 3 || t.length > 60 || !/^[A-Z]/.test(t) || R.GARDER.includes(t)) return ''; const v = ere() === 'v'; return a1(APPRIS[ere()], t) || (v ? a1(SO.V, t) || a1(SO.S, t) : a1(SO.S, t) || a1(SO.V, t)); };
-  const nomEl = (n) => { if (WH || !/^(A|SPAN|B|STRONG|EM|I|U|MARK)$/.test(n.tagName)) return ''; const t = net(n.textContent).trim(); if (!/ /.test(t) && !/^(A|SPAN)$/.test(n.tagName)) return ''; return nomFr(t); };
+  const nomEl = (n) => { if (WH || !/^(A|SPAN|B|STRONG|EM|I|U|MARK)$/.test(n.tagName)) return ''; const t = net(n.textContent).trim(); if (!/ /.test(t) && !/^(A|SPAN)$/.test(n.tagName)) return ''; return nomFr(t) || (n.tagName === 'A' || n.tagName === 'SPAN' ? a1(X.classes, t) || a1(X.specs, t) || a1(X.noms, t) : ''); };
   const nom = (n) => (n.tagName === 'A' && NOMS.get(cle(n))) || nomEl(n);
   const RE_NOM = /\p{Lu}[\p{L}'’-]+(?::)?(?: (?:of|the|and|to|on|in|\p{Lu}[\p{L}'’:-]+))+/gu;
   function nomsDuTexte(racine) { // « Curse of Agony » écrit en toutes lettres, « Wrack » vu une fois dans une étiquette
@@ -186,6 +186,8 @@
       if (n.nodeType === 3) return n.nodeValue.replace(/[<>]/g, ' '); if (n.nodeType !== 1) return '';
       if (!/\S/.test(n.textContent) || saute(n)) return pose(n, '•');
       const k = nom(n); if (k) return pose(n, k);
+      if (!WH && n.tagName === 'SPAN' && !n.childElementCount && n.parentElement && !n.id) { // simple enveloppe sans style à elle : inutile de la garder à part
+        const c = getComputedStyle(n), b = getComputedStyle(n.parentElement); if (c.color === b.color && c.fontWeight === b.fontWeight && c.fontStyle === b.fontStyle && c.backgroundColor === 'rgba(0, 0, 0, 0)' && c.textDecorationLine === 'none') return n.textContent.replace(/[<>]/g, ' '); }
       const i = M.length; M.push([n, null]); return `<a id=${i}>` + [...n.childNodes].map((c) => (c.nodeType === 1 && !/\S/.test(c.textContent) ? '' : lire(c))).join('') + '</a>';
     };
     // éléments sans texte (icônes) au début et à la fin : on n'y touche pas
