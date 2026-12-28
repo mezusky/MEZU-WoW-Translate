@@ -62,8 +62,10 @@
     r = r.replace(/[\s\-–—]*(?:in |for |on )?(?:wow:? ?)?(midnight|forever|classic|the war within)?\s*(?:season (\d+))?\s*(?:\(?patch ([\d.]+)\)?)?$/i, (z, e, n, p) => { if (e) fin = ' dans ' + e[0].toUpperCase() + e.slice(1).toLowerCase(); if (n) fin += (e ? ', ' : ' en ') + 'saison ' + n; if (p) fin += ' (' + p + ')'; return ''; }).trim();
     const g = /\bguides?$/i.test(r); r = r.replace(/\s*guides?$/i, '').replace(/^for\s+/i, '').trim(); const duo = DU(X.classes[casse(X.classes, m[3])]) + ' ' + X.specs[casse(X.specs, m[2])];
     if (!r) return (g ? 'Guide ' : '') + (g ? duo : duo.replace(/^du |^de l’/, '')) + fin;
-    const k = R.TITRES[r.toLowerCase()]; return k ? (g ? 'Guide\u00a0: ' + k[0].toLowerCase() + k.slice(1) : k) + ' ' + duo + fin : '';
+    const k = R.TITRES[r.toLowerCase()] || (g && R.TITRES[r.toLowerCase() + ' guide']); return k ? (g ? 'Guide\u00a0: ' + k[0].toLowerCase() + k.slice(1) : k) + ' ' + duo + fin : '';
   }
+  let SPE = null; // la spé du guide, quand elle est citée seule (« Retribution » -> Vindicte)
+  function spePage() { const m = (document.title + ' ' + location.pathname.replace(/[-/]/g, ' ')).match(new RegExp('\\b(' + specs.join('|') + ')\\b(?=.*\\b(' + classes.join('|') + ')\\b)|\\b(' + classes.join('|') + ')\\b.*?\\b(' + specs.join('|') + ')\\b', 'i')); if (!m) return; const s = casse(X.specs, m[1] || m[4]); if (X.specs[s] === s) return; const c = { Retribution: 'Retribution|Ret', Restoration: 'Restoration|Resto', Protection: 'Protection|Prot' }[s] || s; SPE = [new RegExp('\\b(?:' + c + ')\\b(?! (?:Aura|Shock|Light|Strike|Power|damage|spell|Wrath|Nova))', 'g'), '⟦' + X.specs[s] + '⟧']; }
   function prepare(t, poser) {
     if (DITS.size !== nDits) { nDits = DITS.size; reDits = lit([...DITS.keys()]); }
     if (reDits) t = t.replace(reDits, (m) => poser(null, DITS.get(m)));
@@ -71,10 +73,13 @@
     const hors = (f) => t.split(/(<a id=\d+>.*?<\/a>)/).map((p, i) => (i % 2 ? p : f(p))).join('');
     t = hors((p) => {
       for (const [r, b] of R.AVANT) p = p.replace(r, b);
-      p = p.replace(reDuo, (m, s, c) => '⟦' + X.classes[c] + ' ' + X.specs[s] + '⟧');
+      p = p.replace(reDuo, (m, s, c) => '⟦' + (/s$/.test(m) ? pl(X.classes[c], 1) : X.classes[c]) + ' ' + X.specs[s] + '⟧');
       p = p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(reNoms, (m) => '⟦' + X.noms[m] + '⟧'))).join('');
       p = p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(reJargon, (m) => '⟦' + (X.jargon[m.toLowerCase()] || m) + '⟧'))).join('');
-      return p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(reClasse, (m, c, s) => pl(X.classes[c], s)))).join('');
+      if (SPE) p = p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(SPE[0], SPE[1]))).join('');
+      p = p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(reClasse, (m, c, s) => pl(X.classes[c], s)))).join('');
+      for (const [r, b] of R.POSES) p = p.replace(r, b);
+      return p;
     });
     return t.replace(/⟦([^⟧]*)⟧/g, (m, x) => poser(null, x));
   }
@@ -105,12 +110,14 @@
   async function traduit(src) { if (MEMO.has(src)) return MEMO.get(src); const o = await TR.translate(src); MEMO.set(src, o); return o; }
   const etiq = (s) => [...s.matchAll(/<a id=["']?(\d+)["']?>/gi)].map((m) => +m[1]).sort((a, b) => a - b).join();
   const bon = (src, out) => etiq(src) === etiq(out) && (out.match(/<\/a>/gi) || []).length === (src.match(/<\/a>/g) || []).length && nombres(src) === nombres(out) && out.replace(/<[^>]*>/g, '').length > src.replace(/<[^>]*>/g, '').length * 0.45;
-  async function phrase(src) {
-    let out = await traduit(src); if (bon(src, out)) return out;
+  const plat = (s, M) => s.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, i, x) => (M[i][0] ? m : x));
+  async function essai(p, M) { let o = await traduit(p); if (bon(p, o)) return o; const q = plat(p, M); if (q !== p) { o = await traduit(q); if (bon(q, o)) return o; } return null; }
+  async function phrase(src, M) {
+    const out = await essai(src, M); if (out) return out;
     const P = src.split(/(?<=[.!?:;](?:<\/a>)?)\s+(?=(?:<a id=\d+>)?["“(]?[A-ZÀ-Ý0-9<])/); if (P.length < 2) return null;
     // on ne coupe jamais au milieu d'une balise ouverte
     const Q = []; let b = ''; for (const p of P) { b += (b ? ' ' : '') + p; if ((b.match(/<a /g) || []).length === (b.match(/<\/a>/g) || []).length) { Q.push(b); b = ''; } } if (b) Q.push(b);
-    const S = []; let n = 0; for (const p of Q) { const o = await traduit(p); if (bon(p, o)) { S.push(o); n++; } else S.push(p); }
+    const S = []; let n = 0; for (const p of Q) { const o = await essai(p, M); if (o) { S.push(o); n++; } else S.push(p); }
     return n ? S.join(' ') : null;
   }
   const poseNom = (el, nom) => { const w = document.createTreeWalker(el, 4); let x, g = null; while ((x = w.nextNode())) { if (/\S/.test(x.nodeValue) && (!g || x.nodeValue.length > g.nodeValue.length)) g = x; } if (g) { g.nodeValue = g.nodeValue.match(/^\s*/)[0] + nom + g.nodeValue.match(/\s*$/)[0]; FAIT.add(g); } };
@@ -147,10 +154,16 @@
     const seulNom = /^<a id=(\d+)>[^<]*<\/a>$/.exec(s); let out;
     if (seulNom && M[seulNom[1]][1] !== null) out = s;
     else if (!/[A-Za-z]{2}/.test(s.replace(/<a id=\d+>[^<]*<\/a>/g, ''))) out = s;
-    else { out = await phrase(s).catch(() => null); }
+    else { out = await phrase(s, M).catch(() => null); }
     if (!out) { // on garde l'anglais, mais avec les vrais noms français
       bilan.garde++; if (bilan.ratés.length < 40) bilan.ratés.push(s.slice(0, 140)); for (const n of corps) if (n.nodeType === 1) for (const a of [n, ...n.querySelectorAll('a')]) { const k = a.tagName === 'A' && NOMS.get(cle(a)); if (k) poseNom(a, k); } txts.forEach((x) => FAIT.add(x)); return;
     }
+    // les mots posés (sans lien) rentrent dans le texte, avec les bonnes élisions
+    out = out.replace(/<a id=["']?(\d+)["']?>[^<]*<\/a>/gi, (m, i) => (M[i][0] ? m : '\u2060' + M[i][1] + '\u2061'))
+      .replace(/\u2061(?=[\p{L}\d(])/gu, '\u2061 ').replace(/([\p{L}\d,])\u2060/gu, '$1 \u2060')
+      .replace(/(^|[\s(])(le|la|de|que|ne|se) \u2060(?=[aeiouyàâéèêîôûAEIOUYÀÂÉÈÊÎÔÛ])/gi, (m, p, q) => p + q.slice(0, -1) + '’')
+      .replace(/(^|[\s(])(l|d|qu)['’] ?\u2060(?=[^aeiouyàâéèêîôûAEIOUYÀÂÉÈÊÎÔÛ])/gi, (m, p, q) => p + ({ l: 'le', L: 'Le', d: 'de', D: 'De', qu: 'que', Qu: 'Que' }[q] || q) + ' ')
+      .replace(/(^|\s)de le \u2060?/g, '$1du ').replace(/(^|\s)de les \u2060?/g, '$1des ').replace(/(^|\s)à le \u2060?/g, '$1au ').replace(/[\u2060\u2061]/g, '');
     // reconstruction
     if (!run[0].parentNode) return;
     const racine = document.createDocumentFragment(), pile = [racine]; let c = 0; const re = /<a id=["']?(\d+)["']?>|<\/a>/gi; const parts = []; let m; while ((m = re.exec(out))) { parts.push(out.slice(c, m.index), m[0], m[1]); c = m.index + m[0].length; } parts.push(out.slice(c));
@@ -200,7 +213,7 @@
     async prete() { return !('Translator' in self) ? 'absent' : Translator.availability({ sourceLanguage: 'en', targetLanguage: 'fr' }); },
     async lance({ stock = null, suivi = null } = {}) {
       TR = TR || await Translator.create({ sourceLanguage: 'en', targetLanguage: 'fr', monitor(m) { m.addEventListener('downloadprogress', (e) => suivi && suivi(e.loaded)); } });
-      ENV_PAGE = envDe(location.href); const el = racine(); travail = travail.then(() => passe(el, stock)); await travail;
+      ENV_PAGE = envDe(location.href); spePage(); const el = racine(); travail = travail.then(() => passe(el, stock)); await travail;
       if (!obs) { obs = new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && !saute(n) && !n.closest('.mzt') && /\p{L}{3}/u.test(n.textContent)) neufs.add(n); if (neufs.size) { clearTimeout(attente); attente = setTimeout(() => { const A = [...neufs].filter((n) => n.isConnected); neufs.clear(); const B = A.filter((n) => !A.some((k) => k !== n && k.contains(n))); travail = travail.then(async () => { for (const n of B) await passe(enLigne(n) && n.parentElement ? n.parentElement : n, stock); }); }, 500); } }); obs.observe(el, { childList: true, subtree: true }); }
       return bilan;
     }
