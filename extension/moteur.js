@@ -133,6 +133,8 @@
   }
 
   // ---------- traduction d'un morceau ----------
+  const SOURCE = new WeakMap(); // texte affiché -> phrase anglaise d'origine, pour signaler une mauvaise traduction
+  const retient = (en, L) => { const e = { en, n: L }; for (const x of L) SOURCE.set(x, e); };
   const FAIT = new WeakSet(), MEMO = new Map();
   let TR = null; const bilan = { ok: 0, titre: 0, garde: 0, ratés: [] };
   async function traduit(src) { if (MEMO.has(src)) return MEMO.get(src); const o = await TR.translate(src); MEMO.set(src, o); return o; }
@@ -183,7 +185,7 @@
     if (txts.filter((x) => /\p{L}/u.test(x.nodeValue)).every((x) => FAIT.has(x)) || dejaFr(brut)) return;
     // titres et petits boutons : dictionnaire exact
     const seuls = txts.filter((x) => /\S/.test(x.nodeValue)); const T = seuls.length === 1 && (titre(brut) || seul(brut));
-    if (T) { const x = seuls[0]; x.nodeValue = x.nodeValue.match(/^\s*/)[0] + T + x.nodeValue.match(/\s*$/)[0]; FAIT.add(x); bilan.titre++; return; }
+    if (T) { const x = seuls[0]; x.nodeValue = x.nodeValue.match(/^\s*/)[0] + T + x.nodeValue.match(/\s*$/)[0]; FAIT.add(x); retient(brut, [x]); bilan.titre++; return; }
     if (/^[\d\s.,:%+\-–/()xX]*$/.test(brut) || /^\S+ ?[-–] ?.{3,30} \((eu|us|kr|tw|cn)\)$/i.test(brut) || /^[^\p{L}]*[^\x00-\u024f]/u.test(brut)) return; // nombres, « perso - royaume (EU) », autres alphabets
     const M = [], avant = [], apres = []; const pose = (el, t, g) => { M.push([el, t, g]); return `<a id=${M.length - 1}>${t}</a>`; };
     const lire = (n) => {
@@ -209,7 +211,7 @@
     else if (!/[A-Za-z]{2}/.test(s.replace(/<a id=\d+>[^<]*<\/a>/g, ''))) out = s;
     else { out = await phrase(s, M).catch(() => null); }
     if (!out) { // on garde l'anglais, mais avec les vrais noms français
-      bilan.garde++; for (const n of corps) if (n.nodeType === 1) for (const a of [n, ...n.querySelectorAll('a,span')]) { const k = nom(a); if (k) poseNom(a, k); } txts.forEach((x) => FAIT.add(x)); return;
+      bilan.garde++; for (const n of corps) if (n.nodeType === 1) for (const a of [n, ...n.querySelectorAll('a,span')]) { const k = nom(a); if (k) poseNom(a, k); } txts.forEach((x) => FAIT.add(x)); retient(brut, txts); return;
     }
     out = out.replace(/(\p{L})\.\s*(<a id=["']?\d+["']?>[^<]{2,40}<\/a>)\s*\.\s*$/u, '$1 $2.');
     // les mots posés (sans lien) rentrent dans le texte, avec les bonnes élisions
@@ -239,6 +241,7 @@
     recolle(racine);
     // majuscule au début
     const w = document.createTreeWalker(racine, 4); let x; while ((x = w.nextNode())) if (/\S/.test(x.nodeValue)) { if (/^[A-Z"“(]/.test(brut)) { const y = x.nodeValue.replace(/^(\s*["“(«]?\s*)(\p{Ll})/u, (m0, a, b) => a + b.toUpperCase()); if (y !== x.nodeValue) x.nodeValue = y; } break; }
+    const poses = [], w2 = document.createTreeWalker(racine, 4); while ((x = w2.nextNode())) poses.push(x); retient(brut, poses);
     marque.replaceWith(racine); bilan.ok++;
   }
   // « de le », « l’Démoniste » : retouches entre deux morceaux de texte voisins
@@ -267,6 +270,12 @@
   let obs = null, attente = null, neufs = new Set(), travail = Promise.resolve();
   const MZT = globalThis.MZT = {
     mots: true, bilan, NOMS, DITS, etat: null,
+    // la phrase sélectionnée : son anglais d'origine et ce qu'on affiche
+    source(r) {
+      const c = r.commonAncestorContainer, L = []; if (c.nodeType === 3) L.push(c); else { const w = document.createTreeWalker(c, 4); let x; while ((x = w.nextNode())) if (r.intersectsNode(x) && /\S/.test(x.nodeValue)) L.push(x); }
+      const E = [...new Set(L.map((x) => SOURCE.get(x)).filter(Boolean))].slice(0, 4); if (!E.length) return null;
+      return { en: E.map((e) => e.en).join(' / ').slice(0, 600), fr: E.map((e) => net(e.n.filter((x) => x.isConnected).map((x) => x.nodeValue).join('')).trim()).join(' / ').slice(0, 600) };
+    },
     async prete() { return !('Translator' in self) ? 'absent' : Translator.availability({ sourceLanguage: 'en', targetLanguage: 'fr' }); },
     async lance({ stock = null, suivi = null } = {}) {
       TR = TR || await Translator.create({ sourceLanguage: 'en', targetLanguage: 'fr', monitor(m) { m.addEventListener('downloadprogress', (e) => suivi && suivi(e.loaded)); } });
