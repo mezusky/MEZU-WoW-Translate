@@ -384,5 +384,115 @@
   "doit": "Il améliore Corruption et le rend instantané.",
   "interdit": "rendu|s'améliore|:\\.",
   "trous": 2500
+ },
+ {
+  "en": "Cast <span class=\"wow-tooltip\" data-iv-tooltip=\"wow/spell/199786\"><img alt=\"\"> <span>Glacial Spike</span></span> when available.",
+  "doit": "Pointe glaciaire",
+  "interdit": "Glacial Spike"
+ },
+ {
+  "en": "Cast <span class=\"wow-tooltip\" data-iv-tooltip=\"wow/spell/30455\"><img alt=\"\"> <span>Ice Lance</span></span> at 12 or more stacks of Freezing.",
+  "doit": "Gel",
+  "interdit": "niveau|blocage|Freezing"
+ },
+ {
+  "en": "Cast <span class=\"wow-tooltip\" data-iv-tooltip=\"wow/spell/30455\"><img alt=\"\"> <span>Ice Lance</span></span> if you are at 2 <span class=\"wow-tooltip\" data-iv-tooltip=\"wow/spell/112965\"><img alt=\"\"> <span>Fingers of Frost</span></span>.",
+  "doit": "2",
+  "interdit": "niveau"
+ },
+ {
+  "en": "Before finishing <span class=\"wow-tooltip\" data-iv-tooltip=\"wowf/spell/11070\"><img alt=\"\"> <span>Improved Frostbolt</span></span>, 3 points in <span class=\"wow-tooltip\" data-iv-tooltip=\"wowf/spell/11071\"><img alt=\"\"> <span>Frostbite</span></span> gives chill effects a chance to freeze.",
+  "doit": "engourdissement",
+  "interdit": "Improved|CD"
+ },
+ {
+  "en": "<a href=\"/db/spells/12962-iron-will/\" data-tip=\"spell:12962\"><span><img alt=\"\">Iron</span> Will</a> changed to a 3-point talent granting 5/10/15% duration reduction to Fear and Stun effects.",
+  "doit": "Volonté de fer",
+  "interdit": "Iron|Will"
+ },
+ {
+  "en": "Fixed an issue where <a data-tip=\"spell:12322\"><span><img alt=\"\">Unbridled</span> Wrath</a> was not activated by <a data-tip=\"spell:20569\"><span><img alt=\"\">Cleave</span></a>.",
+  "doit": "Courroux débridé",
+  "interdit": "Wrath|Unbridled"
+ },
+ {
+  "en": "<span class=\"gear-item\"><span class=\"normal-text\">Burns of Sodden Misery</span></span>",
+  "doit": "Burns of Sodden Misery",
+  "interdit": "sodomie"
+ },
+ {
+  "en": "<span class=\"gear-item\"><span class=\"normal-text\">Lightblossom Cinch</span></span>",
+  "doit": "Lightblossom Cinch",
+  "interdit": "Ceinture"
+ },
+ {
+  "en": "Frost Mage DPS Rotation, Cooldowns, and Abilities — 12.1.7",
+  "doit": "du Mage Givre",
+  "interdit": "Le Mage Givre"
+ },
+ {
+  "en": "Frost Mage Gameplay and Rotation Guide",
+  "doit": "Mage Givre",
+  "interdit": "Le Mage Givre Guide"
+ },
+ {
+  "en": "World of Warcraft: Forever Frost Mage Leveling Guide",
+  "doit": "Mage Givre",
+  "interdit": "Le Mage Givre leveling"
+ },
+ {
+  "en": "Frost Mage Mythic+ PvE Builds for Midnight Season 2",
+  "doit": "Mage Givre",
+  "interdit": "Le Mage Givre Mythic"
+ },
+ {
+  "en": "Welcome to our Rotation page for Frost Mages.",
+  "doit": "les Mages Givre",
+  "interdit": "le Mages"
+ },
+ {
+  "en": "Reduces your target's resistance to all your spells by 8 and reduces the threat caused by your Arcane spells by 15%.",
+  "doit": "8",
+  "interdit": "niveau"
+ },
+ {
+  "en": "Mail · Head · Level 37",
+  "doit": "Mailles · Tête · Niveau 37",
+  "interdit": "Courrier"
+ },
+ {
+  "en": "Run a quick sim to get your DPS and detailed stats",
+  "doit": "simulation",
+  "interdit": "SIM"
+ },
+ {
+  "en": "Run SimulationCraft in the cloud to optimize your World of Warcraft character.",
+  "doit": "personnage",
+  "interdit": "caractère"
+ },
+ {
+  "en": "Explore the most popular enchantments for each gear slot.",
+  "doit": "emplacement",
+  "interdit": "engins|vitesse"
+ },
+ {
+  "en": "It also ends up as a viable end-game dungeon build without respeccing.",
+  "doit": "build",
+  "interdit": "respect|génération"
+ },
+ {
+  "en": "5 points in Arcane",
+  "doit": "5 points en Arcanes",
+  "interdit": "Arcane$"
+ },
+ {
+  "en": "Frost Mages need a little bit of luck to kill enemies compared to other specializations.",
+  "doit": "Mages Givre ont besoin",
+  "interdit": "a besoin"
+ },
+ {
+  "en": "Build 71427 · Blizzard Notes",
+  "doit": "Build 71427",
+  "interdit": "Constru"
  }
 ]
