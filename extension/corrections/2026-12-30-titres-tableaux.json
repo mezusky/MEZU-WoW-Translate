@@ -1,0 +1,63 @@
+{
+ "libelles": {
+  "great": "Très bon",
+  "good": "Bon",
+  "lower level": "Niveau min.",
+  "upper level": "Niveau max.",
+  "side": "Faction",
+  "effort": "Difficulté",
+  "share?": "Partageable ?",
+  "starts": "Début",
+  "entrance": "Entrée",
+  "entrances": "Entrées",
+  "required level": "Niveau requis",
+  "lockout": "Réinitialisation",
+  "tier set drops": "Pièces de set",
+  "attunement": "Accès",
+  "spell healing": "Puissance de soins",
+  "haste / cast speed": "Hâte / vitesse d’incantation",
+  "mp5": "Mana toutes les 5 s",
+  "spell power": "Puissance des sorts",
+  "attack power": "Puissance d’attaque",
+  "hit chance": "Chances de toucher",
+  "spell piercing": "Pénétration des sorts",
+  "spell penetration": "Pénétration des sorts",
+  "contribute": "Participer",
+  "post a comment": "Écrire un commentaire",
+  "add your comment": "Ajouter un commentaire",
+  "author page": "Page de l’auteur",
+  "systems": "Systèmes",
+  "dungeon guides": "Guides des donjons",
+  "profession guides": "Guides des métiers",
+  "raid guides": "Guides des raids",
+  "quest guides": "Guides des quêtes",
+  "reputation guides": "Guides de réputation",
+  "pvp guides": "Guides JcJ"
+ },
+ "phrases": {
+  "below is a list of the recommended enchants to use on your gear.": "Voici les enchantements conseillés pour votre équipement.",
+  "below, we've listed the best flasks, potions, and weapon buffs that *cs* can use in pve content.": "Voici les meilleurs flacons, potions et buffs d’arme pour les *cs* en PvE.",
+  "any \"unknown\" sources will be updated soon": "Les sources « Unknown » seront bientôt complétées",
+  "any \"unknown\" sources will be updated soon.": "Les sources « Unknown » seront bientôt complétées.",
+  "please keep the following in mind when posting a comment:": "Avant d’écrire un commentaire :",
+  "your comment must be in english or it will be removed.": "Écrivez en anglais, sinon votre commentaire sera supprimé.",
+  "you might want to proof-read your comments before posting them.": "Pensez à relire votre commentaire avant de l’envoyer.",
+  "simply browse for your screenshot using the form below.": "Choisissez votre capture d’écran avec le formulaire ci-dessous.",
+  "simply type the url of the video in the form below.": "Collez l’adresse de la vidéo dans le formulaire ci-dessous.",
+  "note: your video will need to be approved before appearing on the site.": "Votre vidéo devra être validée avant d’apparaître sur le site.",
+  "do not choose a weapon based on speed alone.": "Ne choisissez pas une arme uniquement pour sa vitesse.",
+  "you are not logged in.": "Vous n’êtes pas connecté.",
+  "please post questions on our forums for quicker reply.": "Pour une réponse plus rapide, posez vos questions sur nos [forums].",
+  "unsure how to post? check out our handy guide!": "Vous ne savez pas comment faire ? Lisez notre [guide pratique] !",
+  "please log in or register an account to add your comment.": "[Connectez-vous] ou [créez un compte] pour commenter.",
+  "please log in to submit a screenshot.": "[Connectez-vous] pour envoyer une capture d’écran."
+ },
+ "retire": {
+  "phrases": [
+   "please post questions on our [forums] for quicker reply.",
+   "unsure how to post? check out our [handy guide]!",
+   "please [log in] or [register an account] to add your comment.",
+   "please [log in] to submit a screenshot."
+  ]
+ }
+}

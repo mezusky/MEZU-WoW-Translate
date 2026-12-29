@@ -1,0 +1,47 @@
+{
+ "noms": {
+  "Hyjal Summit": "Sommet d’Hyjal"
+ },
+ "libelles": {
+  "change": "Changement",
+  "location": "Emplacement",
+  "raid size": "Taille du raid",
+  "released": "Sortie",
+  "weekly reset time": "Heure de réinitialisation",
+  "achievement": "Haut fait",
+  "requirement": "Condition",
+  "reward": "Récompense",
+  "role": "Rôle",
+  "acquisition": "Obtention",
+  "questline start": "Début de la suite de quêtes",
+  "utility": "Utilité",
+  "mobility": "Mobilité",
+  "stats & effects": "Stats et effets",
+  "jewelry": "Bijouterie",
+  "weapon stones": "Pierres pour arme",
+  "flask/elixirs": "Flacons et élixirs",
+  "guide author": "Auteur du guide",
+  "back to top": "Haut de page",
+  "leveling information": "Infos de leveling",
+  "go to guide": "Voir le guide",
+  "go to tier lists": "Voir les tier lists",
+  "see the pve guide": "Voir le guide PvE",
+  "support our writers": "Soutenir nos auteurs",
+  "lighting": "Lumière",
+  "water": "Eau",
+  "skip to main content": "Aller au contenu"
+ },
+ "phrases": {
+  "changes to *c* in wow forever": "Ce qui change pour le *c* sur WoW Forever",
+  "*c* for new players in forever": "Débuter avec le *c* sur Forever",
+  "comprehensive guide to *k* in world of warcraft: forever": "Guide complet du *k* sur World of Warcraft : Forever",
+  "*k* in world of warcraft: forever": "Le *k* sur World of Warcraft : Forever",
+  "which stance should i use as a *c*?": "Quelle posture utiliser avec le *c* ?",
+  "does heroic strike stop both weapons from generating rage?": "Frappe héroïque empêche-t-elle les deux armes de générer de la rage ?",
+  "on this page, you will find the best pve gear and best in slot items for your *c* in wow forever.": "Vous trouverez ici le meilleur équipement PvE et les objets BiS de votre *c* sur WoW Forever.",
+  "use it whenever it's ready, including during the execute phase.": "À utiliser dès qu’il est prêt, même pendant la phase d’exécution.",
+  "maintain the attack speed reduction when needed.": "Gardez la réduction de vitesse d’attaque active quand c’est utile.",
+  "choose the protection potion that matches the encounter's damage:": "Choisissez la potion de protection adaptée aux dégâts du combat :",
+  "choose whichever is cheaper.": "Prenez la moins chère."
+ }
+}
