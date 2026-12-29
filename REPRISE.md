@@ -1,6 +1,6 @@
 # Traduction des sites WoW dans l'extension Mezusky : tout pour reprendre
 
-État au 29 décembre 2026. La 1.6.0 est chez Google (envoyée le 29 décembre vers 12 h 38). La 1.6.1 (moteur revu sur Icy Veins, WoW Forever Database, Murlok, Raidbots, Warcraft Maps, Hall of Mogs) est prête. La traduction est annoncée « Bêta ».
+État au 29 décembre 2026. La 1.6.0 a été refusée par Google le 29 décembre (liste de sites dans la description). La 1.6.1 (moteur revu sur Icy Veins, WoW Forever Database, Murlok, Raidbots, Warcraft Maps, Hall of Mogs) est prête. La traduction est annoncée « Bêta ».
 
 ## Où est quoi
 - `extension/` : le moteur (source de référence).
@@ -31,6 +31,7 @@
 8. Si le moteur ou les règles changent : recopier vers `extension-mezusky/traduction/`, refaire le zip. Il faut alors une nouvelle version chez Google.
 
 ## Pièges déjà rencontrés
+- 29 décembre : Google a refusé la 1.6.0 pour « Spam dans les mots clés » (Yellow Argon), à cause de la liste des dix sites dans la description. Jamais de liste de sites, de marques, de navigateurs ou de réseaux dans la description ni sur les images, et pas un même mot clé plus de 5 fois. La liste reste permise dans « Autorisation d'accès à l'hôte ».
 - Mobalytics emballe chaque bout de phrase dans un span : une phrase entière peut sembler « déjà faite ».
 - `<ins>` sert aussi à souligner sur Wowhead, pas seulement aux pubs.
 - « Summon Imp » dans une phrase veut dire le diablotin, pas le sort.

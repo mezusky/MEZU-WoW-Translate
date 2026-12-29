@@ -1,5 +1,5 @@
-﻿FICHE CHROME WEB STORE, VERSION 1.6.0
-Le fichier à envoyer : extension-mezusky-v1.6.0.zip
+﻿FICHE CHROME WEB STORE, VERSION 1.6.1
+Le fichier à envoyer : extension-mezusky-v1.6.1.zip
 Envoie d'abord le zip (onglet « Package ») : la case « scripting » n'apparaît qu'après.
 Ce qui change seulement. Tout le reste de tes pages reste comme avant.
 
@@ -17,10 +17,10 @@ LES FAUX SITES BLOQUÉS
 • Même les faux sites au nom passe-partout sont repérés, quand ils recopient les adresses du site officiel de DOFUS.
 
 LES SITES WOW EN FRANÇAIS (NOUVEAU, EN BÊTA)
-• La traduction est encore en bêta : elle s'améliore grâce à vos retours, et certaines phrases restent maladroites.
-• Les guides et les outils en anglais pour World of Warcraft (Forever, Retail et Classic) passent en français, avec les vrais noms des sorts et des objets, et les mots que les joueurs utilisent.
-• Dix sites : Wowhead, Mobalytics, Icy Veins, WoW Forever Database, Murlok, CurseForge, Raidbots, Warcraft Maps, Hall of Mogs et AHledger.
-• Survole un mot souligné (BiS, proc, DoT, CD…) : une courte explication apparaît.
+• C'est encore une bêta : elle s'améliore grâce à vos retours, et certaines phrases restent maladroites.
+• Les guides et les outils en anglais pour World of Warcraft passent en français, avec les vrais noms des sorts et des objets, et les mots que les joueurs utilisent.
+• La traduction fonctionne sur dix sites WoW en anglais, dont Wowhead.
+• Survole un mot de joueur souligné : une courte explication apparaît.
 • Une phrase sonne faux ? Sélectionne-la et clique sur « Mal traduit ? » pour la signaler, avec ta version si tu veux. Les corrections arrivent ensuite toutes seules chez tout le monde.
 • Un clic pour revoir la page en anglais.
 • La fonction est coupée au départ : tu l'allumes dans la fenêtre de l'extension, page « Traduction ». Il faut Chrome (138 ou plus récent) ou Edge (148 ou plus récent), sur ordinateur.
@@ -41,14 +41,10 @@ LES AUTRES CRÉATIONS
 TU CHOISIS CE QUE TU VOIS
 • Dans les réglages, affiche ou masque chaque partie en un clic.
 
-Et tous les liens : Twitch, YouTube, X, Instagram et TikTok.
-
-SUR QUELS NAVIGATEURS ?
-• L'extension s'installe sur ordinateur, avec Chrome, Edge, Opera, Brave et Vivaldi. Elle ne marche pas sur Firefox, Safari ni téléphone.
-• La traduction des sites WoW demande Chrome 138 ou Edge 148, ou plus récent.
+Et les liens vers les réseaux de Mezusky.
 
 VIE PRIVÉE
-La vérification des faux sites se fait uniquement dans ton navigateur : les adresses que tu visites ne sont ni enregistrées ni envoyées. Quand tu signales un site, seul son nom est envoyé, avec le motif choisi. La traduction se fait sur ton ordinateur, avec le traducteur intégré au navigateur : seuls les noms français des sorts et des objets sont demandés à Wowhead, et la liste des corrections de traduction est relue une fois par jour sur mezusky.com. Quand tu signales une phrase mal traduite, seules cette phrase, ta proposition et l'adresse de la page sont envoyées. Aucune publicité, aucune statistique, rien n'est vendu ni partagé.
+La vérification des faux sites se fait uniquement dans ton navigateur : les adresses que tu visites ne sont ni enregistrées ni envoyées. Quand tu signales un site, seul son nom est envoyé, avec le motif choisi. La traduction se fait sur ton ordinateur, avec le traducteur intégré au navigateur : seuls les noms français des sorts et des objets sont demandés à Wowhead, et la liste des corrections est mise à jour une fois par jour. Quand tu signales une phrase mal traduite, seules cette phrase, ta proposition et l'adresse de la page sont envoyées. Aucune publicité, aucune statistique, rien n'est vendu ni partagé.
 Politique de confidentialité : https://mezusky.com/passe-mondes/vie-privee.html#extension
 
 Extension non officielle : ni créée ni soutenue par Ankama, Blizzard, YouTube, Google ou les sites traduits.
