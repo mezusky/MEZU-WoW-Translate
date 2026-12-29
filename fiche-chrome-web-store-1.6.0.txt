@@ -1,5 +1,6 @@
 ﻿FICHE CHROME WEB STORE, VERSION 1.6.0
 Le fichier à envoyer : extension-mezusky-v1.6.0.zip
+Envoie d'abord le zip (onglet « Package ») : la case « scripting » n'apparaît qu'après.
 Ce qui change seulement. Tout le reste de tes pages reste comme avant.
 
 
@@ -65,7 +66,7 @@ https://mezusky.com/
 https://mezusky.com/passe-mondes/vie-privee.html#extension
 
 
-=== 4. Onglet « Confidentialité », case « Autorisations d'hôte » ===
+=== 4. Onglet « Confidentialité », case « Autorisation d'accès à l'hôte » ===
 (remplace tout)
 
 passe-mondes.mezusky.workers.dev : le serveur de l'extension. Il fournit la liste des faux sites, reçoit les signalements de faux sites (nom du site seulement) et de phrases mal traduites (la phrase, la proposition du joueur et l'adresse de la page, seulement quand il clique sur « Envoyer »), et sert le jeu Passe-Mondes (héros, boss, attaques).
@@ -85,16 +86,18 @@ Sert uniquement à la traduction des sites World of Warcraft : quand l'utilisate
 Accompagner les joueurs de la communauté Mezusky (DOFUS et World of Warcraft) dans leur navigateur : les protéger des faux sites de leurs jeux, leur rendre lisibles les sites de jeu en anglais, et leur donner l'actualité et le jeu de la chaîne.
 
 
-=== 7. Onglet « Fiche Play Store », captures d'écran ===
+=== 7. Onglet « Fiche Play Store », les images ===
 
-Le Store accepte 5 images au maximum, et tu en as déjà 5.
-Supprime « Un site louche ? Signale-le » (capture-3), puis ajoute capture-traduction.png.
-Mets-la en deuxième position si tu peux la déplacer.
+Tout est dans le dossier « Images 1.6.0 ».
+Captures d'écran : supprime les 5 anciennes, puis ajoute dans l'ordre 1-accueil, 2-traduction, 3-faux-sites, 4-jeu, 5-notes-reglages.
+Petite image promotionnelle : petite-image-440x280.
+Bannière promotionnelle extra large : banniere-1400x560.
+L'icône du magasin ne change pas.
 
 
-=== 8. Onglet « Confidentialité », cases « Utilisation des données » ===
+=== 8. Onglet « Confidentialité », partie « Consommation des données » ===
 
-Coche en plus « Contenu de site Web » : une phrase signalée est un morceau de la page.
+Coche en plus « Contenu du site Web » : une phrase signalée est un morceau de la page.
 Laisse les autres cases comme elles sont.
 
 
