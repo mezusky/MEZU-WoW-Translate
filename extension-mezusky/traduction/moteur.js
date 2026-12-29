@@ -131,7 +131,7 @@
       for (const [r, b] of R.POSES) p = p.replace(r, b);
       return p;
     });
-    return t.replace(/⟦([^⟧]*)⟧/g, (m, x) => poser(null, x, /^(?:DoTs?$|(?:Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier|Évocateur)s? )/.test(x)));
+    return t.replace(/⟦([^⟧]*)⟧/g, (m, x) => poser(null, x, /^(?:DoTs?$|(?:US|EU|CN|KR|TW|victoires honorables)$|(?:RP|PvP|Normal) |(?:Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier|Évocateur)s? )/.test(x)));
   }
   const finit = (t) => { for (const [r, b] of R.APRES) t = t.replace(r, b); if (reApres) t = t.replace(reApres, (m) => maj1(BQ.apres[qk(m)] || m, m)); return t; };
   const nombres = (s) => (s.replace(/<[^>]*>/g, ' ').replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').match(/\d+(?:[.,]\d+)?/g) || []).map((x) => x.replace(',', '.').replace(/\.0+$/, '')).sort().join(' ');
