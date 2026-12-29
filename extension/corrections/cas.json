@@ -654,5 +654,50 @@
   "en": "When fighting Demons and Undead you can use another spell.",
   "doit": "morts-vivants",
   "interdit": "Mort-vivant"
+ },
+ {
+  "en": "Welcome to our Fire Mage Leveling Guide for WoW Forever.",
+  "doit": "guide de leveling du Mage Feu sur WoW Forever",
+  "interdit": "pour WoW"
+ },
+ {
+  "en": "Much will change once you reach Level 60, but until then, there are a lot of options on how to approach your way there.",
+  "doit": "une fois au niveau 60",
+  "interdit": "approche"
+ },
+ {
+  "en": "Every melee or ranged attack you take will consume a stack.",
+  "doit": "au corps à corps ou à distance",
+  "interdit": "à distance ou à distance|pile"
+ },
+ {
+  "en": "Did you pull aggro from the tank in a dungeon?",
+  "doit": "aggro",
+  "interdit": "attention"
+ },
+ {
+  "en": "Warriors are one of two classes able to do so!",
+  "doit": "le faire",
+  "interdit": "du faire"
+ },
+ {
+  "en": "When you use this spell, it also reduces your threat.",
+  "doit": "uand vous",
+  "interdit": "orsque"
+ },
+ {
+  "en": "It prevents spell pushback while you are healing.",
+  "doit": "retards d’incantation",
+  "interdit": "sort de"
+ },
+ {
+  "en": "Judgement does not trigger a cooldown, meaning it can be used at any time.",
+  "doit": "donc",
+  "interdit": "signifie"
+ },
+ {
+  "en": "Very mana hungry, but it deals damage over time.",
+  "doit": "dégâts sur la durée",
+  "interdit": "s'occupe"
  }
 ]
