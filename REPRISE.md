@@ -73,3 +73,10 @@
 - Banque « phrases » : modèles possibles (moteur 1.6.2) : *c* = spé + classe, *k* = classe, *n* = nombre, *cs*/*ks* au pluriel, {nom} = nom officiel, [mot] = lien ordinaire. Le moteur 1.6.1 ignore ces modèles sans erreur.
 - Relus aussi : Prêtre Ombre, Voleur Combat, Chasseur Maîtrise des bêtes, Paladin Protection.
 - Reste à corriger : « how well X scales with Y », « early itemization », « maintenance buffs », « nameplate », « movement impairing », noms anglais au pluriel après un article, « Melee Critical Strike Chance » coupé par un lien, « ABC – always be casting », « Holy Paladin(s) » au pluriel.
+
+## Nuit du 29 au 30/12
+- Wowhead Forever relus : Onyxia, Repaire des Noiregueules, Chasseur Survie (rotation), Chaman Restauration (leveling). 174 phrases tests.
+- Noms : Wowhead renvoie `[Nom anglais]` quand un nom n'existe pas en français sur Forever. On cherche alors le même numéro sur Classic (dataEnv=4), sinon on garde l'anglais. La 1.6.1 laisse encore le traducteur inventer dans ce cas : corrigé en 1.6.2 seulement.
+- `dofus/` : essai DOFUS anglais (11 phrases, encore brouillon). Pas livré. Espagnol non testé : le pack de langue de Chrome n'est pas téléchargé. Sites et autorisations à décider avec Mezusky.
+- Piste sérieuse pour un français vraiment naturel : `LanguageModel` (IA intégrée à Chrome, gratuite, sur l'ordinateur), disponible en français dans son Chrome mais à télécharger (plusieurs Go). Pas téléchargée, pas testée : lui demander.
+- Le moteur à règles plafonne : chaque nouvelle page montre encore des phrases maladroites.
