@@ -63,14 +63,18 @@
   const NOM_PROPRE = /^\p{Lu}[\p{L}'’-]*(?: (?:of|the|and|to|in|\p{Lu}[\p{L}'’-]*))*[!]?$/u;
   const nomEl = (n) => { if (WH || !/^(A|SPAN|B|STRONG|EM|I|U|MARK)$/.test(n.tagName)) return ''; const t = net(n.textContent).trim(); if (!/ /.test(t) && !/^(A|SPAN)$/.test(n.tagName)) return ''; return nomFr(t) || (n.tagName === 'A' || n.tagName === 'SPAN' ? a1(X.classes, t) || a1(X.specs, t) || a1(X.noms, t) || (t.length < 45 && NOM_PROPRE.test(t) && etiquette(n) ? t : '') : ''); };
   const nom = (n) => nomClef(n) || (!WH && n.matches(SANSNUM) && /^[A-Z]/.test(net(n.textContent).trim()) ? nomFr(n.textContent) || seul(n.textContent) || net(n.textContent).trim() : '') || (n.tagName === 'A' && NOMS.get(cle(n))) || nomEl(n);
+  // noms d'un seul mot qui ne veulent rien dire d'autre : reconnus partout dans le texte
+  const SURS = /\b(?:Fireball|Frostbolt|Pyroblast|Scorch|Flamestrike|Counterspell|Polymorph|Evocation|Clearcasting|Moonfire|Starfire|Starsurge|Rejuvenation|Regrowth|Lifebloom|Swiftmend|Backstab|Eviscerate|Garrote|Hemorrhage|Consecration|Exorcism|Stormstrike|Bloodthirst|Whirlwind|Hamstring|Shadowstep|Shadowburn|Immolate|Conflagrate|Incinerate|Frostbite|Frostfire Bolt)\b/g;
   const RE_NOM = /\p{Lu}[\p{L}'’-]+(?::)?(?: (?:of|the|and|to|on|in|\p{Lu}[\p{L}'’:-]+))+/gu;
   function nomsDuTexte(racine) { // « Curse of Agony » écrit en toutes lettres, « Wrack » vu une fois dans une étiquette
     const T = racine.textContent; const vus = new Set();
     for (const [m] of T.matchAll(RE_NOM)) { if (vus.has(m)) continue; vus.add(m); const q = m.split(' '); for (let i = 0; i < q.length; i++) for (let j = q.length; j > i + 1; j--) { const k = q.slice(i, j).join(' ').replace(/[:'’-]+$/, ''); if (Object.hasOwn(X.classes, q[j - 1].replace(/s$/, ''))) continue; const f = (WH && (!/ /.test(k) || /^(?:Spell|Attack|Healing) Power$|^(?:Critical Strike|Shadow Damage|Fire Damage)$/.test(k))) ? '' : nomFr(k); if (f) { if (!DITS.has(k)) DITS.set(k, f); i = j - 1; break; } } }
+    if (!WH) for (const [m] of T.matchAll(SURS)) { const f = !DITS.has(m) && nomFr(m); if (f) DITS.set(m, f); }
     if (!WH) for (const n of racine.querySelectorAll('a,span')) { if (n.childElementCount > 3) continue; const t = net(n.textContent).trim(); if (/^[A-Z][a-z'’-]{3,20}$/.test(t) && !DITS.has(t) && !Object.hasOwn(X.classes, t) && !Object.hasOwn(X.specs, t) && !R.TITRES[t.toLowerCase()]) { const f = nomFr(t); if (f) DITS.set(t, f); } }
   }
   const cle = (a) => { const k = entite(a); return k ? (envDe(a.href) === 1 ? ENV_PAGE : envDe(a.href)) + '/' + k : ''; };
-  const vraiNom = (n) => (n && !/^\[.*\]$/.test(n) ? n : ''); // [Destiny] : Wowhead n'a pas le nom français, on garde l'anglais
+  const ACC = /(^|[\s’'-])E(?=(?:clair|clat|cho|vocation|vasion|viscér|touff|tincel|toile|treint|tourd|cran|cras|corc|pine|paul|peron|preuve|puis|lémen|limin|merg|quilib|quip|rupt|radi|veil|nergie|gid|tat )[\p{L} ]*)/gu;
+  const vraiNom = (n) => (n && !/^\[.*\]$/.test(n) ? n.replace(ACC, '$1É') : ''); // [Destiny] : Wowhead n'a pas le nom français, on garde l'anglais
   async function chercheNoms(racine, stock) {
     const L = [...racine.querySelectorAll('a')].map((a) => [a, cle(a)]).filter((x) => x[1]).concat(porteurs(racine));
     const faire = [...new Set(L.map((x) => x[1]))].filter((k) => !NOMS.has(k));
@@ -315,7 +319,7 @@
       .replace(/\u2061(?=[\p{L}\d(])/gu, '\u2061 ').replace(/([\p{L}\d,])\u2060/gu, '$1 \u2060')
       .replace(/(^|[\s(])(le|la|de|que|ne|se) \u2060(?=[aeiouyàâéèêîôûAEIOUYÀÂÉÈÊÎÔÛ])/gi, (m, p, q) => p + q.slice(0, -1) + '’')
       .replace(/(^|[\s(])(l|d|qu)['’] ?\u2060(?=[^aeiouyàâéèêîôûAEIOUYÀÂÉÈÊÎÔÛ])/gi, (m, p, q) => p + ({ l: 'le', L: 'Le', d: 'de', D: 'De', qu: 'que', Qu: 'Que' }[q] || q) + ' ')
-      .replace(/(^|[\s(])l['’]\u2060(?=éclats|charges|points)/gi, '$1les \u2060').replace(/(^|[\s(])(la|l['’]) ?\u2060(?=(?:Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier) )/g, '$1le \u2060')
+      .replace(/(^|[\s(])à l['’]\u2060(?=éclats|effets)/gi, '$1aux \u2060').replace(/(^|[\s(])l['’]\u2060(?=éclats|charges|points|effets)/gi, '$1les \u2060').replace(/(^|[\s(])(la|l['’]) ?\u2060(?=(?:Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier) )/g, '$1le \u2060')
       .replace(/(^|[.!?] |\b(?:pour|que|comme|avec|par|plus|contre|est) )\u2060(?=(Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier)(s?) )/g, (m, a, c, p) => a + (p ? 'les ' : 'le ') + '\u2060')
       .replace(/(^|[.!?] )(<a id=["']?\d+["']?>)(Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier de la mort)(<\/a>)(?= (?:est|a|peut|doit|utilise|possède|reste|gagne)\b)/g, '$1Le $2$3$4')
       .replace(/(^|\s)de le \u2060/g, '$1du ').replace(/(^|\s)de les \u2060/g, '$1des ').replace(/(^|\s)à le \u2060/g, '$1au ').replace(/[\u2060\u2061]/g, '');
