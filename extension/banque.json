@@ -737,7 +737,23 @@
   "no famous drain tank version": "the famous drain tank build does not exist",
   "prices it for everyone": "gives its prices to everyone",
   "auction item sales price": "sale price of items at the auction house",
-  "that causes your attacks to deal holy damage which would get increased by the effect of the": "so that your attacks deal holy damage, increased by the effect of"
+  "that causes your attacks to deal holy damage which would get increased by the effect of the": "so that your attacks deal holy damage, increased by the effect of",
+  "guilds it has read from blizzard": "guilds listed by Blizzard",
+  "fresh market": "new market",
+  "fresh economy": "new economy",
+  "has no realms": "is not divided into ⟦royaumes⟧",
+  "which wow forever professions make money": "which professions make money in ⟦WoW Forever⟧",
+  "first name and surname": "⟦prénom et nom⟧",
+  "what to farm, learn, gather and buy": "what to collect, learn and buy",
+  "uploads your scans": "sends your ⟦scans⟧",
+  "scans": "⟦scans⟧",
+  "scan": "⟦scan⟧",
+  "one auction house per": "there is an auction house for each",
+  "dips": "⟦baisses⟧",
+  "the single cheapest listing against": "the cheapest offer compared to",
+  "profession guides": "guides about professions",
+  "who is scanning": "who does the ⟦scans⟧",
+  "priced": "with prices"
  },
  "apres": {
   "votre santé": "votre vie",
@@ -898,7 +914,8 @@
   "vos dot peut": "vos DoT peuvent",
   "hv prix": "prix de l’HV",
   "le même classe comme cible": "la même classe que la cible",
-  "noeud en mana": "coût en mana"
+  "noeud en mana": "coût en mana",
+  "objets objets": "objets"
  },
  "phrases": {
   "rinse and repeat.": "Et on recommence.",
@@ -968,7 +985,13 @@
   "send me the deals": "Recevoir les bonnes affaires",
   "open in game, waiting for its first scan.": "Ouvert en jeu, en attente de son premier scan.",
   "the first player to scan it prices it for everyone.": "Le premier joueur qui le scanne donne les prix à tout le monde.",
-  "auction house prices on pvp alliance eu": "Prix de l’HV sur PvP Alliance EU"
+  "auction house prices on pvp alliance eu": "Prix de l’HV sur PvP Alliance EU",
+  "stop link in every edition.": "Un lien pour te désabonner dans chaque e-mail.",
+  "confirm by email first.": "Il faut d’abord confirmer par e-mail.",
+  "what world of warcraft: forever is": "World of Warcraft: Forever, c’est quoi ?",
+  "the nine profession guides": "Les neuf guides de métiers",
+  "weekly report": "Rapport de la semaine",
+  "four doors": "Quatre entrées"
  },
  "libelles": {
   "spell": "sort",
@@ -1106,6 +1129,16 @@
   "every day": "tous les jours",
   "once a week": "une fois par semaine",
   "how often": "à quelle fréquence",
-  "live": "en direct"
+  "live": "en direct",
+  "latest": "dernières nouvelles",
+  "reading": "à lire",
+  "pause ticker": "mettre en pause",
+  "trade goods": "matériaux",
+  "auction houses": "hôtels des ventes",
+  "auction listings read": "enchères lues",
+  "items new in forever": "nouveaux objets dans Forever",
+  "items in forever": "objets dans Forever",
+  "zones mapped": "zones cartographiées",
+  "top 50": "top 50"
  }
 }

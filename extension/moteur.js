@@ -9,7 +9,7 @@
   const BLOC = 'ADDRESS,ARTICLE,ASIDE,BLOCKQUOTE,BR,CENTER,DD,DETAILS,DIV,DL,DT,FIGCAPTION,FIGURE,FOOTER,FORM,H1,H2,H3,H4,H5,H6,HEADER,HR,LI,MAIN,NAV,OL,P,PRE,SECTION,SUMMARY,TABLE,TBODY,TD,TFOOT,TH,THEAD,TR,UL';
   const ESBLOC = new Set(BLOC.split(','));
   const SAUTE = new Set('SCRIPT,STYLE,NOSCRIPT,TEXTAREA,INPUT,SELECT,CODE,PRE,IFRAME,CANVAS,VIDEO,AUDIO,OBJECT,EMBED,SVG,svg,TEMPLATE'.split(','));
-  const SAUTE_SEL = (/curseforge\.com$/.test(location.hostname) ? 'h1,[class*=project-card] .name,' : '') + 'ins.adsbygoogle,[translate=no],.notranslate,.mzt,[contenteditable=true],.user-name,.guide-author,.guide-content-byline a,[class*=author-name],[href*="/profile/"],[href*="/creators/"],[href*="/user/"],[href*="/users/"],[href*="/members/"],[href*="/character/"],[href*="/characters/"],[href*="/guild/"],[class*=username],[rel~=author],.author-social-links-name,.comment-header,.wowhead-tooltip,.tooltip,#ad,[class*=talent-calc],[class*=ad-container]';
+  const SAUTE_SEL = (/curseforge\.com$/.test(location.hostname) ? 'h1,[class*=project-card] .name,' : '') + 'ins.adsbygoogle,[translate=no],.notranslate,.mzt,[contenteditable=true],.user-name,.guide-author,.guide-content-byline a,[class*=author-name],[href*="/profile/"],[href*="/creators/"],[href*="/user/"],[href*="/users/"],[href*="/members/"],[href*="/character/"],[href*="/characters/"],[href*="/guild/"],[href*="/players/"],[href*="/guilds/"],[class*=username],[rel~=author],.author-social-links-name,.comment-header,.wowhead-tooltip,.tooltip,#ad,[class*=talent-calc],[class*=ad-container]';
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const net = (s) => s.replace(/[\u200b\ufeff]/g, '').replace(/\s+/g, ' ');
   const lit = (t) => new RegExp('(?<![\\p{L}\\p{N}])(?:' + t.sort((a, b) => b.length - a.length).map(esc).join('|') + ')(?![\\p{L}\\p{N}])', 'gu');
@@ -32,7 +32,7 @@
   const entite = (a) => {
     const w = a.getAttribute && (a.getAttribute('data-wowhead') || ''); const h = (a.href || '') + '';
     const m = w.match(new RegExp('(?:^|&)' + SORTE + '=(\\d+)')) || (/wowhead\.com/.test(h) && h.match(new RegExp('[/?&]' + SORTE + '=(\\d+)')));
-    return m ? m[1] + '/' + m[2] : '';
+    const o = !m && h.match(/ahledger\.com\/items\/(\d+)-/); return m ? m[1] + '/' + m[2] : o ? 'item/' + o[1] : '';
   };
   const ENV = [[/^\/forever\//, 16], [/^\/tbc\//, 5], [/^\/wotlk\//, 8], [/^\/cata\//, 11], [/^\/mop-classic\//, 15], [/^\/classic\//, 4], [/^\/(ptr|ptr-2)\//, 2], [/^\/beta\//, 3]];
   const envDe = (href) => { try { const u = new URL(href, location.href); const e = ENV.find(([r]) => r.test(u.pathname + '/')); if (e) return e[1]; } catch (e) { /* */ } return 1; };
@@ -87,7 +87,7 @@
   const maj1 = (s, m) => (/^\p{Lu}/u.test(m) && s ? s[0].toUpperCase() + s.slice(1) : s);
   // un mot seul (« Warrior », « Arms », « Reset ») n'a pas de contexte : dictionnaire exact, jamais le traducteur
   const seul = (t) => { let k = net(t).trim(); const pt = k.match(/\s*[:.]$/); if (pt) k = k.slice(0, -pt[0].length); if (k.length > 60) return ''; const c = Object.keys(X.classes).find((x) => x.toLowerCase() === k.toLowerCase().replace(/s$/, '')) , q = specs.find((x) => x.toLowerCase() === k.toLowerCase());
-    let f = c ? pl(X.classes[c], /s$/i.test(k)) : q ? X.specs[q] : ''; if (!f) { const n = k.match(/^(level|lvl|rank|tier|phase|season|week|page|step|patch|build|top|slot|tab|row) ([\d.,–-]+)$/i); if (n) f = { level: 'Niveau', lvl: 'Niv.', rank: 'Rang', tier: 'Palier', phase: 'Phase', season: 'Saison', week: 'Semaine', page: 'Page', step: 'Étape', patch: 'Patch', build: 'Build', top: 'Top', slot: 'Emplacement', tab: 'Onglet', row: 'Ligne' }[n[1].toLowerCase()] + ' ' + n[2]; }
+    let f = c ? pl(X.classes[c], /s$/i.test(k)) : q ? X.specs[q] : ''; if (!f) { const n = k.match(/^(level|lvl|rank|tier|phase|season|week|page|step|patch|build|top|slot|tab|row) ([\d.,–-]+)$/i); const d = k.match(/^([\d.,]+)% (over|under)$/i); if (d) f = d[1] + '\u00a0% ' + (/o/i.test(d[2][0]) ? 'au-dessus' : 'en dessous'); if (n) f = { level: 'Niveau', lvl: 'Niv.', rank: 'Rang', tier: 'Palier', phase: 'Phase', season: 'Saison', week: 'Semaine', page: 'Page', step: 'Étape', patch: 'Patch', build: 'Build', top: 'Top', slot: 'Emplacement', tab: 'Onglet', row: 'Ligne' }[n[1].toLowerCase()] + ' ' + n[2]; }
     if (!f && !WH) f = nomFr(k) || a1(X.noms, k); if (!f) f = a1(BQ.libelles, qk(k)) || a1(R.LIBELLES, k.toLowerCase()); if (!f) return ''; if (/^[A-Z]/.test(k)) f = f[0].toUpperCase() + f.slice(1); return (k === k.toUpperCase() && k.length > 3 && /[A-Z]/.test(k) ? f.toUpperCase() : f) + (pt ? (/:/.test(pt[0]) ? '\u00a0:' : '.') : ''); };
   const titre = (t) => { const k = net(t).trim().toLowerCase().replace(/\s*:$/, ''); let f = R.TITRES[k] || titreClasse(t); if (!f) { const p = net(t).trim().match(/^(.{3,40}?)\s*([(–—:-].{2,60})$/); const g = p && R.TITRES[p[1].toLowerCase().trim()]; if (g) { let q = p[2]; for (const [en, fr] of DITS) q = q.split(en).join(fr); if (/^[(]/.test(q) || !/ (the|and|of|to|for|in) /i.test(q)) f = g + ' ' + q; } } if (!f) return ''; const b = net(t).trim(); return (b === b.toUpperCase() && b.length > 3 && !/^(FAQ|PVP|PVE)$/.test(b) ? f.toUpperCase() : f) + (/:$/.test(b) ? '\u00a0:' : ''); };
   const liste = (t) => { if (!/[^\s-]\s*>\s*\S/.test(t)) return ''; const P = net(t).trim().split(/(\s*(?:>=|>|≥|\/|=)\s*)/), o = []; for (let i = 0; i < P.length; i++) { if (i % 2) { o.push(' ' + P[i].trim() + ' '); continue; } const f = seul(P[i]) || a1(X.jargon, P[i].toLowerCase()); if (!f) return ''; o.push(f[0].toUpperCase() + f.slice(1)); } return o.join(''); };
@@ -217,12 +217,18 @@
   }
   // un morceau déjà repris par l'autre passage n'est jamais refait : sinon la phrase s'affiche deux fois
   const perime = (run) => run.some((n) => !n.isConnected || n.parentNode !== run[0].parentNode) || run.every((n) => { if (n.nodeType === 3) return !/\p{L}/u.test(n.nodeValue) || FAIT.has(n); const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) if (/\p{L}/u.test(x.nodeValue) && !FAIT.has(x)) return false; return true; });
+  // un nom d'objet affiché dans son propre lien : le nom officiel, sinon l'anglais, jamais une invention
+  const limace = (t) => t.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const objet = (run) => { const a = !WH && run[0].parentElement && run[0].parentElement.closest('a[href*="/items/"]'), b = a && net(run.map((n) => n.textContent).join('')).trim(), m = b && a.href.match(/\/items\/\d+-([^/?#]+)/); return m && (limace(b) === m[1] || limace(b.replace(/['’]/g, ' ')) === m[1]) ? [b, NOMS.get(cle(a)) || a1(BQ.noms, b) || ''] : null; };
+  // « PvP Alliance EU » : le nom du marché, tel qu'il est écrit dans les listes du site
+  const MARCHE = /^(?:RP PvP|Roleplay PvP|Normal|PvP|RP|Roleplay) (?:Alliance|Horde)(?: (?:US|EU|CN|KR|TW))?$/;
   async function morceau(run) {
     if (perime(run)) return;
     const pleins = run.filter((n) => /\p{L}/u.test(n.textContent)); if (!pleins.length) return;
     const brut = net(run.map((n) => n.textContent).join('')).trim();
     const txts = []; for (const n of run) { if (n.nodeType === 3) txts.push(n); else { const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) txts.push(x); } }
     if (txts.filter((x) => /\p{L}/u.test(x.nodeValue)).every((x) => FAIT.has(x)) || dejaFr(brut)) return;
+    const ob = objet(run); if (ob || MARCHE.test(brut)) { if (ob && ob[1]) for (const n of run) if (/\S/.test(n.textContent)) { if (n.nodeType === 3) n.nodeValue = ob[1]; else poseNom(n, ob[1]); break; } txts.forEach((x) => FAIT.add(x)); return; }
     // titres et petits boutons : dictionnaire exact
     const seuls = txts.filter((x) => /\S/.test(x.nodeValue)); const T = seuls.length === 1 && (titre(brut) || seul(brut) || liste(brut));
     if (T) { const x = seuls[0]; x.nodeValue = x.nodeValue.match(/^\s*/)[0] + T + x.nodeValue.match(/\s*$/)[0]; FAIT.add(x); retient(brut, [x]); bilan.titre++; return; }

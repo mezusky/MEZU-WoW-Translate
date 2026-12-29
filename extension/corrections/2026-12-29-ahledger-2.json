@@ -1,0 +1,43 @@
+{
+ "avant": {
+  "guilds it has read from blizzard": "guilds listed by Blizzard",
+  "fresh market": "new market",
+  "fresh economy": "new economy",
+  "has no realms": "is not divided into ⟦royaumes⟧",
+  "which wow forever professions make money": "which professions make money in ⟦WoW Forever⟧",
+  "first name and surname": "⟦prénom et nom⟧",
+  "what to farm, learn, gather and buy": "what to collect, learn and buy",
+  "uploads your scans": "sends your ⟦scans⟧",
+  "scans": "⟦scans⟧",
+  "scan": "⟦scan⟧",
+  "one auction house per": "there is an auction house for each",
+  "dips": "⟦baisses⟧",
+  "the single cheapest listing against": "the cheapest offer compared to",
+  "profession guides": "guides about professions",
+  "who is scanning": "who does the ⟦scans⟧",
+  "priced": "with prices"
+ },
+ "apres": {
+  "objets objets": "objets"
+ },
+ "phrases": {
+  "stop link in every edition.": "Un lien pour te désabonner dans chaque e-mail.",
+  "confirm by email first.": "Il faut d’abord confirmer par e-mail.",
+  "what world of warcraft: forever is": "World of Warcraft: Forever, c’est quoi ?",
+  "the nine profession guides": "Les neuf guides de métiers",
+  "weekly report": "Rapport de la semaine",
+  "four doors": "Quatre entrées"
+ },
+ "libelles": {
+  "latest": "dernières nouvelles",
+  "reading": "à lire",
+  "pause ticker": "mettre en pause",
+  "trade goods": "matériaux",
+  "auction houses": "hôtels des ventes",
+  "auction listings read": "enchères lues",
+  "items new in forever": "nouveaux objets dans Forever",
+  "items in forever": "objets dans Forever",
+  "zones mapped": "zones cartographiées",
+  "top 50": "top 50"
+ }
+}

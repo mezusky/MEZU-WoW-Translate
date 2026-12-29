@@ -309,5 +309,46 @@
   "en": "Up to 20, visit the trainer whenever you are in town.",
   "doit": "20",
   "interdit": "20 ans|entraîneur"
+ },
+ {
+  "en": "<a href=\"https://ahledger.com/items/18510-hide-of-the-wild\" style=\"display:flex\"><img alt=\"\"><span><span>Hide of the Wild</span></span></a>",
+  "doit": "",
+  "interdit": "Cacher"
+ },
+ {
+  "en": "<a href=\"https://ahledger.com/items/12360-arcanite-bar\" style=\"display:flex\"><img alt=\"\"><span><span>Arcanite Bar</span></span></a>",
+  "doit": "rcanite",
+  "interdit": "Arcanique"
+ },
+ {
+  "en": "<a href=\"https://ahledger.com/items/999999999-rough-imaginary-thing\" style=\"display:flex\"><img alt=\"\"><span><span>Rough Imaginary Thing</span></span></a>",
+  "doit": "Rough Imaginary Thing"
+ },
+ {
+  "en": "PvP Alliance",
+  "doit": "PvP Alliance"
+ },
+ {
+  "en": "7% under",
+  "doit": "en dessous"
+ },
+ {
+  "en": "Week 8 on US: Horde is taking 54% of the honorable kills.",
+  "doit": "US",
+  "interdit": "[Nn]ous"
+ },
+ {
+  "en": "232,647 auctions · updated 2 h ago",
+  "doit": "mis à jour il y a 2 h"
+ },
+ {
+  "en": "The site rewrites the prices: a fresh market for everyone.",
+  "doit": "march",
+  "interdit": "charges|critique"
+ },
+ {
+  "en": "AHledger counts 5,870,452 WoW Forever characters in the 148,286 guilds it has read from Blizzard.",
+  "doit": "personnages",
+  "interdit": "coques|caract"
  }
 ]
