@@ -319,6 +319,7 @@
     const corps = run.slice(); while (corps.length && !/\S/.test(corps[0].textContent)) avant.push(corps.shift()); while (corps.length && !/\S/.test(corps[corps.length - 1].textContent)) apres.unshift(corps.pop());
     const tourne = seuls.length === 1 && corps.length === 1 && corps[0].nodeType === 3 ? retourne(brut) : '';
     let s = tourne || net(corps.map(lire).join('')).replace(/([a-z]{3}[.!?])(?=[A-Z][a-z])/g, '$1 '); const d = s.match(/^\s*/)[0], q = s.match(/\s*$/)[0]; s = s.trim();
+    s = s.replace(/<a id=(\d+)>([^<]*)<\/a>s(?![\p{L}'’])/gu, (m0, i, x) => { if (!M[i][0] || M[i][1] === null) return m0; M[i][1] = pluFr(M[i][1]); PLUR.add(M[i][0]); return `<a id=${i}>${M[i][1]}</a>`; }); // « <lien>Champion</lien>s »
     // « Niveaux 10–14 : Corruption améliorée » puis la phrase : deux morceaux
     let tete = ''; const mt = s.match(/^(?:<a id=(\d+)>)?\s*Level(s?) (\d+)(?:\s?[–-]\s?(\d+))?\s*:?\s*(?:<\/a>)?\s*:?\s*(?:<a id=\d+>[\s:•]*<\/a>\s*)*:?\s*(<a id=\d+>[^<]*<\/a>)(?:\s*&\s*(<a id=\d+>[^<]*<\/a>))?\s+(?=\S)/u);
     if (mt) { const g = `Niveau${mt[4] ? 'x' : ''} ${mt[3]}${mt[4] ? '-' + mt[4] : ''}\u00a0:`; tete = `${mt[1] ? `<a id=${mt[1]}>${g}</a>` : g} ${mt[5]}${mt[6] ? ' et ' + mt[6] : ''}. `; s = s.slice(mt[0].length).replace(/^(Gives|Increases|Buffs|Allows|Reduces|Lets|Makes)\b/i, (m) => 'It ' + m.toLowerCase()).replace(/^\p{Ll}/u, (m) => m.toUpperCase()); }
@@ -392,6 +393,8 @@
   function lieux(f) {
     const w = document.createTreeWalker(f, 4), L = []; let x; while ((x = w.nextNode())) if (/\S/.test(x.nodeValue)) L.push(x);
     const art = { m: 'le ', f: 'la ', p: 'les ' }, de = { m: 'du ', f: 'de la ', p: 'des ' }, a = { m: 'au ', f: 'à la ', p: 'aux ' };
+    // « Horde les joueurs » -> « Les joueurs de la Horde »
+    L.forEach((n, i) => { const c = n.nodeValue.trim(), s = L[i + 1]; if (!/^(?:Horde|Alliance)$/.test(c) || !s || !/^\s*les joueurs(?!\p{L})/iu.test(s.nodeValue)) return; s.nodeValue = s.nodeValue.replace(/^\s*les joueurs/i, ''); const deb = !i || /[.!?]\s*$/.test(L[i - 1].nodeValue), T = (deb ? 'Les' : 'les') + ' joueurs de ' + (c === 'Horde' ? 'la ' : 'l’'); if (i) L[i - 1].nodeValue = L[i - 1].nodeValue.replace(/\s*$/, ' ' + T); else { let t = n; while (t.parentNode && t.parentNode !== f) t = t.parentNode; f.insertBefore(document.createTextNode(T), t); } });
     L.forEach((n, i) => {
       const g = genre(n.nodeValue.trim()); if (!g) return; const av = i && L[i - 1];
       if (av) av.nodeValue = av.nodeValue.replace(/(^|[\s(])(dans|via|vers|par|sur|pour|avec|sous|rejoindre|entrer dans|atteindre|nettoyer|terminer|visiter|quitter|et|ou|que) $/i, (m) => m + art[g]).replace(/(^|[\s(])(d)(?:e |['’]\s?)$/i, (m, p, d) => p + (d === 'D' ? de[g][0].toUpperCase() + de[g].slice(1) : de[g])).replace(/(^|[\s(])(à) $/i, (m, p) => p + a[g]).replace(/(^|[\s(])(entrer|accéder) $/i, (m, p, v) => p + v + (/^e/i.test(v) ? ' dans ' + art[g] : ' ' + a[g]));
