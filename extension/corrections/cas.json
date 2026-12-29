@@ -123,5 +123,15 @@
   "en": "Use this macro to stop your current drain.",
   "doit": "macro",
   "interdit": "[Cc]e macro|courant"
+ },
+ {
+  "en": "the bread and butter of the rotation consists of casting <ins>Fire Blast on cooldown</ins>, <ins>Arcane Missiles whenever Missile Barrage procs</ins>, and <ins>Fireball until you've got 3 stacks of Heating Up</ins>.",
+  "doit": "base",
+  "interdit": "pain|beurre|cooldown|whenever|until"
+ },
+ {
+  "en": "<span>Before </span><span><span><img alt=\"\"><span>Wrack</span></span></span><span> you can no longer use this, and </span><strong>it is really bad</strong><span>.</span>",
+  "doit": "plus",
+  "interdit": "no longer|really"
  }
 ]

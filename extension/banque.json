@@ -155,7 +155,9 @@
   "Scroll of Protection": "Parchemin de protection",
   "Scroll of Stamina": "Parchemin d’Endurance",
   "Shadow Bolt": "Trait de l’ombre",
-  "Fel Concentration": "Concentration corrompue"
+  "Fel Concentration": "Concentration corrompue",
+  "Power Infusion": "Infusion de puissance",
+  "Frostfire": "Givrefeu"
  },
  "avant": {
   "alot": "a lot",
@@ -423,7 +425,7 @@
   "to spawn": "to appear",
   "canceling your current drain or recasting": "interrupting the drain you are casting, or casting again",
   "will auto chance depending": "will change automatically depending",
-  "shadow wrath gear is so big, even if it's lower levels than you": "equipment with shadow wrath is very strong, even if its level is lower than yours",
+  "shadow wrath gear is so big, even if it's lower levels than you": "equipment with ⟦Colère de l’ombre⟧ is very strong, even if its level is lower than yours",
   "rank upgrades matter a ton": "the new ranks of your spells are very important",
   "every few levels": "regularly",
   "the better you get at balancing your mana and health, the easier leveling gets": "if you balance your mana and health well, leveling is easier",
@@ -475,7 +477,16 @@
   "is female": "is the female version",
   "is male": "is the male version",
   "whole guide updated": "the whole guide is updated",
-  "is unlocked - cast": "is available, use"
+  "is unlocked - cast": "is available, use",
+  "the bread and butter of the rotation consists of": "the basis of the rotation is",
+  "bread and butter": "basis",
+  "deep fire": "⟦full Feu⟧",
+  "deep frost": "⟦full Givre⟧",
+  "deep arcane": "⟦full Arcanes⟧",
+  "get into the deep fire talents": "take the ⟦full Feu⟧ talents",
+  "sub-speccing into": "with a few points in",
+  "subspeccing into": "with a few points in",
+  "proc-based": "based on ⟦procs⟧"
  },
  "apres": {
   "votre santé": "votre vie",
@@ -585,7 +596,12 @@
   "notre dot peut": "nos DoT peuvent",
   "votre dot existant va": "vos DoT existants vont",
   "de les ennemis": "des ennemis",
-  "mouseover fiable macro": "mouseover fiable en macro"
+  "mouseover fiable macro": "mouseover fiable en macro",
+  "jeté à l'avance": "lancez à l’avance",
+  "le pain et le beurre": "la base",
+  "rotation du feu de gel": "rotation Givrefeu",
+  "sortir du mana": "à court de mana",
+  "hors de mana": "à court de mana"
  },
  "phrases": {
   "rinse and repeat.": "Et on recommence.",

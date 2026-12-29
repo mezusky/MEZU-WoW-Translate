@@ -1,0 +1,26 @@
+{
+ "noms": {
+  "Power Infusion": "Infusion de puissance",
+  "Frostfire": "Givrefeu"
+ },
+ "avant": {
+  "the bread and butter of the rotation consists of": "the basis of the rotation is",
+  "bread and butter": "basis",
+  "deep fire": "⟦full Feu⟧",
+  "deep frost": "⟦full Givre⟧",
+  "deep arcane": "⟦full Arcanes⟧",
+  "shadow wrath": "⟦Colère de l’ombre⟧",
+  "shadow wrath gear is so big, even if it's lower levels than you": "equipment with ⟦Colère de l’ombre⟧ is very strong, even if its level is lower than yours",
+  "get into the deep fire talents": "take the ⟦full Feu⟧ talents",
+  "sub-speccing into": "with a few points in",
+  "subspeccing into": "with a few points in",
+  "proc-based": "based on ⟦procs⟧"
+ },
+ "apres": {
+  "jeté à l'avance": "lancez à l’avance",
+  "le pain et le beurre": "la base",
+  "rotation du feu de gel": "rotation Givrefeu",
+  "sortir du mana": "à court de mana",
+  "hors de mana": "à court de mana"
+ }
+}
