@@ -25,7 +25,7 @@
    - `libelles` mot ou bouton seul -> français
 3. Dans `extension/` : `python3 corriger.py corrections/le-lot.json`
 4. Ajouter à `cas.json` le cas corrigé (`en`, `doit`, `interdit`).
-5. Rejouer tous les cas dans Chrome : pousser, puis dans la page charger depuis raw.githubusercontent, dans cet ordre : lexique, noms, regles, banque, moteur, corrections/verifie. Vider le body, `await MZT.lance({stock:null,suivi(){}})`, puis `await verifieMZT(cas)`. Tout doit passer (64/64 au 29 décembre).
+5. Rejouer tous les cas dans Chrome : pousser, puis dans la page charger depuis raw.githubusercontent, dans cet ordre : lexique, noms, regles, banque, moteur, corrections/verifie. Vider le body, `await MZT.lance({stock:null,suivi(){}})`, puis `await verifieMZT(cas)`. Tout doit passer (73/73 au 29 décembre).
 6. Relire une vraie page. Sur une page longue, ne pas attendre `MZT.lance` dans l'appel (coupure à 45 s). Sur Mobalytics, charger `pause.js` en premier.
 7. Copier `banque.json` dans `extension/traductions.json` du hub, pousser, vérifier en ligne. Si la mise en ligne Cloudflare échoue, un nouveau commit la relance.
 8. Si le moteur ou les règles changent : recopier vers `extension-mezusky/traduction/`, refaire le zip. Il faut alors une nouvelle version chez Google.
@@ -46,9 +46,10 @@
 - Si aucune page n'a de barre Mezusky, l'option de traduction est sans doute coupée.
 - AHledger bloque le chargement depuis raw.githubusercontent : il ne se teste qu'avec l'extension installée.
 
+- Tester le moteur sur https://mobalytics.gg/lol (l'extension installée ne s'y charge pas), sinon les deux moteurs se mélangent.
+
 ## Reste à faire
-- AHledger : phrases testées à part, page réelle jamais vue traduite. Recharger la 1.6.0 corrigée puis ouvrir https://ahledger.com/.
-- La barre « Traduction en cours… » (page.js) n'a pas encore été vue dans l'extension installée.
+- AHledger : page réelle vue traduite le 29 décembre ; revérifier après rechargement que les objets portent leur nom officiel (numéro lu dans /items/ID-nom).
 - Après validation par Google : `TRAD_EN_LIGNE=true` dans `contenu.js` du hub.
 - Phrases encore maladroites : commentaires de joueurs, « le/la » devant les noms de sorts, passages longs.
 - À étudier : ajouter WoWSims et MythicSim aux sites traduits.

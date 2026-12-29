@@ -18,7 +18,10 @@
   "priced": "with prices"
  },
  "apres": {
-  "objets objets": "objets"
+  "objets objets": "objets",
+  "votre scans": "vos scans",
+  "fabriquer de l'or": "gagner de l’or",
+  "fabriquer de l’or": "gagner de l’or"
  },
  "phrases": {
   "stop link in every edition.": "Un lien pour te désabonner dans chaque e-mail.",
@@ -26,7 +29,10 @@
   "what world of warcraft: forever is": "World of Warcraft: Forever, c’est quoi ?",
   "the nine profession guides": "Les neuf guides de métiers",
   "weekly report": "Rapport de la semaine",
-  "four doors": "Quatre entrées"
+  "four doors": "Quatre entrées",
+  "which wow forever professions make money": "Quels métiers rapportent de l’or dans WoW Forever ?",
+  "biggest climbers on us": "Les plus belles progressions (US)",
+  "biggest climbers on eu": "Les plus belles progressions (EU)"
  },
  "libelles": {
   "latest": "dernières nouvelles",
