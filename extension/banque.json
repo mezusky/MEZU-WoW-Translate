@@ -467,7 +467,10 @@
   "for greatly buff": "to greatly improve",
   "gives you more range on": "increases the range of",
   "max range increase": "maximum range",
-  "spec for you": "specialization for you"
+  "spec for you": "specialization for you",
+  "professions": "⟦métiers⟧",
+  "profession": "⟦métier⟧",
+  "profession objects": "objects from professions"
  },
  "apres": {
   "votre santé": "votre vie",
@@ -557,7 +560,11 @@
   "certains des meilleures survies": "l’une des meilleures survies",
   "drain de courant": "drain en cours",
   "court-ciel": "plus courts",
-  "tics": "ticks"
+  "tics": "ticks",
+  "cette métier": "ce métier",
+  "la métier": "le métier",
+  "une métier": "un métier",
+  "toutes les métiers": "tous les métiers"
  },
  "phrases": {
   "rinse and repeat.": "Et on recommence.",
