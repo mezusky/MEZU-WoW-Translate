@@ -25,7 +25,7 @@
    - `libelles` mot ou bouton seul -> français
 3. Dans `extension/` : `python3 corriger.py corrections/le-lot.json`
 4. Ajouter à `cas.json` le cas corrigé (`en`, `doit`, `interdit`).
-5. Rejouer tous les cas dans Chrome : pousser, puis dans la page charger depuis raw.githubusercontent, dans cet ordre : lexique, noms, regles, banque, moteur, corrections/verifie. Vider le body, `await MZT.lance({stock:null,suivi(){}})`, puis `await verifieMZT(cas)`. Tout doit passer (74/74 au 29 décembre).
+5. Rejouer tous les cas dans Chrome : pousser, puis dans la page charger depuis raw.githubusercontent, dans cet ordre : lexique, noms, regles, banque, moteur, corrections/verifie. Vider le body, `await MZT.lance({stock:null,suivi(){}})`, puis `await verifieMZT(cas)`. Tout doit passer (79/79 au 29 décembre, quatre fois de suite).
 6. Relire une vraie page. Sur une page longue, ne pas attendre `MZT.lance` dans l'appel (coupure à 45 s). Sur Mobalytics, charger `pause.js` en premier.
 7. Copier `banque.json` dans `extension/traductions.json` du hub, pousser, vérifier en ligne. Si la mise en ligne Cloudflare échoue, un nouveau commit la relance.
 8. Si le moteur ou les règles changent : recopier vers `extension-mezusky/traduction/`, refaire le zip. Il faut alors une nouvelle version chez Google.
@@ -44,12 +44,18 @@
 - « à 10 ans » : un nombre après at/from/until est un niveau (règle dans AVANT).
 - « DoT » seul devient « point » : le garder dans une balise.
 - Si aucune page n'a de barre Mezusky, l'option de traduction est sans doute coupée.
+- Mobalytics écrit la phrase avec des trous (`data-lexical-decorator` vide), puis ajoute les noms de sorts. Traduite trop tôt, elle sortait fausse une fois sur deux (« et le rendu instantané »). `attend()` patiente 4 s au plus, et `phraseDe()` reprend la phrase entière. Dans `cas.json`, « trous » : délai en ms pour rejouer ce cas.
+- Navigateurs : l'extension s'installe sur Chrome, Edge, Opera, Brave et Vivaldi (ordinateur). La traduction n'est confirmée que sur Chrome 138+ et Edge 148+ : ne pas la promettre ailleurs.
 - AHledger bloque le chargement depuis raw.githubusercontent : il ne se teste qu'avec l'extension installée.
 
 - Tester le moteur sur https://mobalytics.gg/lol (l'extension installée ne s'y charge pas), sinon les deux moteurs se mélangent.
 
+## Qui fait quoi
+- Cette branche et l'extension entière : conversation « traduction / extension ». Le site mezusky.com : une autre conversation, n'y toucher que pour `extension/traductions.json`.
+- C'est Mezusky qui envoie à Google.
+
 ## Reste à faire
 - AHledger, Wowhead et Mobalytics vérifiés le 29 décembre avec l’extension installée. L’alerte de boss avec image n’a pas encore été vue en vrai.
-- Après validation par Google : `TRAD_EN_LIGNE=true` dans `contenu.js` du hub.
+- Quand Google aura validé la 1.6 : le dire à Mezusky, pour qu'il fasse passer la traduction de « Bientôt » à disponible sur le site (`TRAD_EN_LIGNE=true` dans `contenu.js`, par l'autre conversation).
 - Phrases encore maladroites : commentaires de joueurs, « le/la » devant les noms de sorts, passages longs.
 - À étudier : ajouter WoWSims et MythicSim aux sites traduits.
