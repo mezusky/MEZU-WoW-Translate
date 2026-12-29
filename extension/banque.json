@@ -1195,7 +1195,7 @@
   "is arguably even worse": "is probably even worse",
   "when you are levelling": "while leveling",
   "levelling": "leveling",
-  "can be a struggle": "is often missing",
+  "can be a struggle": "is often difficult",
   "does not stack": "is not cumulative",
   "do not stack": "are not cumulative",
   "an extra time": "one more time",
@@ -1247,7 +1247,7 @@
   "a high ceiling": "a lot of room for improvement",
   "solo-content monsters": "very strong solo players",
   "you can skin": "you can ⟦dépecer⟧",
-  "while skinning": "when you skin animals",
+  "while skinning": "with Skinning",
   "go skinning and leatherworking": "choose Skinning and Leatherworking",
   "a decent bit of gold": "quite a lot of gold",
   "in turn": "therefore",
@@ -1265,7 +1265,17 @@
   "focus spender": "ability that consumes ⟦focalisation⟧",
   "slow start leveling": "slow start",
   "damage modifier": "⟦multiplicateur de dégâts⟧",
-  "be quickly picked up by": "be quickly learned by"
+  "be quickly picked up by": "be quickly learned by",
+  "picks up steam": "becomes stronger",
+  "pick up steam": "become stronger",
+  "later ranks optional": "⟦rangs suivants facultatifs⟧",
+  "first rank is valuable": "the first rank is useful",
+  "save every copper": "keep every coin",
+  "soloing elite enemies": "killing elites alone",
+  "step up to the task": "do it",
+  "good sustain": "good healing",
+  "stretching those gold coins": "saving gold",
+  "limited use with": "not very useful with"
  },
  "apres": {
   "votre santé": "votre vie",
@@ -1733,7 +1743,11 @@
   "this is mutually exclusive with *k*'s {mark of the wild}.": "Ne se cumule pas avec {mark of the wild} du *k*.",
   "this is mutually exclusive with *k*'s {blessing of might}.": "Ne se cumule pas avec {blessing of might} du *k*.",
   "this is mutually exclusive with *k*'s {blessing of kings}.": "Ne se cumule pas avec {blessing of kings} du *k*.",
-  "this is mutually exclusive with *k*'s {power word: fortitude}.": "Ne se cumule pas avec {power word: fortitude} du *k*."
+  "this is mutually exclusive with *k*'s {power word: fortitude}.": "Ne se cumule pas avec {power word: fortitude} du *k*.",
+  "core cat form damage ability.": "Capacité de dégâts de base en forme de félin.",
+  "essential movement speed for leveling.": "Vitesse de déplacement indispensable pour le leveling.",
+  "druids can profit from a number of professions during leveling.": "Plusieurs métiers sont intéressants pour le druide pendant le leveling.",
+  "can feel slow before bear form and cat form become available.": "Peut sembler lent avant d’avoir la forme d’ours et la forme de félin."
  },
  "libelles": {
   "spell": "sort",

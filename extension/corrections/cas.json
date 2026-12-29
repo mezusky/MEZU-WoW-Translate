@@ -914,5 +914,15 @@
   "en": "Demon Trainers sell books that teach your demons new abilities.",
   "doit": "maîtres des démons vendent",
   "interdit": "vendez"
+ },
+ {
+  "en": "Complete these quests to unlock your shapeshifting forms.",
+  "doit": "formes",
+  "interdit": "formulaire"
+ },
+ {
+  "en": "Buying new ranks can be a struggle when you are poor.",
+  "doit": "difficile",
+  "interdit": "manquant"
  }
 ]

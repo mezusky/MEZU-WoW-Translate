@@ -80,3 +80,5 @@
 - `dofus/` : essai DOFUS anglais (11 phrases, encore brouillon). Pas livré. Espagnol non testé : le pack de langue de Chrome n'est pas téléchargé. Sites et autorisations à décider avec Mezusky.
 - Piste sérieuse pour un français vraiment naturel : `LanguageModel` (IA intégrée à Chrome, gratuite, sur l'ordinateur), disponible en français dans son Chrome mais à télécharger (plusieurs Go). Pas téléchargée, pas testée : lui demander.
 - Le moteur à règles plafonne : chaque nouvelle page montre encore des phrases maladroites.
+
+- Suite de la nuit : guides de leveling Wowhead relus (Démoniste, Chasseur, Chasseur Survie, Voleur Assassinat, début du Druide Farouche). Les guides par spé de Wowhead partagent beaucoup de phrases : modèles ajoutés dans la banque. L'IA de Chrome est refusée par Mezusky (trop lourde) : ne plus la proposer.
