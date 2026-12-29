@@ -49,7 +49,7 @@
 - Tester le moteur sur https://mobalytics.gg/lol (l'extension installée ne s'y charge pas), sinon les deux moteurs se mélangent.
 
 ## Reste à faire
-- AHledger : page réelle vue traduite le 29 décembre ; revérifier après rechargement que les objets portent leur nom officiel (numéro lu dans /items/ID-nom).
+- AHledger, Wowhead et Mobalytics vérifiés le 29 décembre avec l’extension installée. L’alerte de boss avec image n’a pas encore été vue en vrai.
 - Après validation par Google : `TRAD_EN_LIGNE=true` dans `contenu.js` du hub.
 - Phrases encore maladroites : commentaires de joueurs, « le/la » devant les noms de sorts, passages longs.
 - À étudier : ajouter WoWSims et MythicSim aux sites traduits.
