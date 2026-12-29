@@ -1,0 +1,85 @@
+{
+  "manifest_version": 3,
+  "name": "Mezusky",
+  "version": "1.6.0",
+  "description": "Les sites WoW en français, les faux sites Ankama et Blizzard bloqués, l'actu de Mezusky et le jeu Passe-Mondes.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Mezusky",
+    "default_icon": {
+      "16": "img/icon16.png",
+      "32": "img/icon32.png",
+      "48": "img/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "img/icon16.png",
+    "32": "img/icon32.png",
+    "48": "img/icon48.png",
+    "128": "img/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "webNavigation",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://passe-mondes.mezusky.workers.dev/*",
+    "https://www.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mezusky.github.io/passe-mondes/*"
+      ],
+      "js": [
+        "sync-passe-mondes.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "config.js",
+        "yt-boss.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "img/boss/*"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
+  "homepage_url": "https://mezusky.com/",
+  "externally_connectable": {
+    "matches": [
+      "https://mezusky.com/*"
+    ]
+  },
+  "optional_host_permissions": [
+    "https://www.wowhead.com/*",
+    "https://mobalytics.gg/*",
+    "https://www.icy-veins.com/*",
+    "https://wow-forever.gg/*",
+    "https://murlok.io/*",
+    "https://www.curseforge.com/*",
+    "https://www.raidbots.com/*",
+    "https://warcraftmaps.com/*",
+    "https://hallofmogs.com/*",
+    "https://ahledger.com/*"
+  ]
+}
