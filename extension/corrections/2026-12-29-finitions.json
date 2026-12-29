@@ -1,9 +1,44 @@
 {
  "avant": {
-  "resummon": "new summon", "after a wipe": "after the death of the group", "curse and bane every boss": "put a curse and a ⟦Plaie⟧ on every boss", "a fresh sayaad": "summoning a new Sayaad", "wand it instead": "use your wand instead", "full health with mana missing": "full health when you are missing mana", "put your whole set": "put all your dots",
-  "it keeps it going": "it continues", "for pvp and": "for ⟦PvP⟧ and", "keep a couple of soul shards spare": "keep a few extra ⟦fragments d’âme⟧", "faster than": "faster than", "to get to grips with": "to master", "theorycrafter": "⟦theorycrafter⟧", "theorycrafting": "⟦theorycrafting⟧", "runs the wrong way": "flees in the wrong direction", "scouts ahead": "lets you look ahead",
-  "bgs": "⟦champs de bataille⟧", "no famous drain tank version": "the famous drain tank build does not exist", "prices it for everyone": "gives its prices to everyone", "auction item sales price": "sale price of items at the auction house"
+  "resummon": "new summon",
+  "after a wipe": "after the death of the group",
+  "curse and bane every boss": "put a curse and a ⟦Plaie⟧ on every boss",
+  "a fresh sayaad": "summoning a new Sayaad",
+  "wand it instead": "use your wand instead",
+  "full health with mana missing": "full health when you are missing mana",
+  "put your whole set": "put all your dots",
+  "it keeps it going": "it continues",
+  "for pvp and": "for ⟦PvP⟧ and",
+  "keep a couple of soul shards spare": "keep a few extra ⟦fragments d’âme⟧",
+  "faster than": "faster than",
+  "to get to grips with": "to master",
+  "theorycrafter": "⟦theorycrafter⟧",
+  "theorycrafting": "⟦theorycrafting⟧",
+  "runs the wrong way": "flees in the wrong direction",
+  "scouts ahead": "lets you look ahead",
+  "bgs": "⟦champs de bataille⟧",
+  "no famous drain tank version": "the famous drain tank build does not exist",
+  "prices it for everyone": "gives its prices to everyone",
+  "auction item sales price": "sale price of items at the auction house",
+  "corpse run": "walk back from the graveyard"
  },
- "apres": { "patrons": "boss", "lingette": "wipe", "curriculum vitae": "nouvelle invocation", "les pierres de vie": "les pierres de soins", "soins gratuite": "soins gratuits", "dans votre infobulles": "dans vos infobulles", "le croisade écarlate": "The Burning Crusade", "maître de classe de démons": "maître des démons", "vous monter lentement": "vous montez lentement", "votre métiers": "vos métiers", "vos dot peut": "vos DoT peuvent", "hv prix": "prix de l’HV" },
- "phrases": { "open in game, waiting for its first scan.": "Ouvert en jeu, en attente de son premier scan.", "the first player to scan it prices it for everyone.": "Le premier joueur qui le scanne donne les prix à tout le monde.", "auction house prices on pvp alliance eu": "Prix de l’HV sur PvP Alliance EU" }
+ "apres": {
+  "patrons": "boss",
+  "lingette": "wipe",
+  "curriculum vitae": "nouvelle invocation",
+  "les pierres de vie": "les pierres de soins",
+  "soins gratuite": "soins gratuits",
+  "dans votre infobulles": "dans vos infobulles",
+  "le croisade écarlate": "The Burning Crusade",
+  "maître de classe de démons": "maître des démons",
+  "vous monter lentement": "vous montez lentement",
+  "votre métiers": "vos métiers",
+  "vos dot peut": "vos DoT peuvent",
+  "hv prix": "prix de l’HV"
+ },
+ "phrases": {
+  "open in game, waiting for its first scan.": "Ouvert en jeu, en attente de son premier scan.",
+  "the first player to scan it prices it for everyone.": "Le premier joueur qui le scanne donne les prix à tout le monde.",
+  "auction house prices on pvp alliance eu": "Prix de l’HV sur PvP Alliance EU"
+ }
 }
