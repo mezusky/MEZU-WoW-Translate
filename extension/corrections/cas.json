@@ -1,0 +1,127 @@
+[
+ {
+  "en": "however it's extraordinarily mana intensive and you have to drink for mana every few mobs.",
+  "doit": "quantité de mana",
+  "interdit": "intensif"
+ },
+ {
+  "en": "This means we can no longer use <span><span><img alt=\"\"><span>Curse of the Elements</span></span></span> as your third effect and you have to use <span><span><img alt=\"\"><span>Siphon Life</span></span></span>.",
+  "doit": "Siphon de vie",
+  "interdit": "no longer"
+ },
+ {
+  "en": "Simply put, if <span><span><img alt=\"\"><span>Corruption</span></span></span> normally does damage every 3 seconds, channeling <span><span><img alt=\"\"><span>Wrack</span></span></span> makes it tick every 1.5 seconds while the channel is active.",
+  "doit": "secondes",
+  "interdit": "Simply|normally"
+ },
+ {
+  "en": "While all the secondary professions are helpful while leveling, <span><span><img alt=\"\"><span>First Aid</span></span></span> stands out the most and is another very popular option. This allows you to make potions and very helpful bandages out of cloth you'll find on the mobs to quickly heal yourself and you demon. I use bandages constantly while leveling.",
+  "doit": "bandages",
+  "interdit": "While|This allows|constantly"
+ },
+ {
+  "en": "(Altho not suggested to the regen bug giving extremely high mana regen when you drink durign <span><span><img alt=\"\"><span>Soul Harvest</span></span></span>).",
+  "doit": "pendant",
+  "interdit": "vous Boire"
+ },
+ {
+  "en": "<span><span><img alt=\"\"><span>Shadow Bolt</span></span></span><span> Rank 2</span>",
+  "doit": "Rang 2",
+  "interdit": "sonné"
+ },
+ {
+  "en": "<strong>Level 34</strong><strong>:</strong><strong> </strong><span><span><img alt=\"\"><span>Grim Reach</span></span></span><span> Finishing </span><span><span><img alt=\"\"><span>Grim Reach</span></span></span> for the max range increase.",
+  "doit": "Niveau 34",
+  "interdit": "Finishing"
+ },
+ {
+  "en": "Before <span><span><img alt=\"\"><span>Wrack</span></span></span> is unlocked - Cast <span><span><img alt=\"\"><span>Drain Life</span></span></span> or shoot your wand.",
+  "doit": "baguette",
+  "interdit": "cast"
+ },
+ {
+  "en": "Sacrificing the <span><span><img alt=\"\"><span>Summon Imp</span></span></span> is the fan favorite and increases your Shadow damage by 15%.",
+  "doit": "diablotin",
+  "interdit": "Invocation|[Pp]im"
+ },
+ {
+  "en": "At Level 10, make sure you complete your Warlock class quest for <span><span><img alt=\"\"><span>Summon Voidwalker</span></span></span>. The Voidwalker is a MASSIVE upgrade for leveling because it can hold agro on multiple enemies.",
+  "doit": "marcheur du Vide",
+  "interdit": "Invocation|agro"
+ },
+ {
+  "en": "Make sure to have a <span><span><img alt=\"\"><span>Create Healthstone</span></span></span> in your bags to heal during your AoE if needed.",
+  "doit": "une pierre de soins",
+  "interdit": "Création"
+ },
+ {
+  "en": "Your trainer will give you a quest early to obtain your <span><span><img alt=\"\"><span>Summon Imp</span></span></span>.",
+  "doit": "maître de classe",
+  "interdit": "entraîneur|de classe de classe"
+ },
+ {
+  "en": "The Haste isn't that helpful as it's only casting speed.",
+  "doit": "hâte",
+  "interdit": "[Ll]e [Hh]âte"
+ },
+ {
+  "en": "Once you get into the 40's you can respec and put those three points into <span><span><img alt=\"\"><span>Suppression</span></span></span>.",
+  "doit": "niveau 40",
+  "interdit": "années|respecter"
+ },
+ {
+  "en": "Let the Tank gather some agro.",
+  "doit": "attention des ennemis",
+  "interdit": "char|réservoir"
+ },
+ {
+  "en": "It gives buffs to your pet and your DoT ticks faster.",
+  "doit": "buffs",
+  "interdit": "passionnés|tiques|⟦"
+ },
+ {
+  "en": "One more important thing is the final tick. Because <span><span><img alt=\"\"><span>Wrack</span></span></span> speeds up our DoT ticks without changing their duration, our last full tick usually won’t line up perfectly with when the DoT expires.",
+  "doit": "DoT",
+  "interdit": "⟦|tique|coche"
+ },
+ {
+  "en": "/cast [@mouseover,harm,nodead] [] Corruption",
+  "doit": "/cast [@mouseover,harm,nodead] [] Corruption",
+  "interdit": "nuire"
+ },
+ {
+  "en": "Human Warlocks have 1% Spell Crit Chance and also get 10% Spirit.",
+  "doit": "Humain",
+  "interdit": "orthographe"
+ },
+ {
+  "en": "If you are leveling <span><span><img alt=\"\"><span>Enchanting</span></span></span> yourself then you can also craft one once you reach 10 <span><span><img alt=\"\"><span>Enchanting</span></span></span>.",
+  "doit": "Enchantement",
+  "interdit": "niv(ez|eler)"
+ },
+ {
+  "en": "10% of Warlock Spell Healing",
+  "doit": "soins",
+  "interdit": "Healing"
+ },
+ {
+  "en": "They're a large portion of your damage until you reach the 30's and still used regularly afterwards.Getting a good Wand early is one of the biggest upgrades you can make while leveling.Your DoTs and Demon can keep dealing damage while you Wand for free, letting you kill enemies without spending any Mana.",
+  "doit": "DoT",
+  "interdit": "Bauche|afterwards"
+ },
+ {
+  "en": "I <strong>HIGHLY</strong> recommend them if you're playing on PvP servers to help run away from enemies.",
+  "doit": "recommande",
+  "interdit": "Faites"
+ },
+ {
+  "en": "The Spell Power is our strongest stat.",
+  "doit": "puissance des sorts",
+  "interdit": "[Ll]e puissance"
+ },
+ {
+  "en": "Use this macro to stop your current drain.",
+  "doit": "macro",
+  "interdit": "[Cc]e macro|courant"
+ }
+]
