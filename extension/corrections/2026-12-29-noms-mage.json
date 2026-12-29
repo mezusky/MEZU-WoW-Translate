@@ -1,0 +1,41 @@
+{
+ "noms": {
+  "Wand Specialization": "Spécialisation Baguette",
+  "Improved Channeling": "Canalisation améliorée",
+  "Arcane Resilience": "Résistance des arcanes",
+  "Arcane Subtlety": "Subtilité des arcanes",
+  "Magic Absorption": "Absorption de magie",
+  "Arcane Concentration": "Concentration des arcanes",
+  "Missile Barrage": "Barrage de projectiles",
+  "Arcane Geometry": "Géométrie des arcanes",
+  "Arcane Impact": "Impact des arcanes",
+  "Arcane Shielding": "Sauvegarde des arcanes",
+  "Arcane Meditation": "Méditation des arcanes",
+  "Arcane Wrath": "Colère des arcanes",
+  "Arcane Mind": "Esprit des arcanes",
+  "Arcane Instability": "Instabilité des arcanes",
+  "Improved Frostbolt": "Éclair de givre amélioré",
+  "Improved Frost Nova": "Nova de givre améliorée",
+  "Permafrost": "Gel prolongé",
+  "Frost Channeling": "Canalisation du givre",
+  "Arctic Reach": "Allonge arctique",
+  "Winter's Chill": "Froid hivernal",
+  "Improved Blizzard": "Blizzard amélioré",
+  "Improved Cone of Cold": "Cône de froid amélioré",
+  "Frost Warding": "Protection contre le Givre",
+  "Improved Fire Blast": "Trait de feu amélioré",
+  "Improved Scorch": "Brûlure améliorée",
+  "Improved Flamestrike": "Choc de flammes amélioré",
+  "Improved Fire Ward": "Gardien de feu amélioré",
+  "Master of Elements": "Maître des éléments",
+  "Ice Shards": "Éclats de glace",
+  "Glacial Spike": "Pointe glaciaire",
+  "Unbridled Wrath": "Colère déchaînée",
+  "Iron Will": "Volonté de fer"
+ },
+ "apres": {
+  "plâtres": "sorts",
+  "un plâtre": "un sort",
+  "de plâtre": "de sort"
+ }
+}
