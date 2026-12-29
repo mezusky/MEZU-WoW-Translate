@@ -175,10 +175,12 @@
     if (brut) for (const m of brut.matchAll(/<a id=(\d+)>([^<]*)<\/a>/g)) if (!M[m[1]][0] && !bas.replace(/['’]/g, '').includes(m[2].toLowerCase().replace(/['’]/g, '').slice(0, 7))) n += 0.8;
     return n;
   }
+  // ce qu'il reste à traduire une fois les noms français retirés
+  const vide = (p, M) => !/[a-z]{2}/i.test(p.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, i, x) => (M[i][1] !== null ? '' : ' ' + x + ' ')).replace(/<[^>]*>/g, ''));
   async function essai(p, M) {
     const env = p.match(/^<a id=(\d+)>([^<]+)<\/a>(\s*[.!?:]*)$/); // toute la phrase est en gras ou en couleur
     if (env && M[env[1]][0] && M[env[1]][1] === null && / /.test(env[2])) { const o = await essai(env[2], M); return o ? `<a id=${env[1]}>${o}</a>${env[3]}` : null; }
-    if (!/[a-z]{2}/i.test(p.replace(/<a id=\d+>[^<]*<\/a>/g, ''))) return p;
+    if (vide(p, M)) return p;
     const A = await traduit(p); let best = A, n = note(p, A, M); const q = plat(p, M);
     if (q !== p && n > 0.15) { const B = await traduit(q), k = note(q, B, M, p); if (k < n) { best = B; n = k; } }
     if (n > 2.5 && /[;,–—]| - /.test(q)) { // phrase longue mal partie : on la coupe en deux
@@ -223,12 +225,16 @@
     if (/^\s*(?:#show|\/(?:cast|use|tar|target|petattack|equipslot|castsequence|startattack|stopcasting|click|run|script)\b)|\[(?:@|mod|nochanneling|pet:)/i.test(brut)) { txts.forEach((x) => FAIT.add(x)); return; } // macros : telles quelles
     if (!WH && seuls.length === 1 && !/\s/.test(brut) && !dejaFr(brut)) { txts.forEach((x) => FAIT.add(x)); return; } // un mot inconnu tout seul (pseudo, nom) : on n'invente rien
     const M = [], avant = [], apres = []; const pose = (el, t, g) => { M.push([el, t, g, el && t !== '•' ? qk(el.textContent) : '']); return `<a id=${M.length - 1}>${t}</a>`; };
+    // Mobalytics emballe chaque bout de phrase : les emballages identiques sont retirés, puis remis autour du texte français
+    const allure = (n) => { const c = getComputedStyle(n); return [c.color, c.fontWeight, c.fontStyle, c.fontSize, c.backgroundColor, c.textDecorationLine].join(); };
+    const nus = WH ? [] : run.filter((n) => n.nodeType === 1 && n.tagName === 'SPAN' && !n.childElementCount && !n.id && /\S/.test(n.textContent) && !nom(n)); const base = nus.sort((a, b) => b.textContent.length - a.textContent.length)[0], air = base && allure(base); const enrobe = (f) => { if (!base) return f; const e = base.cloneNode(false); e.append(f); return e; };
     const lire = (n) => {
       if (n.nodeType === 3) return n.nodeValue.replace(/[<>]/g, ' '); if (n.nodeType !== 1) return '';
       if (!/\S/.test(n.textContent) && !n.querySelector('*')) return ' ';
       if (!/\S/.test(n.textContent) || saute(n)) return pose(n, '•');
       if (n.tagName !== 'A' && !n.childElementCount && R.INSISTE.test(n.textContent.trim())) return n.textContent;
       const k = nom(n); if (k) return pose(n, k);
+      if (base && n.tagName === 'SPAN' && !n.childElementCount && !n.id && allure(n) === air) return n.textContent.replace(/[<>]/g, ' ');
       if (!WH && n.tagName === 'SPAN' && !n.childElementCount && n.parentElement && !n.id) { // simple enveloppe sans style à elle : inutile de la garder à part
         const c = getComputedStyle(n), b = getComputedStyle(n.parentElement); if (c.color === b.color && c.fontWeight === b.fontWeight && c.fontStyle === b.fontStyle && c.backgroundColor === 'rgba(0, 0, 0, 0)' && c.textDecorationLine === 'none') return n.textContent.replace(/[<>]/g, ' '); }
       const i = M.length; M.push([n, null]); return `<a id=${i}>` + [...n.childNodes].map((c) => (c.nodeType === 1 && !/\S/.test(c.textContent) ? '' : lire(c))).join('') + '</a>';
@@ -242,11 +248,11 @@
     // une phrase de la banque est prise telle quelle ; les autres passent par le dictionnaire puis Chrome
     const banque = (p) => { const tpl = a1(BQ.phrases, qk(p.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, k) => (M[k][3] ? '{' + M[k][3] + '}' : m)).replace(/<[^>]*>/g, ''))); if (!tpl) return ''; const pris = new Set(), ids = [...p.matchAll(/<a id=(\d+)>/g)].map((k) => +k[1]).filter((k) => M[k][3]); let rate = false; const o = tpl.replace(/\{([^}]+)\}/g, (m, n) => { const k = ids.find((q) => !pris.has(q) && M[q][3] === qk(n)); if (k === undefined) { rate = true; return n; } pris.add(k); return `<a id=${k}>${M[k][1]}</a>`; }); return rate || pris.size !== ids.length ? '' : o; };
     // « sacrifice the [Summon Imp] » : dans une phrase, on parle du démon ou de la pierre, pas du sort
-    const enProse = (p) => (/[A-Za-z]{3}/.test(p.replace(/<a id=\d+>[^<]*<\/a>/g, '')) ? p.replace(/(\S*\s*)<a id=(\d+)>([^<]*)<\/a>/g, (m, av, i, x) => { const f = M[i][0] && a1(R.PROSE, M[i][3]); if (!f || /^(cast|casting|cancel)\s*$/i.test(av)) return m; M[i][1] = f; const det = /^(?:the|an?|your|our|my|his|its|their|another|this|that|any|which|two|\d+)\s+$/i.test(av) || /<a id=\d+>$/.test(av) || !/^$|\s$/.test(av); return av + (/^will\s/i.test(av) ? 'summon the ' : det ? '' : /^pierre/.test(f) && av ? 'a ' : av ? 'the ' : 'The ') + `<a id=${i}>${f}</a>`; }) : p);
+    const enProse = (p) => (!vide(p, M) ? p.replace(/(\S*\s*)<a id=(\d+)>([^<]*)<\/a>/g, (m, av, i, x) => { const f = M[i][0] && a1(R.PROSE, M[i][3]); if (!f || /^(cast|casting|cancel)\s*$/i.test(av)) return m; M[i][1] = f; const det = /^(?:the|an?|your|our|my|his|its|their|another|this|that|any|which|two|\d+)\s+$/i.test(av) || /<a id=\d+>$/.test(av) || !/^$|\s$/.test(av); return av + (/^will\s/i.test(av) ? 'summon the ' : det ? '' : /^pierre/.test(f) && av ? 'a ' : av ? 'the ' : 'The ') + `<a id=${i}>${f}</a>`; }) : p);
     const prep = (p) => { PHR = p.replace(/<[^>]*>/g, ' '); const T2 = p.split(/(<a id=\d+>|<\/a>)/); const prof = []; for (let i = 0; i < T2.length; i++) { const q = T2[i]; const o = q.match(/^<a id=(\d+)>$/); if (o) prof.push(+o[1]); else if (q === '</a>') prof.pop(); else if (q && !(prof.length && M[prof[prof.length - 1]][1] !== null)) T2[i] = prepare(q, pose, !T2.slice(0, i).some((x) => x && !/^</.test(x) && /\p{L}/u.test(x))); } p = enProse(T2.join('')); for (const [r, b] of R.PHRASE) p = p.replace(r, b); return p; };
     const traite = async (p) => {
       p = prep(p); for (const [r, b] of R.DIRECT) if (r.test(p)) return p.replace(r, b);
-      const seulNom = /^<a id=(\d+)>[^<]*<\/a>$/.exec(p); if ((seulNom && M[seulNom[1]][1] !== null) || !/[A-Za-z]{2}/.test(p.replace(/<a id=\d+>[^<]*<\/a>/g, ''))) return p;
+      const seulNom = /^<a id=(\d+)>[^<]*<\/a>$/.exec(p); if ((seulNom && M[seulNom[1]][1] !== null) || vide(p, M)) return p;
       return phrase(p, M).catch(() => null);
     };
     let out; const Ph = decoupe(s), De = Ph.map(banque);
@@ -275,7 +281,7 @@
     const marque = document.createComment('mzt'); corps[0].before(marque); corps.forEach((n) => n.remove());
     let saut = null;
     for (let i = 0; i < parts.length; i += 3) {
-      if (saut === null && parts[i]) pile[pile.length - 1].append(texte(ret(parts[i])));
+      if (saut === null && parts[i]) pile[pile.length - 1].append(pile.length === 1 ? enrobe(texte(ret(parts[i]))) : texte(ret(parts[i])));
       const b = parts[i + 1]; if (!b) continue;
       if (b === '</a>' || b === '</A>') { if (saut !== null && --saut === 0) saut = null; else if (saut === null && pile.length > 1) pile.pop(); continue; }
       const [el, t] = M[+parts[i + 2]]; if (saut !== null) { saut++; continue; }

@@ -470,7 +470,12 @@
   "spec for you": "specialization for you",
   "professions": "⟦métiers⟧",
   "profession": "⟦métier⟧",
-  "profession objects": "objects from professions"
+  "profession objects": "objects from professions",
+  "shadow wrath": "⟦Colère de l’ombre⟧",
+  "is female": "is the female version",
+  "is male": "is the male version",
+  "whole guide updated": "the whole guide is updated",
+  "is unlocked - cast": "is available, use"
  },
  "apres": {
   "votre santé": "votre vie",
@@ -564,7 +569,23 @@
   "cette métier": "ce métier",
   "la métier": "le métier",
   "une métier": "un métier",
-  "toutes les métiers": "tous les métiers"
+  "toutes les métiers": "tous les métiers",
+  "de le build": "du build",
+  "le meilleure survie": "la meilleure survie",
+  "le meilleur survie": "la meilleure survie",
+  "certains des meilleurs survie": "l’une des meilleures survies",
+  "vos dot actif": "vos DoT actifs",
+  "votre dot actif": "vos DoT actifs",
+  "votre prochain ticks": "vos prochains ticks",
+  "notre ticks": "nos ticks",
+  "liste bis": "liste BiS",
+  "dégâts fantômes": "dégâts d’ombre",
+  "un dissipation": "une dissipation",
+  "votre dot bénéficie": "vos DoT bénéficient",
+  "notre dot peut": "nos DoT peuvent",
+  "votre dot existant va": "vos DoT existants vont",
+  "de les ennemis": "des ennemis",
+  "mouseover fiable macro": "mouseover fiable en macro"
  },
  "phrases": {
   "rinse and repeat.": "Et on recommence.",
