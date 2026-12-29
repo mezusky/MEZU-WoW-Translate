@@ -56,7 +56,7 @@ Contact : contact.mezusky@gmail.com
 
 
 === 2. Onglet « Fiche Play Store », URL de la page d'accueil ===
-(si elle contient mezusky.github.io)
+(remplace https://mezusky.github.io/#site-xt)
 
 https://mezusky.com/
 
@@ -101,7 +101,19 @@ Coche en plus « Contenu du site Web » : une phrase signalée est un morceau de
 Laisse les autres cases comme elles sont.
 
 
+=== 9. Onglet « Confidentialité », case « storage » ===
+(remplace tout)
+
+Garde le bloc-notes et le code de jeu du joueur (synchronisés par Chrome entre ses ordinateurs), ses réglages (protection, notifications, encart sur YouTube, traduction), la liste des faux sites connus, la dernière vidéo et le dernier boss vus, ainsi que les noms français déjà trouvés et la liste des corrections de traduction.
+
+
+=== 10. Onglet « Confidentialité », case « alarms » ===
+(remplace tout)
+
+Vérifie toutes les 20 minutes si la chaîne a publié une nouvelle vidéo, toutes les 5 minutes si un nouveau boss du jeu est apparu, et toutes les 6 heures met à jour la liste des faux sites Ankama et Blizzard. Relit aussi, environ une fois par jour, la liste des corrections de traduction.
+
+
 === Rien à changer ===
 
-storage, alarms, notifications, webNavigation, activeTab, instructions de test, Distribution.
+notifications, webNavigation, activeTab, instructions de test, Distribution.
 Les joueurs qui ont déjà l'extension n'auront rien à accepter de nouveau.
