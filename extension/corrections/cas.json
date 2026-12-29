@@ -737,7 +737,32 @@
  },
  {
   "en": "Maintain a Seal at all times.",
-  "doit": "ermanen",
+  "doit": "sceau actif",
   "interdit": "scénario"
+ },
+ {
+  "en": "Once you start investing into the Beast Mastery tree, the choices are simple.",
+  "doit": "Maîtrise des bêtes",
+  "interdit": "bête Maîtrise"
+ },
+ {
+  "en": "This gives you access to more pets.",
+  "doit": "de familiers",
+  "interdit": "d.familiers"
+ },
+ {
+  "en": "Your damage will come from letting your pet attack.",
+  "doit": "votre familier",
+  "interdit": "attaque du familier"
+ },
+ {
+  "en": "If you are a member of the Alliance, you can get a sword.",
+  "doit": "de l’Alliance",
+  "interdit": "du Alliance"
+ },
+ {
+  "en": "This is your hardest-hitting shot.",
+  "doit": "tir",
+  "interdit": "coup|cliché"
  }
 ]
