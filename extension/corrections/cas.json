@@ -528,12 +528,12 @@
  {
   "en": "Use Curse of the Elements from Level 20 against durable enemies to increase their Magic damage taken.",
   "doit": "à partir du niveau 20",
-  "interdit": "magie dégâts|du niveau 20"
+  "interdit": "magie dégâts|du niveau 20|leur dégâts"
  },
  {
   "en": "Neither it or Rain of Fire benefit from this build.",
-  "doit": "ni",
-  "interdit": "informatique"
+  "doit": "Pluie de feu",
+  "interdit": "informatique|\\bIT\\b"
  },
  {
   "en": "Let your DoTs keep ticking while you shoot.",
@@ -543,7 +543,7 @@
  {
   "en": "DoTs let you damage several enemies at once",
   "doit": "Les DoT",
-  "interdit": "DoT vous permet"
+  "interdit": "^DoT"
  },
  {
   "en": "Your DoTs continue dealing damage during the channel.",
@@ -569,5 +569,20 @@
   "en": "Soul Shards are needed for several Warlock spells.",
   "doit": "fragments d",
   "interdit": "Fragment d'âme sont"
+ },
+ {
+  "en": "<span class=\"wow-tooltip\" data-iv-tooltip=\"wowf/spell/6201\"><img alt=\"\"> <span>Create Healthstone</span></span>: Learned at Level 10. Uses a Soul Shard.",
+  "doit": "Création de",
+  "interdit": "Le pierre"
+ },
+ {
+  "en": "Siphon Life adds passive healing from Level 30.",
+  "doit": "passif",
+  "interdit": "passive"
+ },
+ {
+  "en": "A Succubus or <span class=\"wow-tooltip\" data-iv-tooltip=\"wowf/spell/713\"><img alt=\"\"> <span>Summon Incubus</span></span> adds melee damage.",
+  "doit": "incube",
+  "interdit": "une succube|le incube"
  }
 ]
