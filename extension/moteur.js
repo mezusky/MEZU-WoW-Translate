@@ -113,7 +113,9 @@
   const seul = (t) => { let k = net(t).trim(); const pt = k.match(/\s*[:.]$/); if (pt) k = k.slice(0, -pt[0].length); if (k.length > 60) return ''; const c = Object.keys(X.classes).find((x) => x.toLowerCase() === k.toLowerCase().replace(/s$/, '')) , q = specs.find((x) => x.toLowerCase() === k.toLowerCase());
     let f = c ? pl(X.classes[c], /s$/i.test(k)) : q ? X.specs[q] : ''; if (!f) { const n = k.match(/^(level|lvl|rank|tier|phase|season|week|page|step|patch|build|top|slot|tab|row) ([\d.,–-]+)$/i); const d = k.match(/^([\d.,]+)% (over|under)$/i); if (d) f = d[1] + '\u00a0% ' + (/o/i.test(d[2][0]) ? 'au-dessus' : 'en dessous'); if (n) f = { level: 'Niveau', lvl: 'Niv.', rank: 'Rang', tier: 'Palier', phase: 'Phase', season: 'Saison', week: 'Semaine', page: 'Page', step: 'Étape', patch: 'Patch', build: 'Build', top: 'Top', slot: 'Emplacement', tab: 'Onglet', row: 'Ligne' }[n[1].toLowerCase()] + ' ' + n[2]; }
     if (!f && !WH) f = nomFr(k) || a1(X.noms, k); if (!f) f = a1(BQ.libelles, qk(k)) || a1(R.LIBELLES, k.toLowerCase()); if (!f) return ''; if (/^[A-Z]/.test(k)) f = f[0].toUpperCase() + f.slice(1); return (k === k.toUpperCase() && k.length > 3 && /[A-Z]/.test(k) ? f.toUpperCase() : f) + (pt ? (/:/.test(pt[0]) ? '\u00a0:' : '.') : ''); };
-  const titre = (t) => { const k = net(t).trim().toLowerCase().replace(/\s*:$/, ''); let f = R.TITRES[k] || titreClasse(t); if (!f) { const p = net(t).trim().match(/^(.{3,40}?)\s*([(–—:-].{2,60})$/); const g = p && R.TITRES[p[1].toLowerCase().trim()]; if (g) { let q = p[2]; for (const [en, fr] of DITS) q = q.split(en).join(fr); if (/^[(]/.test(q) || !/ (the|and|of|to|for|in) /i.test(q)) f = g + ' ' + q; } } if (!f) return ''; const b = net(t).trim(); return (b === b.toUpperCase() && b.length > 3 && !/^(FAQ|PVP|PVE)$/.test(b) ? f.toUpperCase() : f) + (/:$/.test(b) ? '\u00a0:' : ''); };
+  const titre = (t) => { const k = net(t).trim().toLowerCase().replace(/\s*:$/, ''); let f = R.TITRES[k] || titreClasse(t) || titreLieu(t); if (!f) { const p = net(t).trim().match(/^(.{3,40}?)\s*([(–—:-].{2,60})$/); const g = p && R.TITRES[p[1].toLowerCase().trim()]; if (g) { let q = p[2]; for (const [en, fr] of DITS) q = q.split(en).join(fr); if (/^[(]/.test(q) || !/ (the|and|of|to|for|in) /i.test(q)) f = g + ' ' + q; } } if (!f) return ''; const b = net(t).trim(); return (b === b.toUpperCase() && b.length > 3 && !/^(FAQ|PVP|PVE)$/.test(b) ? f.toUpperCase() : f) + (/:$/.test(b) ? '\u00a0:' : ''); };
+  const LT = [[/^(?:every|all) (.+?) quests?$/i, 'Toutes les quêtes'], [/^how (?:to access|to get to|do you get to) (.+)$/i, 'Comment y aller'], [/^prepar(?:ing for|ation for) (.+)$/i, 'Bien se préparer'], [/^(.+?) (?:dungeon |raid )?quick facts$/i, 'L’essentiel'], [/^(.+?) (?:dungeon |raid )?overview$/i, 'Présentation'], [/^(.+?) (?:dungeon |raid )?(?:entrance )?location$/i, 'Emplacement'], [/^(.+?) (?:dungeon |raid )?loot(?: (?:and|&) rewards)?$/i, 'Butin'], [/^(.+?) (?:dungeon |raid )?rewards$/i, 'Récompenses'], [/^(.+?) (?:dungeon |raid )?boss(?:es)?(?: strateg(?:y|ies))?$/i, 'Boss'], [/^(.+?) (?:dungeon |raid )?quests$/i, 'Quêtes'], [/^(.+?) (?:dungeon |raid )?maps?$/i, 'Carte'], [/^(.+?) death and wipe recovery$/i, 'En cas de mort ou de wipe'], [/^(.+?) (?:weekly )?lockout (?:and|&) raid reset$/i, 'Verrouillage et réinitialisation'], [/^(.+?) attunement$/i, 'Accès'], [/^(.+?) achievements?$/i, 'Hauts faits'], [/^(.+?) (?:trash|trash mobs)$/i, 'Trashs']];
+  const titreLieu = (t) => { const k = net(t).trim(), b = k.replace(/\s+in (?:wow|world of warcraft):? ?forever$/i, '').replace(/\s*:$/, ''); if (b.length > 80 || /[.!?]$/.test(b)) return ''; for (const [r, f] of LT) { const m = b.match(r); if (!m) continue; const n = [...DITS.keys()].find((x) => x.toLowerCase() === m[1].toLowerCase()), g = (n && DITS.get(n)) || nomFr(m[1].toLowerCase().replace(/(^|[\s-])\p{L}/gu, (x) => x.toUpperCase())); if (!g) return ''; const o = f + '\u00a0: ' + g; return k === k.toUpperCase() ? o.toUpperCase() : o; } return ''; };
   const liste = (t) => { if (!/[^\s-]\s*[>·•\/]\s*\S/.test(t) || t.length > 90) return ''; const P = net(t).trim().split(/(\s*(?:>=|>|≥|\/|=|·|•)\s*)/), o = []; for (let i = 0; i < P.length; i++) { if (i % 2) { o.push(' ' + P[i].trim() + ' '); continue; } const f = seul(P[i]) || a1(X.jargon, P[i].toLowerCase()); if (!f) return ''; o.push(f[0].toUpperCase() + f.slice(1)); } return o.join(''); };
   const DU = (c) => (/^[ÉEAIOUH]/.test(c) ? 'de l’' : 'du ') + c;
   const reTD = new RegExp('^(best |the best )?(?:wow:? ?)?(?:forever )?(' + specs.join('|') + ') (' + classes.join('|') + ')s?\\b[ :\\-–—]*(.*)$', 'i');
@@ -160,6 +162,8 @@
       if (SPE) p = p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(SPE[0], SPE[1]))).join('');
       p = p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(reClasse, (m, c, s) => pl(X.classes[c], s)))).join('');
       for (const [r, b] of R.POSES) p = p.replace(r, b);
+      const mots = PHR.match(/\p{L}{2,}/gu) || []; // un nom propre inconnu, au milieu d'une vraie phrase : gardé tel quel
+      if (mots.length > 7 && mots.filter((x) => /^\p{Lu}/u.test(x)).length / mots.length < 0.42) p = p.split(/(⟦[^⟧]*⟧)/).map((z, i) => (i % 2 ? z : z.replace(/(?<=[\p{L}\d,;)"“] )\p{Lu}[\p{Ll}'’-]+(?: (?:of|of the|the) (?=\p{Lu}\p{Ll})| (?=\p{Lu}\p{Ll}))(?:\p{Lu}[\p{Ll}'’-]+(?: (?=\p{Lu}\p{Ll}))?)+/gu, (n) => { const w = n.trim().split(/ /), inc = w.filter((x) => !R.COURANTS.has(x.toLowerCase().replace(/['’]s?$/, '')) && !Object.hasOwn(X.classes, x.replace(/s$/, '')) && !Object.hasOwn(X.specs, x)); return inc.length && inc.length >= w.filter((x) => /^\p{Lu}/u.test(x)).length / 2 ? '⟦' + n.trim() + '⟧' + (/ $/.test(n) ? ' ' : '') : n; }))).join('');
       return p;
     });
     return t.replace(/⟦([^⟧]*)⟧/g, (m, x) => poser(null, x, /^(?:DoTs?$|(?:US|EU|CN|KR|TW|victoires honorables)$|(?:RP|PvP|Normal) |(?:Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier|Évocateur)s? )/.test(x)));
@@ -311,8 +315,8 @@
     const banque = (p) => {
       const brutP = p.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, k) => (M[k][3] ? '{' + M[k][3] + '}' : m)).replace(/<[^>]*>/g, ''); let tpl = a1(BQ.phrases, qk(brutP));
       if (!tpl) {
-        const V = []; const k2 = brutP.split(/(\{[^}]*\})/).map((q, i) => (i % 2 ? q : q.replace(reModele, (m, sp, c1, s1, c2, s2) => { const c = c1 || c2, pls = s1 || s2; V.push(c ? pl(X.classes[c], pls) + (sp ? ' ' + X.specs[sp] : '') : m); return c ? (sp ? '*c' : '*k') + (pls ? 's*' : '*') : '*n*'; }))).join('');
-        tpl = V.length ? a1(BQ.phrases, qk(k2)) : ''; if (tpl) tpl = tpl.replace(/\*(?:[ck]s?|n)\*/g, () => V.shift());
+        const V = []; const k2 = brutP.split(/(\{[^}]*\})/).map((q, i) => (i % 2 ? q : q.replace(reModele, (m, sp, c1, s1, c2, s2) => { const c = c1 || c2, pls = s1 || s2; V.push([c ? (sp ? 'c' : 'k') : 'n', c ? pl(X.classes[c], pls) + (sp ? ' ' + X.specs[sp] : '') : m]); return c ? (sp ? '*c' : '*k') + (pls ? 's*' : '*') : '*n*'; }))).join('');
+        tpl = V.length ? a1(BQ.phrases, qk(k2)) : ''; if (tpl) tpl = tpl.replace(/\*([ckn])s?\*/g, (m, g) => { const i = V.findIndex((v) => v[0] === g); return i < 0 ? '' : V.splice(i, 1)[0][1]; });
       }
       if (!tpl) return '';
       const tous = [...p.matchAll(/<a id=(\d+)>/g)].map((k) => +k[1]), ids = tous.filter((k) => M[k][3]), liens = tous.filter((k) => !M[k][3] && M[k][0] && M[k][0].matches && M[k][0].matches('a'));
@@ -370,7 +374,19 @@
     marque.replaceWith(racine); bilan.ok++;
   }
   // « de le », « l’Démoniste » : retouches entre deux morceaux de texte voisins
-  function recolle(f) {
+  const VERBE = /^\s*(?:n['’]|est|sera|était|a|aura|avait|se|s['’]|contient|compte|propose|offre|possède|dispose|abrite|reste|devient|ouvre|donne|réinitialise|peut|doit)(?!\p{L})/u;
+  const genre = (t) => (R.LIEUX.m.test(t) ? 'm' : R.LIEUX.f.test(t) ? 'f' : R.LIEUX.p.test(t) ? 'p' : '');
+  // « dans Marécage d'Âprefange » : les lieux prennent leur article
+  function lieux(f) {
+    const w = document.createTreeWalker(f, 4), L = []; let x; while ((x = w.nextNode())) if (/\S/.test(x.nodeValue)) L.push(x);
+    const art = { m: 'le ', f: 'la ', p: 'les ' }, de = { m: 'du ', f: 'de la ', p: 'des ' }, a = { m: 'au ', f: 'à la ', p: 'aux ' };
+    L.forEach((n, i) => {
+      const g = genre(n.nodeValue.trim()); if (!g) return; const av = i && L[i - 1];
+      if (av) av.nodeValue = av.nodeValue.replace(/(^|[\s(])(dans|via|vers|par|sur|pour|avec|sous|rejoindre|entrer dans|atteindre|nettoyer|terminer|visiter|quitter|et|ou|que) $/i, (m) => m + art[g]).replace(/(^|[\s(])(d)(?:e |['’]\s?)$/i, (m, p, d) => p + (d === 'D' ? de[g][0].toUpperCase() + de[g].slice(1) : de[g])).replace(/(^|[\s(])(à) $/i, (m, p) => p + a[g]).replace(/(^|[\s(])(entrer|accéder) $/i, (m, p, v) => p + v + (/^e/i.test(v) ? ' dans ' + art[g] : ' ' + a[g]));
+      if ((!av || /[.!?]\s*$/.test(av.nodeValue)) && L[i + 1] && VERBE.test(L[i + 1].nodeValue)) { const A = art[g][0].toUpperCase() + art[g].slice(1); if (av) av.nodeValue = av.nodeValue.replace(/\s*$/, ' ' + A); else { let t = n; while (t.parentNode && t.parentNode !== f) t = t.parentNode; f.insertBefore(document.createTextNode(A), t); } }
+    });
+  }
+  function recolle(f) { lieux(f);
     const w = document.createTreeWalker(f, 4), L = []; let x; while ((x = w.nextNode())) if (/\S/.test(x.nodeValue)) L.push(x); else if (x.nodeValue && L.length) (L[L.length - 1].vides = L[L.length - 1].vides || []).push(x);
     for (let i = 0; i + 1 < L.length; i++) {
       const a = L[i], b = L[i + 1].nodeValue.replace(/^[\s\u00a0]+/, ''); let v = a.nodeValue; const voy = /^[AEIOUYÀÂÉÈÊÎÔÛaeiouyàâéèêîôû]/.test(b) || /^h(?!éros|aut|ors|ach|âte|orde|ibou|arpie|allebarde|eaume|urle|arpon)/i.test(b);

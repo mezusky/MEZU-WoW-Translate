@@ -799,5 +799,40 @@
   "en": "It has a very high mana cost.",
   "doit": "coût en mana",
   "interdit": "très coût"
+ },
+ {
+  "en": "The raid opened on December 9 at 15:00 PST.",
+  "doit": "à 15",
+  "interdit": "niveau"
+ },
+ {
+  "en": "Every player must have their own key to enter the dungeon.",
+  "doit": "eur propre",
+  "interdit": "essentiel"
+ },
+ {
+  "en": "At the start of the fight he will summon two Feral Spirits near the tank.",
+  "doit": "Feral Spirits",
+  "interdit": "spiritueux"
+ },
+ {
+  "en": "The entrance is a large cave located in Wyrmbog, near Morgan's Vigil and the river.",
+  "doit": "Morgan's Vigil",
+  "interdit": "veillée"
+ },
+ {
+  "en": "Use this ability when talented.",
+  "doit": "le talent",
+  "interdit": "du talent"
+ },
+ {
+  "en": "Welcome to Wowhead's Midnight Season 2 Holy Paladin guide.",
+  "doit": "guide Wowhead du Paladin Sacré pour la saison 2",
+  "interdit": "Bienvenue dans Wowhead"
+ },
+ {
+  "en": "The boss will summon three adds.",
+  "doit": "adds",
+  "interdit": "patron|ajouts"
  }
 ]
