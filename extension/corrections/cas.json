@@ -133,5 +133,83 @@
   "en": "<span>Before </span><span><span><img alt=\"\"><span>Wrack</span></span></span><span> you can no longer use this, and </span><strong>it is really bad</strong><span>.</span>",
   "doit": "plus",
   "interdit": "no longer|really"
+ },
+ {
+  "en": "heals all their party members.",
+  "doit": "groupe",
+  "interdit": "[Pp]arti|guéri"
+ },
+ {
+  "en": "An instant strike that causes 40% weapon damage plus additional Holy damage.",
+  "doit": "attaque",
+  "interdit": "grève"
+ },
+ {
+  "en": "A new tool made to enable paladins to do AoE healing.",
+  "doit": "paladin",
+  "interdit": "cicatris"
+ },
+ {
+  "en": "Undead is the only race that has the class available for it.",
+  "doit": "race",
+  "interdit": "course"
+ },
+ {
+  "en": "Both of these professions require materials obtained by Mining.",
+  "doit": "ressources",
+  "interdit": "documents"
+ },
+ {
+  "en": "This means that the old gameplay of having to refresh your buffs on your group every 5 minutes is no longer a thing.",
+  "doit": "buffs",
+  "interdit": "une chose"
+ },
+ {
+  "en": "Currently focusing on Restoration Shaman on retail.",
+  "doit": "Retail",
+  "interdit": "commerce|détail"
+ },
+ {
+  "en": "<span><span><img alt=\"\"><span>Siphon Life</span></span></span> adds another DoT that also heals you.",
+  "doit": "DoT",
+  "interdit": "additional|[Ee]nnemis suppl|guéri"
+ },
+ {
+  "en": "Your goal is to apply the right DoTs and manage the damage with your Demon.",
+  "doit": "DoT",
+  "interdit": "point"
+ },
+ {
+  "en": "Your DoTs aren't interchangeable.",
+  "doit": "DoT",
+  "interdit": "n'est pas"
+ },
+ {
+  "en": "Forever separates Banes and utility Curses.",
+  "doit": "Plaies",
+  "interdit": "banane"
+ },
+ {
+  "en": "Convert excess Health into Mana and minimize downtime between pulls.",
+  "doit": "pulls",
+  "interdit": "tire|traction|attraction"
+ },
+ {
+  "en": "At Level 18, train Rank 2 <span><span><img alt=\"\"><span>Bane of Agony</span></span></span>.",
+  "doit": "Rang 2",
+  "interdit": "[Tt]rain |entraîn"
+ },
+ {
+  "en": "Spell Power / Shadow Damage > Spirit / Stamina > Intellect",
+  "doit": "Puissance des sorts / Dégâts d’ombre > Esprit / Endurance > Intelligence"
+ },
+ {
+  "en": "The mob has enough Health left, so focus on controlling threat.",
+  "doit": "menace",
+  "interdit": "santé|menaces"
+ },
+ {
+  "en": "Pet Selection",
+  "doit": "Choix du familier"
  }
 ]

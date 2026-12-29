@@ -11,9 +11,11 @@
   const montre = (txt, bouton, f) => { t.textContent = txt; t.hidden = !txt; k.textContent = bouton || ''; k.hidden = !bouton; k.onclick = f || null; if (!b.isConnected) document.body.append(b); };
   const stock = { lire: (c) => chrome.storage.local.get(c), garder: async (o) => { try { await chrome.storage.local.set(o); } catch (e) { const T = await chrome.storage.local.get(null); await chrome.storage.local.remove(Object.keys(T).filter((x) => x.startsWith('n:'))); } } };
   const recharge = (v) => { try { v ? sessionStorage.setItem(CLE, '1') : sessionStorage.removeItem(CLE); } catch (e) { /* */ } location.reload(); };
+  // certains sites ajoutent leur texte après coup : on ne dit « Traduit » que quand tout est fait
+  let fini = false, delai = null; const suit = () => { if (!fini) return; clearTimeout(delai); const p = !MZT.enCours; delai = setTimeout(() => { if (fini) montre(p ? 'Traduit par Mezusky' : 'Traduction en cours…', 'Voir en anglais', () => recharge(true)); }, p ? 0 : 600); };
   async function va() {
-    montre('Traduction en cours…'); MZT.etat = (p) => montre(`Traduction… ${Math.round(p * 100)} %`);
-    try { await MZT.lance({ stock, suivi: (p) => montre(`Préparation du français… ${Math.round(p * 100)} %`) }); MZT.etat = null; montre('Traduit par Mezusky', 'Voir en anglais', () => recharge(true)); } catch (e) { MZT.etat = null; montre('', 'Traduire en français', va); }
+    fini = false; montre('Traduction en cours…'); MZT.etat = (p) => montre(`Traduction… ${Math.round(p * 100)} %`);
+    try { await MZT.lance({ stock, suivi: (p) => montre(`Préparation du français… ${Math.round(p * 100)} %`) }); MZT.etat = null; fini = true; MZT.suit = suit; suit(); } catch (e) { MZT.etat = null; montre('', 'Traduire en français', va); }
   }
   // sites qui changent de page sans se recharger
   let ici = location.pathname; setInterval(() => { if (location.pathname !== ici) { ici = location.pathname; if (/en anglais/.test(k.textContent)) setTimeout(va, 900); } }, 700);

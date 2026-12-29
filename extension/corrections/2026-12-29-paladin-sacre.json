@@ -1,0 +1,25 @@
+{
+ "avant": {
+  "ability to do group healing": "way to heal the whole group", "improved usability of": "easier use of", "fill in your damage rotation": "complete your damage rotation",
+  "constant buff management": "constantly managing your ⟦buffs⟧", "the center stage goes to": "the most important new feature is", "do aoe healing": "heal the whole group at once", "blessing of light": "⟦Bénédiction de lumière⟧",
+  "cast on them triggers no cooldown": "used on them does not trigger its cooldown", "to heal that target for more": "heal that target more", "an instant strike that causes": "an instant attack that deals",
+  "making mana regeneration from spirit work while casting": "keeping the mana regeneration of their spirit while they were casting spells", "to continue while casting": "to continue while you are casting spells",
+  "is blessing buffs going up in duration to one hour": "is that blessings now last one hour", "is no longer a thing": "no longer exists", "baseline spell": "basic spell", "blessing buffs": "blessings",
+  "critical strike healing bonus": "healing bonus of critical strikes", "critical strike chance": "chance to land a critical strike", "active seal buff": "active seal",
+  "has a pretty simple core": "is fairly simple to play", "no issues picking it up": "no trouble learning it", "annoyances and friction have been improved upon": "annoying aspects have been improved",
+  "being a spec that is self-sufficient": "this specialization is self-sufficient", "and decent damage will make leveling very smooth": "and decent damage, which makes leveling very smooth",
+  "the one potential spot for complexity is": "the only thing that can seem complicated is", "decently big amount of": "fairly large number of", "you eventually have access to": "you will have access to", "take a moment to learn what is": "take some time to know which is",
+  "part of playing a paladin involves": "playing a paladin means", "have on seal effect active": "have one seal active", "one judged with": "an enemy judged with", "heal people that attack it": "heal the players who attack it",
+  "doesn't have to match your active seal either": "does not need to be the same as your active seal", "right after swap to": "then immediately switch to", "so your own auto attacks restore you mana": "so that your own attacks give you mana", "the crusader seal": "⟦Sceau du croisé⟧",
+  "multiple blessings that": "several blessings that", "greater blessings": "⟦bénédictions supérieures⟧", "that share the same class with the target, this makes": "of the same class as the target, which makes",
+  "but due to the one-blessing limit will remove your long-duration buff from the player as well": "but as a player can only have one of your blessings, they replace your long blessing", "and so you would need to reapply it afterwards": "and you will have to cast it again afterwards",
+  "for an alliance paladin": "for a paladin on the Alliance side", "play on the horde": "play on the Horde side", "out of these two": "of these two,", "has an edge due to the combination of": "is slightly better thanks to", "is the only race that has the class available for it": "is the only race that can play this class",
+  "consider picking up": "consider choosing", "a free 5% rested experience bonus": "⟦5 % d’expérience de repos en bonus⟧", "drop down a new campfire and tent": "place a new campfire and a new tent",
+  "a variety of utility and quality of life items": "many useful and practical items", "require materials obtained by": "need resources obtained with", "you will need to pick only one of them and get": "choose only one of them and take",
+  "a healer main for": "he has mainly played healers for", "on retail": "on ⟦Retail⟧", "on classic": "on ⟦Classic⟧", "about forever": "about ⟦Forever⟧", "spiritbloom.pro": "⟦Spiritbloom.Pro⟧", "as an addon developer he has": "he also develops addons and has",
+  "on the content creation side makes": "he also makes", "newest first": "⟦les plus récents⟧", "oldest first": "⟦les plus anciens⟧", "highest rated": "⟦les mieux notés⟧", "guide writers": "guide authors", "imo": "in my opinion", "needs to move and is unable to": "can no longer move"
+ },
+ "apres": { "la seule course": "la seule race", "grève instantanée": "attaque instantanée", "du lecteur": "du joueur", "meilleur métiers": "meilleurs métiers", "sorts dommageables": "sorts de dégâts" },
+ "phrases": { "drop the ads.": "Moins de pubs.", "keep the loot.": "Autant de butin.", "upgrade now": "Passer Premium", "world of warcraft healer theorycrafter": "Theorycrafter soigneur sur World of Warcraft" },
+ "libelles": { "new abilities": "nouvelles capacités", "beginners": "débutants", "best professions": "meilleurs métiers", "best races": "meilleures races", "skyborne": "Skyborne", "guide info": "à propos du guide", "log in": "se connecter" }
+}

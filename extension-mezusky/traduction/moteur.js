@@ -53,9 +53,9 @@
   const nom = (n) => (n.tagName === 'A' && NOMS.get(cle(n))) || nomEl(n);
   const RE_NOM = /\p{Lu}[\p{L}'’-]+(?::)?(?: (?:of|the|and|to|on|in|\p{Lu}[\p{L}'’:-]+))+/gu;
   function nomsDuTexte(racine) { // « Curse of Agony » écrit en toutes lettres, « Wrack » vu une fois dans une étiquette
-    if (WH) return; const T = racine.textContent; const vus = new Set();
-    for (const [m] of T.matchAll(RE_NOM)) { if (vus.has(m)) continue; vus.add(m); const q = m.split(' '); for (let i = 0; i < q.length; i++) for (let j = q.length; j > i + 1; j--) { const k = q.slice(i, j).join(' ').replace(/[:'’-]+$/, ''); if (Object.hasOwn(X.classes, q[j - 1].replace(/s$/, ''))) continue; const f = nomFr(k); if (f) { if (!DITS.has(k)) DITS.set(k, f); i = j - 1; break; } } }
-    for (const n of racine.querySelectorAll('a,span')) { if (n.childElementCount > 3) continue; const t = net(n.textContent).trim(); if (/^[A-Z][a-z'’-]{3,20}$/.test(t) && !DITS.has(t) && !Object.hasOwn(X.classes, t) && !Object.hasOwn(X.specs, t) && !R.TITRES[t.toLowerCase()]) { const f = nomFr(t); if (f) DITS.set(t, f); } }
+    const T = racine.textContent; const vus = new Set();
+    for (const [m] of T.matchAll(RE_NOM)) { if (vus.has(m)) continue; vus.add(m); const q = m.split(' '); for (let i = 0; i < q.length; i++) for (let j = q.length; j > i + 1; j--) { const k = q.slice(i, j).join(' ').replace(/[:'’-]+$/, ''); if (Object.hasOwn(X.classes, q[j - 1].replace(/s$/, ''))) continue; const f = (WH && (!/ /.test(k) || /^(?:Spell|Attack|Healing) Power$|^(?:Critical Strike|Shadow Damage|Fire Damage)$/.test(k))) ? '' : nomFr(k); if (f) { if (!DITS.has(k)) DITS.set(k, f); i = j - 1; break; } } }
+    if (!WH) for (const n of racine.querySelectorAll('a,span')) { if (n.childElementCount > 3) continue; const t = net(n.textContent).trim(); if (/^[A-Z][a-z'’-]{3,20}$/.test(t) && !DITS.has(t) && !Object.hasOwn(X.classes, t) && !Object.hasOwn(X.specs, t) && !R.TITRES[t.toLowerCase()]) { const f = nomFr(t); if (f) DITS.set(t, f); } }
   }
   const cle = (a) => { const k = entite(a); return k ? (envDe(a.href) === 1 ? ENV_PAGE : envDe(a.href)) + '/' + k : ''; };
   async function chercheNoms(racine, stock) {
@@ -90,6 +90,7 @@
     let f = c ? pl(X.classes[c], /s$/i.test(k)) : q ? X.specs[q] : ''; if (!f) { const n = k.match(/^(level|lvl|rank|tier|phase|season|week|page|step|patch|build|top|slot|tab|row) ([\d.,–-]+)$/i); if (n) f = { level: 'Niveau', lvl: 'Niv.', rank: 'Rang', tier: 'Palier', phase: 'Phase', season: 'Saison', week: 'Semaine', page: 'Page', step: 'Étape', patch: 'Patch', build: 'Build', top: 'Top', slot: 'Emplacement', tab: 'Onglet', row: 'Ligne' }[n[1].toLowerCase()] + ' ' + n[2]; }
     if (!f && !WH) f = nomFr(k) || a1(X.noms, k); if (!f) f = a1(BQ.libelles, qk(k)) || a1(R.LIBELLES, k.toLowerCase()); if (!f) return ''; if (/^[A-Z]/.test(k)) f = f[0].toUpperCase() + f.slice(1); return (k === k.toUpperCase() && k.length > 3 && /[A-Z]/.test(k) ? f.toUpperCase() : f) + (pt ? (/:/.test(pt[0]) ? '\u00a0:' : '.') : ''); };
   const titre = (t) => { const k = net(t).trim().toLowerCase().replace(/\s*:$/, ''); let f = R.TITRES[k] || titreClasse(t); if (!f) { const p = net(t).trim().match(/^(.{3,40}?)\s*([(–—:-].{2,60})$/); const g = p && R.TITRES[p[1].toLowerCase().trim()]; if (g) { let q = p[2]; for (const [en, fr] of DITS) q = q.split(en).join(fr); if (/^[(]/.test(q) || !/ (the|and|of|to|for|in) /i.test(q)) f = g + ' ' + q; } } if (!f) return ''; const b = net(t).trim(); return (b === b.toUpperCase() && b.length > 3 && !/^(FAQ|PVP|PVE)$/.test(b) ? f.toUpperCase() : f) + (/:$/.test(b) ? '\u00a0:' : ''); };
+  const liste = (t) => { if (!/[^\s-]\s*>\s*\S/.test(t)) return ''; const P = net(t).trim().split(/(\s*(?:>=|>|≥|\/|=)\s*)/), o = []; for (let i = 0; i < P.length; i++) { if (i % 2) { o.push(' ' + P[i].trim() + ' '); continue; } const f = seul(P[i]) || a1(X.jargon, P[i].toLowerCase()); if (!f) return ''; o.push(f[0].toUpperCase() + f.slice(1)); } return o.join(''); };
   const DU = (c) => (/^[ÉEAIOUH]/.test(c) ? 'de l’' : 'du ') + c;
   const reTD = new RegExp('^(best |the best )?(?:wow:? ?)?(?:forever )?(' + specs.join('|') + ') (' + classes.join('|') + ')s?\\b[ :\\-–—]*(.*)$', 'i');
   const reTF = new RegExp('^(best |the best )?(.{3,40}?) for (?:a |the )?(' + specs.join('|') + ') (' + classes.join('|') + ')s?\\b(?: (?:dps|tanks?|healers?|healing))?(.*)$', 'i');
@@ -98,8 +99,8 @@
   function titreClasse(t) {
     let q = net(t).trim().replace(/^all (?:the )?/i, ''); const v = q.match(reTF); if (v) q = v[3] + ' ' + v[4] + ' ' + v[2] + ' ' + v[5];
     const m = q.match(reTD); if (!m) return ''; let r = m[4].trim(), fin = '';
-    r = r.replace(/[\s\-–—]*(?:in |for |on )?(?:wow:? ?)?(midnight|forever|classic|the war within)?\s*(?:season (\d+))?\s*(?:\(?patch ([\d.]+)\)?)?$/i, (z, e, n, p) => { if (e) fin = ' dans ' + e[0].toUpperCase() + e.slice(1).toLowerCase(); if (n) fin += (e ? ', ' : ' en ') + 'saison ' + n; if (p) fin += ' (' + p + ')'; return ''; }).trim();
-    const g = /\bguides?$/i.test(r); r = r.replace(/\s*guides?$/i, '').replace(/^for\s+/i, '').replace(/^(?:dps|pve|tank|healer|healing)\s+(?=\S)/i, '').replace(/^(?:dps|pve)\s+(?=\S)/i, '').trim(); const duo = DU(X.classes[casse(X.classes, m[3])]) + ' ' + X.specs[casse(X.specs, m[2])];
+    r = r.replace(/[\s\-–—]*(?:in |for |on )?(?:wow ?:? ?)?(midnight|forever|classic|the war within)?\s*(?:season (\d+))?\s*(?:\(?patch ([\d.]+)\)?)?$/i, (z, e, n, p) => { if (e) fin = ' dans ' + e[0].toUpperCase() + e.slice(1).toLowerCase(); if (n) fin += (e ? ', ' : ' en ') + 'saison ' + n; if (p) fin += ' (' + p + ')'; return ''; }).trim();
+    const g = /\bguides?$/i.test(r); r = r.replace(/\s*guides?$/i, '').replace(/^(?:dps|pve|tank|healer|healing)$/i, '').replace(/^for\s+/i, '').replace(/^(?:dps|pve|tank|healer|healing)\s+(?=\S)/i, '').replace(/^(?:dps|pve)\s+(?=\S)/i, '').trim(); const duo = DU(X.classes[casse(X.classes, m[3])]) + ' ' + X.specs[casse(X.specs, m[2])];
     if (!r) return (g ? 'Guide ' : '') + (g ? duo : duo.replace(/^du |^de l’/, '')) + fin;
     const k = R.TITRES[r.toLowerCase()] || (g && R.TITRES[r.toLowerCase() + ' guide']); return k ? (g ? 'Guide\u00a0: ' + k[0].toLowerCase() + k.slice(1) : k) + ' ' + duo + fin : '';
   }
@@ -130,7 +131,7 @@
       for (const [r, b] of R.POSES) p = p.replace(r, b);
       return p;
     });
-    return t.replace(/⟦([^⟧]*)⟧/g, (m, x) => poser(null, x, /^(?:Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier|Évocateur)s? /.test(x)));
+    return t.replace(/⟦([^⟧]*)⟧/g, (m, x) => poser(null, x, /^(?:DoTs?$|(?:Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier|Évocateur)s? )/.test(x)));
   }
   const finit = (t) => { for (const [r, b] of R.APRES) t = t.replace(r, b); if (reApres) t = t.replace(reApres, (m) => maj1(BQ.apres[qk(m)] || m, m)); return t; };
   const nombres = (s) => (s.replace(/<[^>]*>/g, ' ').replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').match(/\d+(?:[.,]\d+)?/g) || []).map((x) => x.replace(',', '.').replace(/\.0+$/, '')).sort().join(' ');
@@ -220,7 +221,7 @@
     const txts = []; for (const n of run) { if (n.nodeType === 3) txts.push(n); else { const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) txts.push(x); } }
     if (txts.filter((x) => /\p{L}/u.test(x.nodeValue)).every((x) => FAIT.has(x)) || dejaFr(brut)) return;
     // titres et petits boutons : dictionnaire exact
-    const seuls = txts.filter((x) => /\S/.test(x.nodeValue)); const T = seuls.length === 1 && (titre(brut) || seul(brut));
+    const seuls = txts.filter((x) => /\S/.test(x.nodeValue)); const T = seuls.length === 1 && (titre(brut) || seul(brut) || liste(brut));
     if (T) { const x = seuls[0]; x.nodeValue = x.nodeValue.match(/^\s*/)[0] + T + x.nodeValue.match(/\s*$/)[0]; FAIT.add(x); retient(brut, [x]); bilan.titre++; return; }
     if (/^[\d\s.,:%+\-–/()xX]*$/.test(brut) || /^\S+ ?[-–] ?.{3,30} \((eu|us|kr|tw|cn)\)$/i.test(brut) || /^[^\p{L}]*[^\x00-\u024f]/u.test(brut)) return; // nombres, « perso - royaume (EU) », autres alphabets
     if (/^\s*(?:#show|\/(?:cast|use|tar|target|petattack|equipslot|castsequence|startattack|stopcasting|click|run|script)\b)|\[(?:@|mod|nochanneling|pet:)/i.test(brut)) { txts.forEach((x) => FAIT.add(x)); return; } // macros : telles quelles
@@ -314,14 +315,14 @@
   const racine = () => { for (const s of RACINES) { const e = document.querySelector(s); if (e && e.textContent.length > 300) return e; } return document.body; };
   async function passe(el, stock) {
     await chercheNoms(el, stock);
-    const L = morceaux(el); const h = innerHeight; const y = (r) => { const n = r.find((k) => k.nodeType === 1) || r[0].parentElement; const b = n.getBoundingClientRect(); return b.width ? (b.bottom < 0 ? 5e5 - b.bottom : b.top) : 9e5; };
+    const L = morceaux(el); const h = innerHeight; const y = (r) => { const n = r.find((k) => k.nodeType === 1) || r[0].parentElement; if (!n || !n.isConnected) return 9e5; const b = n.getBoundingClientRect(); return b.width ? (b.bottom < 0 ? 5e5 - b.bottom : b.top) : 9e5; };
     // le plus proche de ce que tu lis d'abord, même si tu défiles pendant la traduction
     let T = L.map((r) => [y(r), r]).sort((a, b) => a[0] - b[0]), i = 0, haut = scrollY; const total = T.length;
     while (T.length) { const r = T.shift()[1]; if (Math.abs(scrollY - haut) > h / 2) { haut = scrollY; T = T.map((k) => [y(k[1]), k[1]]).sort((a, b) => a[0] - b[0]); } try { await morceau(r); } catch (e) { bilan.ratés.push('! ' + e.message); } if (++i % 12 === 0) { MZT.etat && MZT.etat(i / total); await new Promise((k) => setTimeout(k)); } }
   }
   let obs = null, attente = null, neufs = new Set(), travail = Promise.resolve(), suite = Promise.resolve();
   const MZT = globalThis.MZT = {
-    mots: true, bilan, NOMS, DITS, etat: null,
+    mots: true, bilan, NOMS, DITS, etat: null, enCours: 0, suit: null,
     // la phrase sélectionnée : son anglais d'origine et ce qu'on affiche
     source(r) {
       const c = r.commonAncestorContainer, L = []; if (c.nodeType === 3) L.push(c); else { const w = document.createTreeWalker(c, 4); let x; while ((x = w.nextNode())) if (r.intersectsNode(x) && /\S/.test(x.nodeValue)) L.push(x); }
@@ -337,7 +338,7 @@
         const aFaire = (n) => { const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) if (/\p{L}{2}/u.test(x.nodeValue) && !FAIT.has(x)) return true; return false; };
         obs = new MutationObserver((ms) => {
           for (const m of ms) for (const k of m.addedNodes) { const n = k.nodeType === 3 ? k.parentElement : k; if (n && n.nodeType === 1 && n.isConnected && !saute(n) && !n.closest('.mzt') && aFaire(n)) neufs.add(n); }
-          if (neufs.size && !attente) attente = setTimeout(() => { attente = null; const A = [...neufs].filter((n) => n.isConnected); neufs.clear(); const B = A.filter((n) => !A.some((k) => k !== n && k.contains(n))); suite = suite.then(async () => { for (const n of B) if (n.isConnected) await passe(enLigne(n) && n.parentElement ? n.parentElement : n, stock); }).catch(() => {}); }, 300);
+          if (neufs.size && !attente) attente = setTimeout(() => { attente = null; const A = [...neufs].filter((n) => n.isConnected); neufs.clear(); const B = A.filter((n) => !A.some((k) => k !== n && k.contains(n))); MZT.enCours++; if (MZT.suit) MZT.suit(); suite = suite.then(async () => { for (const n of B) if (n.isConnected) await passe(enLigne(n) && n.parentElement ? n.parentElement : n, stock); }).catch(() => {}).then(() => { MZT.enCours--; if (MZT.suit) MZT.suit(); }); }, 300);
         });
         obs.observe(WH ? el : document.body, { childList: true, subtree: true });
       }
