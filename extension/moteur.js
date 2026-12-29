@@ -52,7 +52,8 @@
     }
     return L;
   }
-  const nomClef = (n) => { const k = CLEF.get(n); if (!k) return ''; const t = net(n.textContent).trim(); return NOMS.get(k) || (/^[A-Z]/.test(t) && t.length < 60 ? nomFr(t) || t : ''); };
+  const pluriel = (t, f) => (/[^s'’]s$/.test(t) && f && DITS.get(t.slice(0, -1)) === f ? f.replace(/^\p{L}+/u, (m) => (/[sxz]$/.test(m) ? m : m + 's')) : f); // « Soul Shards » : Fragments d'âme
+  const nomClef = (n) => { const k = CLEF.get(n); if (!k) return ''; const t = net(n.textContent).trim(); return pluriel(t, NOMS.get(k)) || (/^[A-Z]/.test(t) && t.length < 60 ? nomFr(t) || t : ''); };
   const NOMS = new Map(); // clé « env/sorte/id » -> nom français
   const DITS = new Map(); // nom anglais vu dans un lien -> nom français
   let ENV_PAGE = 1;
@@ -307,7 +308,7 @@
     // une phrase de la banque est prise telle quelle ; les autres passent par le dictionnaire puis Chrome
     const banque = (p) => { const tpl = a1(BQ.phrases, qk(p.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, k) => (M[k][3] ? '{' + M[k][3] + '}' : m)).replace(/<[^>]*>/g, ''))); if (!tpl) return ''; const pris = new Set(), ids = [...p.matchAll(/<a id=(\d+)>/g)].map((k) => +k[1]).filter((k) => M[k][3]); let rate = false; const o = tpl.replace(/\{([^}]+)\}/g, (m, n) => { const k = ids.find((q) => !pris.has(q) && M[q][3] === qk(n)); if (k === undefined) { rate = true; return n; } pris.add(k); return `<a id=${k}>${M[k][1]}</a>`; }); return rate || pris.size !== ids.length ? '' : o; };
     // « sacrifice the [Summon Imp] » : dans une phrase, on parle du démon ou de la pierre, pas du sort
-    const enProse = (p) => (!vide(p, M) ? p.replace(/(\S*\s*)<a id=(\d+)>([^<]*)<\/a>/g, (m, av, i, x) => { const f = M[i][0] && a1(R.PROSE, M[i][3]); if (!f || /^(cast|casting|cancel)\s*$/i.test(av)) return m; M[i][1] = f; const det = /^(?:the|an?|your|our|my|his|its|their|another|this|that|any|which|two|\d+)\s+$/i.test(av) || /<a id=\d+>$/.test(av) || !/^$|\s$/.test(av); return av + (/^will\s/i.test(av) ? 'summon the ' : det ? '' : /^pierre/.test(f) && av ? 'a ' : av ? 'the ' : 'The ') + `<a id=${i}>${f}</a>`; }) : p);
+    const enProse = (p) => (!vide(p, M) ? p.replace(/(\S*\s*)<a id=(\d+)>([^<]*)<\/a>/g, (m, av, i, x, pos, tout) => { const f = M[i][0] && a1(R.PROSE, M[i][3]); if (!f || (!av && !pos && /^\s*[:–-]/.test(tout.slice(m.length))) || /^(cast|casting|cancel)\s*$/i.test(av)) return m; M[i][1] = f; const det = /^(?:the|an?|your|our|my|his|its|their|another|this|that|any|which|two|\d+)\s+$/i.test(av) || /<a id=\d+>$/.test(av) || !/^$|\s$/.test(av); return av + (/^will\s/i.test(av) ? 'summon the ' : det ? '' : /^pierre/.test(f) && av ? 'a ' : av ? 'the ' : 'The ') + `<a id=${i}>${f}</a>`; }) : p);
     const prep = (p) => { PHR = p.replace(/<[^>]*>/g, ' '); const T2 = p.split(/(<a id=\d+>|<\/a>)/); const prof = []; for (let i = 0; i < T2.length; i++) { const q = T2[i]; const o = q.match(/^<a id=(\d+)>$/); if (o) prof.push(+o[1]); else if (q === '</a>') prof.pop(); else if (q && !(prof.length && M[prof[prof.length - 1]][1] !== null)) T2[i] = prepare(q, pose, !T2.slice(0, i).some((x) => x && !/^</.test(x) && /\p{L}/u.test(x)), /^<a /.test(T2[i + 1] || '')); } p = enProse(T2.join('')); for (const [r, b] of R.PHRASE) p = p.replace(r, b); return p; };
     const traite = async (p) => {
       p = prep(p); for (const [r, b] of R.DIRECT) if (r.test(p)) return p.replace(r, b);
@@ -323,6 +324,7 @@
     }
     out = out.replace(/(\p{L})\.\s*(<a id=["']?\d+["']?>[^<]{2,40}<\/a>)\s*\.\s*$/u, '$1 $2.');
     out = out.replace(/([\p{L}\d;:,.])(?=<a id=)/gu, '$1 ').replace(/<\/a>(?=[\p{L}\d])/gu, '</a> ');
+    out = out.replace(/(^|[\s('’])(une|la) (?=<a id=["']?\d+["']?>(?:succube|diablotin|incube|marcheur|chasseur)(?!\p{L}))/giu, (m, p, q) => p + (/^u/i.test(q) ? q.slice(0, 2) : q[0] + 'e') + ' ').replace(/(^|[\s('’])(le|la) (?=<a id=["']?\d+["']?>incube)/giu, (m, p, q) => p + q[0] + '’');
     // les mots posés (sans lien) rentrent dans le texte, avec les bonnes élisions
     out = out.replace(/<a id=["']?(\d+)["']?>[^<]*<\/a>/gi, (m, i) => (M[i][0] ? m : '\u2060' + M[i][1] + '\u2061')).replace(/(\p{L})\. \u2060([^\u2061]*)\u2061\s*\./gu, '$1 \u2060$2\u2061.')
       .replace(/\u2061(?=[\p{L}\d(])/gu, '\u2061 ').replace(/([\p{L}\d,])\u2060/gu, '$1 \u2060')
