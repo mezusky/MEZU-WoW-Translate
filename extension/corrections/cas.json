@@ -412,7 +412,7 @@
  },
  {
   "en": "Fixed an issue where <a data-tip=\"spell:12322\"><span><img alt=\"\">Unbridled</span> Wrath</a> was not activated by <a data-tip=\"spell:20569\"><span><img alt=\"\">Cleave</span></a>.",
-  "doit": "Courroux débridé",
+  "doit": "Colère déchaînée",
   "interdit": "Wrath|Unbridled"
  },
  {
@@ -427,7 +427,7 @@
  },
  {
   "en": "Frost Mage DPS Rotation, Cooldowns, and Abilities — 12.1.7",
-  "doit": "du Mage Givre",
+  "doit": "Mage Givre",
   "interdit": "Le Mage Givre"
  },
  {

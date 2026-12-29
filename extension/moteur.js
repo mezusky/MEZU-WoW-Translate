@@ -62,7 +62,7 @@
   const etiquette = (n) => n.matches('[data-lexical-decorator],[data-testid*=widget]') || (/^(A|SPAN)$/.test(n.tagName) && n.querySelector('img'));
   const NOM_PROPRE = /^\p{Lu}[\p{L}'’-]*(?: (?:of|the|and|to|in|\p{Lu}[\p{L}'’-]*))*[!]?$/u;
   const nomEl = (n) => { if (WH || !/^(A|SPAN|B|STRONG|EM|I|U|MARK)$/.test(n.tagName)) return ''; const t = net(n.textContent).trim(); if (!/ /.test(t) && !/^(A|SPAN)$/.test(n.tagName)) return ''; return nomFr(t) || (n.tagName === 'A' || n.tagName === 'SPAN' ? a1(X.classes, t) || a1(X.specs, t) || a1(X.noms, t) || (t.length < 45 && NOM_PROPRE.test(t) && etiquette(n) ? t : '') : ''); };
-  const nom = (n) => nomClef(n) || (n.tagName === 'A' && NOMS.get(cle(n))) || nomEl(n);
+  const nom = (n) => nomClef(n) || (!WH && n.matches(SANSNUM) && /^[A-Z]/.test(net(n.textContent).trim()) ? nomFr(n.textContent) || seul(n.textContent) || net(n.textContent).trim() : '') || (n.tagName === 'A' && NOMS.get(cle(n))) || nomEl(n);
   const RE_NOM = /\p{Lu}[\p{L}'’-]+(?::)?(?: (?:of|the|and|to|on|in|\p{Lu}[\p{L}'’:-]+))+/gu;
   function nomsDuTexte(racine) { // « Curse of Agony » écrit en toutes lettres, « Wrack » vu une fois dans une étiquette
     const T = racine.textContent; const vus = new Set();
