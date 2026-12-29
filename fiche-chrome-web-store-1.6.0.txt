@@ -69,10 +69,10 @@ https://mezusky.com/passe-mondes/vie-privee.html#extension
 === 4. Onglet « Confidentialité », case « Autorisation d'accès à l'hôte » ===
 (remplace tout)
 
-passe-mondes.mezusky.workers.dev : le serveur de l'extension. Il fournit la liste des faux sites, reçoit les signalements de faux sites (nom du site seulement) et de phrases mal traduites (la phrase, la proposition du joueur et l'adresse de la page, seulement quand il clique sur « Envoyer »), et sert le jeu Passe-Mondes (héros, boss, attaques).
-www.youtube.com : lire le flux public des vidéos de la chaîne Mezusky Gaming (dernière vidéo), et afficher l'encart du boss sous les vidéos de cette chaîne. Sur YouTube, l'extension vérifie seulement si la page est une vidéo de Mezusky Gaming.
-mezusky.github.io/passe-mondes : l'ancienne adresse du jeu, pour relier l'extension au héros du joueur (récupérer son code de jeu). Le jeu est maintenant sur mezusky.com, qui communique avec l'extension sans autorisation supplémentaire.
-www.wowhead.com, mobalytics.gg, www.icy-veins.com, wow-forever.gg, murlok.io, www.curseforge.com, www.raidbots.com, warcraftmaps.com, hallofmogs.com, ahledger.com (facultatifs, demandés seulement si l'utilisateur allume la traduction) : lire le texte de ces pages en anglais sur World of Warcraft pour l'afficher en français dans la page. La traduction utilise le traducteur intégré au navigateur, sur l'ordinateur. Seuls les noms français des sorts et des objets sont demandés à Wowhead.
+passe-mondes.mezusky.workers.dev : serveur de l'extension. Il fournit la liste des faux sites, reçoit les signalements (faux site : son nom ; phrase mal traduite : la phrase, la proposition et l'adresse de la page, au clic sur « Envoyer ») et sert le jeu Passe-Mondes.
+www.youtube.com : lire le flux public des vidéos de Mezusky Gaming et afficher l'encart du boss sous ces vidéos.
+mezusky.github.io/passe-mondes : ancienne adresse du jeu, pour relier l'extension au héros du joueur.
+www.wowhead.com, mobalytics.gg, www.icy-veins.com, wow-forever.gg, murlok.io, www.curseforge.com, www.raidbots.com, warcraftmaps.com, hallofmogs.com, ahledger.com (facultatifs, demandés si l'utilisateur allume la traduction) : lire le texte anglais de ces pages pour l'afficher en français, avec le traducteur intégré au navigateur, sur l'ordinateur. Seuls les noms français des sorts et objets sont demandés à Wowhead.
 
 
 === 5. Onglet « Confidentialité », case « scripting » (nouvelle) ===
