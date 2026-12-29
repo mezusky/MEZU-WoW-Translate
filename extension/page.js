@@ -7,7 +7,7 @@
   MZT.mots = tradMots;
   const CLE = 'mzt-anglais'; let anglais = false; try { anglais = sessionStorage.getItem(CLE) === '1'; } catch (e) { /* */ }
   const b = document.createElement('div'); b.className = 'mzt mzt-barre'; b.setAttribute('translate', 'no');
-  const t = document.createElement('span'), k = document.createElement('button'); k.type = 'button'; b.append(t, k);
+  const t = document.createElement('span'), k = document.createElement('button'); k.type = 'button'; const be = document.createElement('em'); be.className = 'mzt-beta'; be.textContent = 'Bêta'; b.append(t, k, be);
   const montre = (txt, bouton, f) => { t.textContent = txt; t.hidden = !txt; k.textContent = bouton || ''; k.hidden = !bouton; k.onclick = f || null; if (!b.isConnected) document.body.append(b); };
   const stock = { lire: (c) => chrome.storage.local.get(c), garder: async (o) => { try { await chrome.storage.local.set(o); } catch (e) { const T = await chrome.storage.local.get(null); await chrome.storage.local.remove(Object.keys(T).filter((x) => x.startsWith('n:'))); } } };
   const recharge = (v) => { try { v ? sessionStorage.setItem(CLE, '1') : sessionStorage.removeItem(CLE); } catch (e) { /* */ } location.reload(); };
