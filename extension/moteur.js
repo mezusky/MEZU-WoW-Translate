@@ -454,9 +454,9 @@
       const E = [...new Set(L.map((x) => SOURCE.get(x)).filter(Boolean))].slice(0, 4); if (!E.length) return null;
       return { en: E.map((e) => e.en).join(' / ').slice(0, 600), fr: E.map((e) => net(e.n.filter((x) => x.isConnected).map((x) => x.nodeValue).join('')).trim()).join(' / ').slice(0, 600) };
     },
-    async prete() { return !('Translator' in self) ? 'absent' : Translator.availability({ sourceLanguage: 'en', targetLanguage: 'fr' }); },
+    async prete() { return !('Translator' in self) ? 'absent' : Translator.availability({ sourceLanguage: R.SOURCE || 'en', targetLanguage: 'fr' }); },
     async lance({ stock = null, suivi = null } = {}) {
-      TR = TR || await Translator.create({ sourceLanguage: 'en', targetLanguage: 'fr', monitor(m) { m.addEventListener('downloadprogress', (e) => suivi && suivi(e.loaded)); } });
+      TR = TR || await Translator.create({ sourceLanguage: R.SOURCE || 'en', targetLanguage: 'fr', monitor(m) { m.addEventListener('downloadprogress', (e) => suivi && suivi(e.loaded)); } });
       ENV_PAGE = envPage(); leStock = stock; spePage(); const el = WH ? racine() : document.body; // ailleurs que sur Wowhead, menus et bas de page compris (le visible d'abord)
       if (stock && !APPRIS.lu) { APPRIS.lu = 1; const a = await stock.lire(['d:v', 'd:r', 'mzt-banque']); const q = a['mzt-banque']; if (q && q.maj >= ((globalThis.MZT_BANQUE || {}).maj || '')) { for (const k of Object.keys(BQ)) BQ[k] = {}; ajoute(q); } Object.assign(APPRIS.v, a['d:v']); Object.assign(APPRIS.r, a['d:r']); }
       if (!obs) { // les morceaux que le site ajoute ou remet en anglais sont repris tout de suite, sans attendre la fin de la page
