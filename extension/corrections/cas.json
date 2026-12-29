@@ -747,7 +747,7 @@
  },
  {
   "en": "This gives you access to more pets.",
-  "doit": "de familiers",
+  "doit": "familiers",
   "interdit": "d.familiers"
  },
  {
@@ -757,12 +757,37 @@
  },
  {
   "en": "If you are a member of the Alliance, you can get a sword.",
-  "doit": "de l’Alliance",
+  "doit": "Alliance, vous",
   "interdit": "du Alliance"
  },
  {
   "en": "This is your hardest-hitting shot.",
   "doit": "tir",
   "interdit": "coup|cliché"
+ },
+ {
+  "en": "It will also taunt mobs around you.",
+  "doit": "provoqu",
+  "interdit": "taunt|nargu"
+ },
+ {
+  "en": "Within the Prot tree most of the talents are taken.",
+  "doit": "Protection",
+  "interdit": "protiste"
+ },
+ {
+  "en": "Paladins have a lot of the utility you need, and this unleashes the seal you have active.",
+  "doit": "sceau",
+  "interdit": "scénario|services publics"
+ },
+ {
+  "en": "This weapon gives an increase to Spell damage.",
+  "doit": "dégâts des sorts",
+  "interdit": "orthographe"
+ },
+ {
+  "en": "Intellect increases your Mana pool.",
+  "doit": "mana maximum",
+  "interdit": "réserve"
  }
 ]
