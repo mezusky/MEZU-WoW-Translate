@@ -1,0 +1,10 @@
+{
+ "avant": {
+  "the center stage goes to": "the biggest addition is", "applies a buff on the targeted ally, making your": "applies a buff on the targeted ally: your", "spells to heal that target for more": "heal that target more", "cast on them triggers no cooldown": "used on this ally does not trigger its cooldown",
+  "critical strike chance": "⟦chances de coup critique⟧", "unlock greater blessings": "unlock the ⟦bénédictions supérieures⟧", "apply the buff to all party and raid members that share the same class with the target, this makes": "apply the buff to all the players who have the same class as the target, which makes",
+  "that causes your attacks to deal holy damage which would get increased by the effect of the crusader seal": "so that your attacks deal holy damage, increased by the first seal", "but due to the one-blessing limit will remove your long-duration buff from the player as well": "but a player can only have one of your blessings, so they replace your long blessing",
+  "lets you craft some of your own gear": "allows you to craft part of your equipment", "simply to be able to craft": "simply to be able to craft the items", "as an addon developer he has": "he also develops ⟦des addons⟧ and has", "tank is unexpectedly going to die": "is the ⟦tank⟧ about to die",
+  "it's the class fantasy and the versatility of its toolkit that makes it fun": "the atmosphere of the class and the variety of its spells make it fun", "comment|sort": "comment | ⟦Trier⟧", "separates banes": "separates the ⟦Plaies⟧"
+ },
+ "apres": { "entre pulls": "entre les pulls", "le seul race": "la seule race", "frappes critiques": "coups critiques", "la chances de": "les chances de", "votre chances de": "vos chances de", "race/ classe": "race/classe" }
+}

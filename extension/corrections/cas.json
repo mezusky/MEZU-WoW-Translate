@@ -211,5 +211,15 @@
  {
   "en": "Pet Selection",
   "doit": "Choix du familier"
+ },
+ {
+  "en": "A new tool made to enable paladins to heal.",
+  "doit": "aux paladins",
+  "interdit": "à paladins"
+ },
+ {
+  "en": "The new additions to Holy Paladin are great.",
+  "doit": "au Paladin Sacré",
+  "interdit": "à Paladin"
  }
 ]
