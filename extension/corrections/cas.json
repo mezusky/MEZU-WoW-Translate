@@ -294,5 +294,20 @@
  {
   "en": "scanned 31 min ago · the 25 items with the most gold traded a day",
   "doit": "31"
+ },
+ {
+  "en": "Between pulls, a bandage or a resummon is usually better.",
+  "doit": "invocation",
+  "interdit": "curriculum|CV"
+ },
+ {
+  "en": "It saves everyone the corpse run after a wipe.",
+  "doit": "groupe",
+  "interdit": "lingette"
+ },
+ {
+  "en": "Up to 20, visit the trainer whenever you are in town.",
+  "doit": "20",
+  "interdit": "20 ans|entraîneur"
  }
 ]
