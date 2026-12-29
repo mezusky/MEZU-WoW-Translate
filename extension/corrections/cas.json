@@ -221,5 +221,78 @@
   "en": "The new additions to Holy Paladin are great.",
   "doit": "au Paladin Sacré",
   "interdit": "à Paladin"
+ },
+ {
+  "en": "The spec picks up at 10, then switches to drain tanking at 30 thanks to your talents.",
+  "doit": "niveau 10",
+  "interdit": "ans"
+ },
+ {
+  "en": "<span><span><img alt=\"\"><span>Unholy Power</span></span></span> 5/5: your demon hits harder.",
+  "doit": "5/5",
+  "interdit": "5/ 5"
+ },
+ {
+  "en": "Every 10: 14, 24, 34, 44, 54.",
+  "doit": "niveaux",
+  "interdit": "\\d h \\d"
+ },
+ {
+  "en": "Avoid having your pet threat drop, and reduce threat.",
+  "doit": "menace",
+  "interdit": "(les|des) menace"
+ },
+ {
+  "en": "Your mana and pet restoration from your pet.",
+  "doit": "familier",
+  "interdit": "l['’]familier|animal"
+ },
+ {
+  "en": "Against low Health enemies, you can often skip it.",
+  "doit": "vie",
+  "interdit": "santé"
+ },
+ {
+  "en": "Best Talent Builds for Leveling as Affliction Warlock DPS in WoW: Forever",
+  "doit": "Builds de leveling du Démoniste Affliction"
+ },
+ {
+  "en": "Every Warcraft Forever auction item sales price, sales velocity and pricing history.",
+  "doit": "prix",
+  "interdit": "vélocité"
+ },
+ {
+  "en": "Prices in your in-game tooltips",
+  "doit": "infobulles"
+ },
+ {
+  "en": "Horde is taking 54% of the honorable kills.",
+  "doit": "victoires honorables"
+ },
+ {
+  "en": "CRAFTING PROFIT",
+  "doit": "BÉNÉFICES DE L’ARTISANAT"
+ },
+ {
+  "en": "The market is named on every row. Listed under the 30 day median.",
+  "doit": "march",
+  "interdit": "market"
+ },
+ {
+  "en": "Auction house prices on PvP Alliance EU",
+  "doit": "Alliance"
+ },
+ {
+  "en": "The nine profession guides",
+  "doit": "métier",
+  "interdit": "profession"
+ },
+ {
+  "en": "Open in game, waiting for its first scan. The first player to scan it prices it for everyone.",
+  "doit": "premier scan"
+ },
+ {
+  "en": "scanned 31 min ago · the 25 items with the most gold traded a day",
+  "doit": "31"
  }
 ]

@@ -97,7 +97,7 @@
   const casse = (o, k) => Object.keys(o).find((x) => x.toLowerCase() === k.toLowerCase());
   // titres du genre « Best Affliction Warlock AoE Rotation in Midnight Season 2 »
   function titreClasse(t) {
-    let q = net(t).trim().replace(/^all (?:the )?/i, ''); const v = q.match(reTF); if (v) q = v[3] + ' ' + v[4] + ' ' + v[2] + ' ' + v[5];
+    let q = net(t).trim().replace(/^all (?:the )?/i, '').replace(/^(best )?(.+?) for leveling as (?:an? )?/i, '$1leveling $2 for ').replace(/^(?:leveling|playing) as (?:an? )?(.+?)(?: dps| tank| healer)?(?= in | - |$)/i, '$1 leveling'); const v = q.match(reTF); if (v) q = v[3] + ' ' + v[4] + ' ' + v[2] + ' ' + v[5];
     const m = q.match(reTD); if (!m) return ''; let r = m[4].trim(), fin = '';
     r = r.replace(/[\s\-–—]*(?:in |for |on )?(?:wow ?:? ?)?(midnight|forever|classic|the war within)?\s*(?:season (\d+))?\s*(?:\(?patch ([\d.]+)\)?)?$/i, (z, e, n, p) => { if (e) fin = ' dans ' + e[0].toUpperCase() + e.slice(1).toLowerCase(); if (n) fin += (e ? ', ' : ' en ') + 'saison ' + n; if (p) fin += ' (' + p + ')'; return ''; }).trim();
     const g = /\bguides?$/i.test(r); r = r.replace(/\s*guides?$/i, '').replace(/^(?:dps|pve|tank|healer|healing)$/i, '').replace(/^for\s+/i, '').replace(/^(?:dps|pve|tank|healer|healing)\s+(?=\S)/i, '').replace(/^(?:dps|pve)\s+(?=\S)/i, '').trim(); const duo = DU(X.classes[casse(X.classes, m[3])]) + ' ' + X.specs[casse(X.specs, m[2])];
@@ -215,7 +215,10 @@
     if (MZT.mots) for (const m of t.matchAll(reMots)) { if ((vu[m[0]] = (vu[m[0]] || 0) + 1) > 2) continue; add(t.slice(p, m.index)); const s = document.createElement('span'); s.className = 'mzt-mot'; s.dataset.mzt = R.MOTS[m[0]]; s.tabIndex = 0; const n = document.createTextNode(m[0]); FAIT.add(n); s.append(n); f.append(s); p = m.index + m[0].length; }
     add(t.slice(p)); return f;
   }
+  // un morceau déjà repris par l'autre passage n'est jamais refait : sinon la phrase s'affiche deux fois
+  const perime = (run) => run.some((n) => !n.isConnected || n.parentNode !== run[0].parentNode) || run.every((n) => { if (n.nodeType === 3) return !/\p{L}/u.test(n.nodeValue) || FAIT.has(n); const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) if (/\p{L}/u.test(x.nodeValue) && !FAIT.has(x)) return false; return true; });
   async function morceau(run) {
+    if (perime(run)) return;
     const pleins = run.filter((n) => /\p{L}/u.test(n.textContent)); if (!pleins.length) return;
     const brut = net(run.map((n) => n.textContent).join('')).trim();
     const txts = []; for (const n of run) { if (n.nodeType === 3) txts.push(n); else { const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) txts.push(x); } }
@@ -260,6 +263,7 @@
     let out; const Ph = decoupe(s), De = Ph.map(banque);
     if (De.some(Boolean)) { out = []; for (let i = 0; i < Ph.length; i++) out.push(De[i] || (await traite(Ph[i])) || Ph[i]); out = out.join(' '); } else out = await traite(s);
     if (out && tete) out = tete + out;
+    if (perime(run)) return;
     if (!out) { // on garde l'anglais, mais avec les vrais noms français
       bilan.garde++; for (const n of corps) if (n.nodeType === 1) for (const a of [n, ...n.querySelectorAll('a,span')]) { const k = nom(a); if (k) poseNom(a, k); } txts.forEach((x) => FAIT.add(x)); retient(brut, txts); return;
     }
