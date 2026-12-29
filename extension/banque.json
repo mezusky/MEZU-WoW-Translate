@@ -638,7 +638,6 @@
   "useful pickup": "useful talent",
   "finish targets": "finish enemies",
   "pet move": "⟦Déplacer le familier⟧",
-  "pet attack": "⟦Attaque du familier⟧",
   "pet follow": "⟦Suivre⟧",
   "pet stay": "⟦Rester⟧",
   "banes": "⟦Plaies⟧",
@@ -1100,7 +1099,8 @@
   "limiter in": "limit to",
   "in terms of": "for",
   "boost to your survivability": "bonus to your ⟦survie⟧",
-  "boost to survivability": "bonus to ⟦survie⟧"
+  "boost to survivability": "bonus to ⟦survie⟧",
+  "a basic pet attack": "a basic ⟦attaque du familier⟧"
  },
  "apres": {
   "votre santé": "votre vie",
