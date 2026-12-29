@@ -86,6 +86,8 @@
         <div class="row" style="margin-top:6px"><input id="mcode" placeholder="Code du mois"><button class="btn" id="mcok">Valider</button></div><div class="mut" id="mcmsg" style="font-size:11px;margin-top:4px"></div></details>`;
     return card(html);
   }
+  // image de boss pas encore livrée : on cache le cadre cassé
+  document.addEventListener('error', (e) => { if (e.target.matches && e.target.matches('.boss img')) e.target.style.display = 'none'; }, true);
   let pmBoss = null;
 
   // Soutien : code créateur (affiché seulement quand il est renseigné dans config.js)

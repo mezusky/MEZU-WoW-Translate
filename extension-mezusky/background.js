@@ -45,14 +45,17 @@ async function checkBoss() {
     if (!boss || boss.status !== 'active' || boss.id === lastBoss) return;
     await chrome.storage.local.set({ lastBoss: boss.id });
     if (!bossNotif) return;
-    chrome.notifications.create('boss-' + boss.id, {
+    // boss trop récent pour avoir son image ici : on montre l'icône plutôt que de perdre l'alerte
+    let image = `img/boss/${boss.kind}.webp`; try { if (!(await fetch(chrome.runtime.getURL(image))).ok) image = 'img/icon128.png'; } catch (e) { image = 'img/icon128.png'; }
+    const alerte = (iconUrl) => chrome.notifications.create('boss-' + boss.id, {
       type: 'basic',
-      iconUrl: `img/boss/${boss.kind}.webp`,
+      iconUrl: chrome.runtime.getURL(iconUrl),
       title: `Un boss surgit : ${boss.name} !`,
       message: 'Viens l\'attaquer avec la communauté : Feu, Givre ou Foudre ?',
       contextMessage: 'Passe-Mondes · Mezusky',
       priority: 1,
     });
+    await alerte(image).catch(() => alerte('img/icon128.png'));
   } catch (e) { /* jeu injoignable : on réessaiera */ }
 }
 chrome.notifications.onClicked.addListener((id) => {

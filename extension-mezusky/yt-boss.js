@@ -99,7 +99,7 @@
       h('div', { class: 'c' },
         h('div', { class: 'h' }, h('span', { text: boss.special ? 'Passe-Mondes · ✦ boss spécial' : 'Passe-Mondes · boss en cours' }),
           h('button', { class: 'x', title: 'Masquer pour ce boss', 'aria-label': 'Masquer', on: { click: () => { chrome.storage.local.set({ ytHidden: boss.id }); unmount(); } } }, '×')),
-        h('div', { class: 'b' }, h('img', { src: chrome.runtime.getURL(`img/boss/${boss.kind}.webp`), alt: '' }),
+        h('div', { class: 'b' }, h('img', { src: chrome.runtime.getURL(`img/boss/${boss.kind}.webp`), alt: '', on: { error: (e) => { e.target.style.display = 'none'; } } }),
           h('div', { style: 'flex:1;min-width:0' }, h('div', { class: 'n', text: boss.name }),
             h('div', { class: 'bar' }, ui.hp), h('div', { class: 's' }, ui.hpt, ' · faiblesse : ', ui.weak))),
         h('div', { class: 'a' }, btns), ui.m));
