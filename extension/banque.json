@@ -642,7 +642,7 @@
   "melee heavy": "made mostly of melee players",
   "keep it current": "always learn its new ranks",
   "for pulls that go wrong": "for fights that go wrong",
-  "applies a buff on the targeted ally, making your": "applies a buff on the targeted ally: your",
+  "applies a buff on the targeted ally, making your": "applies a buff on the targeted ally: your spells",
   "spells to heal that target for more": "heal that target more",
   "unlock greater blessings": "unlock the ⟦bénédictions supérieures⟧",
   "apply the buff to all party and raid members that share the same class with the target, this makes": "apply the buff to all the players who have the same class as the target, which makes",
@@ -736,7 +736,8 @@
   "bgs": "⟦champs de bataille⟧",
   "no famous drain tank version": "the famous drain tank build does not exist",
   "prices it for everyone": "gives its prices to everyone",
-  "auction item sales price": "sale price of items at the auction house"
+  "auction item sales price": "sale price of items at the auction house",
+  "that causes your attacks to deal holy damage which would get increased by the effect of the": "so that your attacks deal holy damage, increased by the effect of"
  },
  "apres": {
   "votre santé": "votre vie",
@@ -895,7 +896,9 @@
   "vous monter lentement": "vous montez lentement",
   "votre métiers": "vos métiers",
   "vos dot peut": "vos DoT peuvent",
-  "hv prix": "prix de l’HV"
+  "hv prix": "prix de l’HV",
+  "le même classe comme cible": "la même classe que la cible",
+  "noeud en mana": "coût en mana"
  },
  "phrases": {
   "rinse and repeat.": "Et on recommence.",
@@ -1102,6 +1105,7 @@
   "right now": "en ce moment",
   "every day": "tous les jours",
   "once a week": "une fois par semaine",
-  "how often": "à quelle fréquence"
+  "how often": "à quelle fréquence",
+  "live": "en direct"
  }
 }

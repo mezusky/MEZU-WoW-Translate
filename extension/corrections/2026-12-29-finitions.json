@@ -20,7 +20,9 @@
   "no famous drain tank version": "the famous drain tank build does not exist",
   "prices it for everyone": "gives its prices to everyone",
   "auction item sales price": "sale price of items at the auction house",
-  "corpse run": "walk back from the graveyard"
+  "corpse run": "walk back from the graveyard",
+  "that causes your attacks to deal holy damage which would get increased by the effect of the": "so that your attacks deal holy damage, increased by the effect of",
+  "applies a buff on the targeted ally, making your": "applies a buff on the targeted ally: your spells"
  },
  "apres": {
   "patrons": "boss",
@@ -34,11 +36,16 @@
   "vous monter lentement": "vous montez lentement",
   "votre métiers": "vos métiers",
   "vos dot peut": "vos DoT peuvent",
-  "hv prix": "prix de l’HV"
+  "hv prix": "prix de l’HV",
+  "le même classe comme cible": "la même classe que la cible",
+  "noeud en mana": "coût en mana"
  },
  "phrases": {
   "open in game, waiting for its first scan.": "Ouvert en jeu, en attente de son premier scan.",
   "the first player to scan it prices it for everyone.": "Le premier joueur qui le scanne donne les prix à tout le monde.",
   "auction house prices on pvp alliance eu": "Prix de l’HV sur PvP Alliance EU"
+ },
+ "libelles": {
+  "live": "en direct"
  }
 }

@@ -1,6 +1,6 @@
 # Traduction des sites WoW dans l'extension Mezusky : tout pour reprendre
 
-État au 29 décembre 2026. Version 1.6.0 prête, pas encore envoyée à Google. La traduction est annoncée « Bêta ».
+État au 29 décembre 2026. Version 1.6.0 corrigée dans la nuit (moteur modifié), pas encore envoyée à Google. La traduction est annoncée « Bêta ».
 
 ## Où est quoi
 - `extension/` : le moteur (source de référence).
@@ -25,7 +25,7 @@
    - `libelles` mot ou bouton seul -> français
 3. Dans `extension/` : `python3 corriger.py corrections/le-lot.json`
 4. Ajouter à `cas.json` le cas corrigé (`en`, `doit`, `interdit`).
-5. Rejouer tous les cas dans Chrome : pousser, puis dans la page charger depuis raw.githubusercontent, dans cet ordre : lexique, noms, regles, banque, moteur, corrections/verifie. Vider le body, `await MZT.lance({stock:null,suivi(){}})`, puis `await verifieMZT(cas)`. Tout doit passer (27/27 au 29 décembre).
+5. Rejouer tous les cas dans Chrome : pousser, puis dans la page charger depuis raw.githubusercontent, dans cet ordre : lexique, noms, regles, banque, moteur, corrections/verifie. Vider le body, `await MZT.lance({stock:null,suivi(){}})`, puis `await verifieMZT(cas)`. Tout doit passer (64/64 au 29 décembre).
 6. Relire une vraie page. Sur une page longue, ne pas attendre `MZT.lance` dans l'appel (coupure à 45 s). Sur Mobalytics, charger `pause.js` en premier.
 7. Copier `banque.json` dans `extension/traductions.json` du hub, pousser, vérifier en ligne. Si la mise en ligne Cloudflare échoue, un nouveau commit la relance.
 8. Si le moteur ou les règles changent : recopier vers `extension-mezusky/traduction/`, refaire le zip. Il faut alors une nouvelle version chez Google.
@@ -40,8 +40,15 @@
 - Ne pas publier la traduction complète du guide d'un auteur : la banque garde des mots, des tournures et de courtes phrases.
 - La banque en ligne contient des données, jamais du code (règle du Chrome Web Store).
 
+- Deux passages peuvent traduire le même morceau (page + textes tardifs) : `perime()` évite les phrases en double. Un texte retiré par le site pendant le défilement faisait planter toute la page.
+- « à 10 ans » : un nombre après at/from/until est un niveau (règle dans AVANT).
+- « DoT » seul devient « point » : le garder dans une balise.
+- Si aucune page n'a de barre Mezusky, l'option de traduction est sans doute coupée.
+- AHledger bloque le chargement depuis raw.githubusercontent : il ne se teste qu'avec l'extension installée.
+
 ## Reste à faire
-- Test de la 1.6.0 installée dans le vrai Chrome de Mezusky. AHledger n'a jamais été testé en vrai.
+- AHledger : phrases testées à part, page réelle jamais vue traduite. Recharger la 1.6.0 corrigée puis ouvrir https://ahledger.com/.
+- La barre « Traduction en cours… » (page.js) n'a pas encore été vue dans l'extension installée.
 - Après validation par Google : `TRAD_EN_LIGNE=true` dans `contenu.js` du hub.
 - Phrases encore maladroites : commentaires de joueurs, « le/la » devant les noms de sorts, passages longs.
 - À étudier : ajouter WoWSims et MythicSim aux sites traduits.
