@@ -373,10 +373,13 @@
   function recolle(f) {
     const w = document.createTreeWalker(f, 4), L = []; let x; while ((x = w.nextNode())) if (/\S/.test(x.nodeValue)) L.push(x); else if (x.nodeValue && L.length) (L[L.length - 1].vides = L[L.length - 1].vides || []).push(x);
     for (let i = 0; i + 1 < L.length; i++) {
-      const a = L[i], b = L[i + 1].nodeValue.replace(/^[\s\u00a0]+/, ''); let v = a.nodeValue; const voy = /^[AEIOUYÀÂÉÈÊÎÔÛaeiouyàâéèêîôû]/.test(b) || /^h(?!éros|aut|ors|ache|âte)/i.test(b);
+      const a = L[i], b = L[i + 1].nodeValue.replace(/^[\s\u00a0]+/, ''); let v = a.nodeValue; const voy = /^[AEIOUYÀÂÉÈÊÎÔÛaeiouyàâéèêîôû]/.test(b) || /^h(?!éros|aut|ors|ach|âte|orde|ibou|arpie|allebarde|eaume|urle|arpon)/i.test(b);
       if (voy) v = v.replace(/(^|[\s(])(le|la|de|que|ne|se|me|te|je)\s$/i, (m, p, q) => p + q.slice(0, -1) + '’'); else v = v.replace(/(^|[\s(])(l|d|qu)['’]\s?$/i, (m, p, q) => p + ({ l: 'le', L: 'Le', d: 'de', D: 'De', qu: 'que', Qu: 'Que' }[q] || q) + ' ');
       if (/^(Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier)/.test(b)) v = v.replace(/(^|\s)de (le )?$/i, '$1du ').replace(/(^|\s)(la|les) $/i, (m, p) => p + 'le '); 
       if (/(^|[\s(’])(l|d|qu|n|s|tandis qu|lorsqu|jusqu)’$/i.test(v)) { L[i + 1].nodeValue = b; (a.vides || []).forEach((e) => { e.nodeValue = ''; }); }
+      if (/^(?:Camouflage|Posture |Forme )/.test(b)) v = v.replace(/(^|\s)(d)ans $/i, (m, p, d) => p + (d === 'D' ? 'En ' : 'en '));
+      if (/^(?:Lame|Griffe|Bague|Cape|Robe|Ceinture|Masse|Dague|Lance|Bénédiction|Posture|Frappe|Forme|Rage|Peste|Malédiction|Vision|Connexion|Lumière|Rafale|Volée|Fureur|Prière|Gemme|Potion|Tunique|Baguette|Morsure|Marque|Flèche|Salve|Nova|Boule|Barrière|Immolation|Attaque|Arme|Épée|Aura|Imposition|Étreinte|Évasion|Embuscade)(?!\p{L})/u.test(b)) v = v.replace(/(^|\s)(le|un|du|au|ce|cet) $/i, (m, p, q) => { const r = { le: 'la ', un: 'une ', du: 'de la ', au: 'à la ', ce: 'cette ', cet: 'cette ' }[q.toLowerCase()]; return p + (q[0] === q[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r); });
+      if (/^(?:Marteau|Bouclier|Sceau|Jugement|Cri|Coup|Mot|Fouet|Poison|Anneau|Bâton|Casque|Fendoir|Hachoir|Tourbillon|Souhait|Châtiment|Trait|Totem|Fléau|Déluge|Sacrifice|Drain|Feu)(?!\p{L})/u.test(b)) v = v.replace(/(^|\s)(la|une|de la|à la|cette) $/i, (m, p, q) => { const r = { la: 'le ', une: 'un ', 'de la': 'du ', 'à la': 'au ', cette: 'ce ' }[q.toLowerCase()]; return p + (q[0] === q[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r); });
       if (/^(succube|pierre)/.test(b)) v = v.replace(/(^|\s)(le|un|du|un autre) $/i, (m, p, q) => p + ({ le: 'la ', Le: 'La ', un: 'une ', Un: 'Une ', du: 'de la ', Du: 'De la ', 'un autre': 'une autre ' })[q]);
       if (v !== a.nodeValue) a.nodeValue = v;
     }

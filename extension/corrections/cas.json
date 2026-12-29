@@ -191,7 +191,7 @@
  },
  {
   "en": "Convert excess Health into Mana and minimize downtime between pulls.",
-  "doit": "pulls",
+  "doit": "temps morts",
   "interdit": "tire|traction|attraction"
  },
  {
@@ -699,5 +699,45 @@
   "en": "Very mana hungry, but it deals damage over time.",
   "doit": "dégâts sur la durée",
   "interdit": "s'occupe"
+ },
+ {
+  "en": "Welcome to our Combat Rogue Leveling Guide for WoW Forever.",
+  "doit": "Voleur Combat",
+  "interdit": "Combat Voleur"
+ },
+ {
+  "en": "Rogue offers a unique leveling experience.",
+  "doit": "Le Voleur offre",
+  "interdit": "^Voleur"
+ },
+ {
+  "en": "Begin each encounter in <a data-iv-tooltip=\"wowf/spell/1784\">Stealth</a>.",
+  "doit": "en Camouflage",
+  "interdit": "dans"
+ },
+ {
+  "en": "Your finishing moves have a chance to restore Energy.",
+  "doit": "os coups de grâce ont",
+  "interdit": "otre coups"
+ },
+ {
+  "en": "Agility increases your Attack Power, Dodge, and Critical Strike Chance.",
+  "doit": "esquive",
+  "interdit": "d’attaque, et"
+ },
+ {
+  "en": "If the mob can be stunned, it will help mitigate a ton of damage.",
+  "doit": "étourdi",
+  "interdit": "stupéf"
+ },
+ {
+  "en": "You can deal massive amounts of single-target damage.",
+  "doit": "infliger",
+  "interdit": "traiter"
+ },
+ {
+  "en": "Maintain a Seal at all times.",
+  "doit": "ermanen",
+  "interdit": "scénario"
  }
 ]
