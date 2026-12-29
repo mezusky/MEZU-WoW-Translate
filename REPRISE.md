@@ -52,7 +52,7 @@
 
 - Noms officiels hors Wowhead (`porteurs()`) : Icy Veins `data-iv-tooltip`, WoW Forever Database `data-tip`, Warcraft Maps `/item/ID/`, talents Icy Veins `data-spell`, Raidbots (lien sur l'icône, nom à côté). Sans numéro (Murlok, sets), `SANSNUM` garde l'anglais : ne jamais laisser le traducteur inventer un nom.
 - Tester un vrai site avec le moteur du dépôt : `sessionStorage['mzt-anglais']='1'`, recharger, puis charger les fichiers depuis raw.githubusercontent.
-- CurseForge affiche une vérification anti-robot : pas encore relu.
+- CurseForge relu avec la 1.6.0 (il affiche parfois une vérification anti-robot). La banque en ligne est un peu plus récente que celle du zip 1.6.1 : c'est normal, elle prend le dessus.
 
 ## Qui fait quoi
 - Cette branche et l'extension entière : conversation « traduction / extension ». Le site mezusky.com : une autre conversation, n'y toucher que pour `extension/traductions.json`.

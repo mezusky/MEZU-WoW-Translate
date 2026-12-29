@@ -829,7 +829,14 @@
   "dressing room": "⟦cabine d’essayage⟧",
   "see where each piece drops": "see where to find each piece",
   "world drop": "⟦butin aléatoire⟧",
-  "mob drop": "⟦butin de monstre⟧"
+  "mob drop": "⟦butin de monstre⟧",
+  "nameplates": "⟦barres de nom⟧",
+  "nameplate": "⟦barre de nom⟧",
+  "unit frames": "⟦cadres d’unités⟧",
+  "class buffs": "⟦buffs de classe⟧",
+  "damage meter": "⟦compteur de dégâts⟧",
+  "sell junk": "sell gray items",
+  "dungeon maps": "⟦cartes de donjon⟧"
  },
  "apres": {
   "votre santé": "votre vie",
@@ -1346,6 +1353,29 @@
   "tailoring": "couture",
   "blacksmithing": "forge",
   "leatherworking": "travail du cuir",
-  "loot": "butin"
+  "loot": "butin",
+  "view": "voir",
+  "created": "créé",
+  "license": "licence",
+  "links": "liens",
+  "localization": "traductions",
+  "members": "membres",
+  "owner": "propriétaire",
+  "browse all": "tout parcourir",
+  "discover": "découvrir",
+  "games": "jeux",
+  "report": "signaler",
+  "followers": "abonnés",
+  "projects": "projets",
+  "donate": "faire un don",
+  "extra tools": "outils en plus",
+  "reliable results": "des résultats fiables",
+  "low cpu consumption": "peu gourmand",
+  "contributor": "contributeur",
+  "translator": "traducteur",
+  "community": "communauté",
+  "licenses": "licences",
+  "all games": "tous les jeux",
+  "create": "créer"
  }
 }
