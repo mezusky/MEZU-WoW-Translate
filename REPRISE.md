@@ -1,6 +1,6 @@
 # Traduction des sites WoW dans l'extension Mezusky : tout pour reprendre
 
-État au 29 décembre 2026. Version 1.6.0 corrigée dans la nuit (moteur modifié), pas encore envoyée à Google. La traduction est annoncée « Bêta ».
+État au 29 décembre 2026. La 1.6.0 est chez Google (envoyée le 29 décembre vers 12 h 38). La 1.6.1 (moteur revu sur Icy Veins, WoW Forever Database, Murlok, Raidbots, Warcraft Maps, Hall of Mogs) est prête. La traduction est annoncée « Bêta ».
 
 ## Où est quoi
 - `extension/` : le moteur (source de référence).
@@ -9,7 +9,7 @@
   - `noms.js` et `lexique.js` noms officiels français, fabriqués par `construire_noms.py` et `construire.py`.
   - `page.js`, `page.css` barre « Traduit par Mezusky », infobulles, « Mal traduit ? ». `pause.js` Mobalytics seulement.
   - `corrections/` : un lot daté par série de corrections, `cas.json` (phrases tests), `verifie.js` (les rejoue).
-- `extension-mezusky/` : l'extension 1.6.0 complète. Son dossier `traduction/` est une copie de `extension/`.
+- `extension-mezusky/` : l'extension 1.6.1 complète. Son dossier `traduction/` est une copie de `extension/`.
 - `tests/` : `t16.py`, `t17.py` (Playwright, faux traducteur, chemins à adapter).
 - `fiche-chrome-web-store-1.6.0.txt` : textes pour Google.
 - Banque en ligne : `extension/traductions.json` du dépôt `mezusky/mezusky.github.io` (branche main, publié seul sur https://mezusky.com/extension/traductions.json). L'extension la relit environ une fois par jour. Elle remplace la banque livrée si sa date `maj` est égale ou plus récente.
@@ -25,7 +25,7 @@
    - `libelles` mot ou bouton seul -> français
 3. Dans `extension/` : `python3 corriger.py corrections/le-lot.json`
 4. Ajouter à `cas.json` le cas corrigé (`en`, `doit`, `interdit`).
-5. Rejouer tous les cas dans Chrome : pousser, puis dans la page charger depuis raw.githubusercontent, dans cet ordre : lexique, noms, regles, banque, moteur, corrections/verifie. Vider le body, `await MZT.lance({stock:null,suivi(){}})`, puis `await verifieMZT(cas)`. Tout doit passer (79/79 au 29 décembre, quatre fois de suite).
+5. Rejouer tous les cas dans Chrome : pousser, puis dans la page charger depuis raw.githubusercontent, dans cet ordre : lexique, noms, regles, banque, moteur, corrections/verifie. Vider le body, `await MZT.lance({stock:null,suivi(){}})`, puis `await verifieMZT(cas)`. Tout doit passer (105/105 au 29 décembre).
 6. Relire une vraie page. Sur une page longue, ne pas attendre `MZT.lance` dans l'appel (coupure à 45 s). Sur Mobalytics, charger `pause.js` en premier.
 7. Copier `banque.json` dans `extension/traductions.json` du hub, pousser, vérifier en ligne. Si la mise en ligne Cloudflare échoue, un nouveau commit la relance.
 8. Si le moteur ou les règles changent : recopier vers `extension-mezusky/traduction/`, refaire le zip. Il faut alors une nouvelle version chez Google.
@@ -49,6 +49,10 @@
 - AHledger bloque le chargement depuis raw.githubusercontent : il ne se teste qu'avec l'extension installée.
 
 - Tester le moteur sur https://mobalytics.gg/lol (l'extension installée ne s'y charge pas), sinon les deux moteurs se mélangent.
+
+- Noms officiels hors Wowhead (`porteurs()`) : Icy Veins `data-iv-tooltip`, WoW Forever Database `data-tip`, Warcraft Maps `/item/ID/`, talents Icy Veins `data-spell`, Raidbots (lien sur l'icône, nom à côté). Sans numéro (Murlok, sets), `SANSNUM` garde l'anglais : ne jamais laisser le traducteur inventer un nom.
+- Tester un vrai site avec le moteur du dépôt : `sessionStorage['mzt-anglais']='1'`, recharger, puis charger les fichiers depuis raw.githubusercontent.
+- CurseForge affiche une vérification anti-robot : pas encore relu.
 
 ## Qui fait quoi
 - Cette branche et l'extension entière : conversation « traduction / extension ». Le site mezusky.com : une autre conversation, n'y toucher que pour `extension/traductions.json`.

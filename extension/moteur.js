@@ -94,7 +94,7 @@
     await Promise.all([un(), un(), un(), un(), un(), un()]);
     if (stock && Object.keys(neuf).length) stock.garder(neuf);
     for (const [a, k] of L) { const fr = NOMS.get(k), en = net(a.textContent).trim(); if (fr && fr !== en && en.length > 3 && /^[A-Z]/.test(en) && en.length < 60 && !DITS.has(en)) DITS.set(en, fr); }
-    if (stock && L.length) { // appris ici, reconnu ailleurs const e = ere(), o = {}; for (const [en, f] of DITS) if (a1(APPRIS[e], en) !== f && nomFr(en) !== f) o[en] = f; if (Object.keys(o).length) { Object.assign(APPRIS[e], o); stock.garder({ ['d:' + e]: APPRIS[e] }); } }
+    if (stock && L.length) { const e = ere(), o = {}; for (const [en, f] of DITS) if (a1(APPRIS[e], en) !== f && nomFr(en) !== f) o[en] = f; if (Object.keys(o).length) { Object.assign(APPRIS[e], o); stock.garder({ ['d:' + e]: APPRIS[e] }); } }
     nomsDuTexte(racine);
     for (const [en, f] of [...DITS]) { const m = en.match(/^Seal of (?:the )?(Command|Righteousness|Crusader)$/); if (m && !DITS.has(m[1])) { DITS.set(m[1], f); DITS.set(m[1] + ' Seal', f); } }
   }
