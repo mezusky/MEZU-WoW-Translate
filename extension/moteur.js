@@ -171,6 +171,7 @@
   function note(src, out, M, brut) {
     if (!bon(src, out)) return 99; const a = nu(src), b = nu(out); let n = Math.max(0, 1.02 - b.length / a.length) * 9 + Math.max(0, b.length / a.length - 1.5) * 3 + reste(out) * 1.2;
     if (a.trim() === b.trim() && a.trim().split(/\s+/).length > 3) n += 7; // rendu tel quel : pas traduit
+    if (b.length > 120 && (b.length / a.length > 1.75 || b.indexOf(b.slice(20, 60), 60) > 0 || b.indexOf(b.slice(b.length >> 2, (b.length >> 2) + 40), (b.length >> 2) + 40) > 0)) n += 6; // phrase répétée
     if (R.ABSURDE.test(b)) n += 3; const bas = b.toLowerCase();
     if (brut) for (const m of brut.matchAll(/<a id=(\d+)>([^<]*)<\/a>/g)) if (!M[m[1]][0] && !bas.replace(/['’]/g, '').includes(m[2].toLowerCase().replace(/['’]/g, '').slice(0, 7))) n += 0.8;
     return n;
@@ -331,7 +332,7 @@
     async lance({ stock = null, suivi = null } = {}) {
       TR = TR || await Translator.create({ sourceLanguage: 'en', targetLanguage: 'fr', monitor(m) { m.addEventListener('downloadprogress', (e) => suivi && suivi(e.loaded)); } });
       ENV_PAGE = envPage(); spePage(); const el = racine();
-      if (stock && !APPRIS.lu) { APPRIS.lu = 1; const a = await stock.lire(['d:v', 'd:r', 'mzt-banque']); ajoute(a['mzt-banque']); Object.assign(APPRIS.v, a['d:v']); Object.assign(APPRIS.r, a['d:r']); }
+      if (stock && !APPRIS.lu) { APPRIS.lu = 1; const a = await stock.lire(['d:v', 'd:r', 'mzt-banque']); const q = a['mzt-banque']; if (q && q.maj >= ((globalThis.MZT_BANQUE || {}).maj || '')) { for (const k of Object.keys(BQ)) BQ[k] = {}; ajoute(q); } Object.assign(APPRIS.v, a['d:v']); Object.assign(APPRIS.r, a['d:r']); }
       if (!obs) { // les morceaux que le site ajoute ou remet en anglais sont repris tout de suite, sans attendre la fin de la page
         const aFaire = (n) => { const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) if (/\p{L}{2}/u.test(x.nodeValue) && !FAIT.has(x)) return true; return false; };
         obs = new MutationObserver((ms) => {
