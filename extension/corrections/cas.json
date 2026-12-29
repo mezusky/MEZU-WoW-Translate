@@ -350,5 +350,10 @@
   "en": "AHledger counts 5,870,452 WoW Forever characters in the 148,286 guilds it has read from Blizzard.",
   "doit": "personnages",
   "interdit": "coques|caract"
+ },
+ {
+  "en": "<a href=\"https://ahledger.com/items/647-destiny\" style=\"display:flex\"><img alt=\"\"><span><span>Destiny</span></span></a>",
+  "doit": "Destiny",
+  "interdit": "\\["
  }
 ]

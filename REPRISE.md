@@ -25,7 +25,7 @@
    - `libelles` mot ou bouton seul -> français
 3. Dans `extension/` : `python3 corriger.py corrections/le-lot.json`
 4. Ajouter à `cas.json` le cas corrigé (`en`, `doit`, `interdit`).
-5. Rejouer tous les cas dans Chrome : pousser, puis dans la page charger depuis raw.githubusercontent, dans cet ordre : lexique, noms, regles, banque, moteur, corrections/verifie. Vider le body, `await MZT.lance({stock:null,suivi(){}})`, puis `await verifieMZT(cas)`. Tout doit passer (73/73 au 29 décembre).
+5. Rejouer tous les cas dans Chrome : pousser, puis dans la page charger depuis raw.githubusercontent, dans cet ordre : lexique, noms, regles, banque, moteur, corrections/verifie. Vider le body, `await MZT.lance({stock:null,suivi(){}})`, puis `await verifieMZT(cas)`. Tout doit passer (74/74 au 29 décembre).
 6. Relire une vraie page. Sur une page longue, ne pas attendre `MZT.lance` dans l'appel (coupure à 45 s). Sur Mobalytics, charger `pause.js` en premier.
 7. Copier `banque.json` dans `extension/traductions.json` du hub, pousser, vérifier en ligne. Si la mise en ligne Cloudflare échoue, un nouveau commit la relance.
 8. Si le moteur ou les règles changent : recopier vers `extension-mezusky/traduction/`, refaire le zip. Il faut alors une nouvelle version chez Google.

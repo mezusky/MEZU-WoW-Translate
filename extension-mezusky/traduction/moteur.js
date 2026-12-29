@@ -58,15 +58,16 @@
     if (!WH) for (const n of racine.querySelectorAll('a,span')) { if (n.childElementCount > 3) continue; const t = net(n.textContent).trim(); if (/^[A-Z][a-z'’-]{3,20}$/.test(t) && !DITS.has(t) && !Object.hasOwn(X.classes, t) && !Object.hasOwn(X.specs, t) && !R.TITRES[t.toLowerCase()]) { const f = nomFr(t); if (f) DITS.set(t, f); } }
   }
   const cle = (a) => { const k = entite(a); return k ? (envDe(a.href) === 1 ? ENV_PAGE : envDe(a.href)) + '/' + k : ''; };
+  const vraiNom = (n) => (n && !/^\[.*\]$/.test(n) ? n : ''); // [Destiny] : Wowhead n'a pas le nom français, on garde l'anglais
   async function chercheNoms(racine, stock) {
     const L = [...racine.querySelectorAll('a')].map((a) => [a, cle(a)]).filter((x) => x[1]);
     const faire = [...new Set(L.map((x) => x[1]))].filter((k) => !NOMS.has(k));
-    if (stock && faire.length) { const s = await stock.lire(faire.map((k) => 'n:' + k)); for (const k of faire) if (s['n:' + k]) NOMS.set(k, s['n:' + k]); }
+    if (stock && faire.length) { const s = await stock.lire(faire.map((k) => 'n:' + k)); for (const k of faire) if (s['n:' + k]) NOMS.set(k, vraiNom(s['n:' + k])); }
     const reste = faire.filter((k) => !NOMS.has(k)).slice(0, 400), neuf = {};
     let i = 0; const un = async () => {
       while (i < reste.length) {
         const k = reste[i++], [e, s, id] = k.split('/');
-        try { const r = await fetch(`https://nether.wowhead.com/tooltip/${s}/${id}?dataEnv=${e}&locale=2`, { credentials: 'omit' }); const n = r.ok && (await r.json()).name; NOMS.set(k, n || ''); if (n) neuf['n:' + k] = n; } catch (err) { NOMS.set(k, ''); }
+        try { const r = await fetch(`https://nether.wowhead.com/tooltip/${s}/${id}?dataEnv=${e}&locale=2`, { credentials: 'omit' }); const n = r.ok && vraiNom((await r.json()).name); NOMS.set(k, n || ''); if (n) neuf['n:' + k] = n; } catch (err) { NOMS.set(k, ''); }
       }
     };
     await Promise.all([un(), un(), un(), un(), un(), un()]);
