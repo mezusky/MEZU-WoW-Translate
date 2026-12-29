@@ -839,5 +839,25 @@
   "en": "This guide covers everything about Onyxia's Lair, including loot.",
   "doit": "butin",
   "interdit": "sur Repaire"
+ },
+ {
+  "en": "An Earth Totem that provides a Strength buff to all nearby party and raid members.",
+  "doit": "buff de Force",
+  "interdit": "Earth"
+ },
+ {
+  "en": "Shares a cooldown with other Shock spells.",
+  "doit": "horions",
+  "interdit": "choc"
+ },
+ {
+  "en": "You should look to play Enhancement instead if you are alone.",
+  "doit": "Amélioration",
+  "interdit": "l'amélioration"
+ },
+ {
+  "en": "Check out our guides for stat priority, BiS and more.",
+  "doit": "BiS",
+  "interdit": "BRI"
  }
 ]
