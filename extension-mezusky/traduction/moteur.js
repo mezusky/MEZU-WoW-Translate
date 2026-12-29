@@ -52,7 +52,8 @@
     }
     return L;
   }
-  const nomClef = (n) => { const k = CLEF.get(n); if (!k) return ''; const t = net(n.textContent).trim(); return NOMS.get(k) || (/^[A-Z]/.test(t) && t.length < 60 ? nomFr(t) || t : ''); };
+  const pluriel = (t, f) => (/[^s'’]s$/.test(t) && f && DITS.get(t.slice(0, -1)) === f ? f.replace(/^\p{L}+/u, (m) => (/[sxz]$/.test(m) ? m : m + 's')) : f); // « Soul Shards » : Fragments d'âme
+  const nomClef = (n) => { const k = CLEF.get(n); if (!k) return ''; const t = net(n.textContent).trim(); return pluriel(t, NOMS.get(k)) || (/^[A-Z]/.test(t) && t.length < 60 ? nomFr(t) || t : ''); };
   const NOMS = new Map(); // clé « env/sorte/id » -> nom français
   const DITS = new Map(); // nom anglais vu dans un lien -> nom français
   let ENV_PAGE = 1;
@@ -307,7 +308,7 @@
     // une phrase de la banque est prise telle quelle ; les autres passent par le dictionnaire puis Chrome
     const banque = (p) => { const tpl = a1(BQ.phrases, qk(p.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, k) => (M[k][3] ? '{' + M[k][3] + '}' : m)).replace(/<[^>]*>/g, ''))); if (!tpl) return ''; const pris = new Set(), ids = [...p.matchAll(/<a id=(\d+)>/g)].map((k) => +k[1]).filter((k) => M[k][3]); let rate = false; const o = tpl.replace(/\{([^}]+)\}/g, (m, n) => { const k = ids.find((q) => !pris.has(q) && M[q][3] === qk(n)); if (k === undefined) { rate = true; return n; } pris.add(k); return `<a id=${k}>${M[k][1]}</a>`; }); return rate || pris.size !== ids.length ? '' : o; };
     // « sacrifice the [Summon Imp] » : dans une phrase, on parle du démon ou de la pierre, pas du sort
-    const enProse = (p) => (!vide(p, M) ? p.replace(/(\S*\s*)<a id=(\d+)>([^<]*)<\/a>/g, (m, av, i, x) => { const f = M[i][0] && a1(R.PROSE, M[i][3]); if (!f || /^(cast|casting|cancel)\s*$/i.test(av)) return m; M[i][1] = f; const det = /^(?:the|an?|your|our|my|his|its|their|another|this|that|any|which|two|\d+)\s+$/i.test(av) || /<a id=\d+>$/.test(av) || !/^$|\s$/.test(av); return av + (/^will\s/i.test(av) ? 'summon the ' : det ? '' : /^pierre/.test(f) && av ? 'a ' : av ? 'the ' : 'The ') + `<a id=${i}>${f}</a>`; }) : p);
+    const enProse = (p) => (!vide(p, M) ? p.replace(/(\S*\s*)<a id=(\d+)>([^<]*)<\/a>/g, (m, av, i, x, pos, tout) => { const f = M[i][0] && a1(R.PROSE, M[i][3]); if (!f || (!av && !pos && /^\s*[:–-]/.test(tout.slice(m.length))) || /^(cast|casting|cancel)\s*$/i.test(av)) return m; M[i][1] = f; const det = /^(?:the|an?|your|our|my|his|its|their|another|this|that|any|which|two|\d+)\s+$/i.test(av) || /<a id=\d+>$/.test(av) || !/^$|\s$/.test(av); return av + (/^will\s/i.test(av) ? 'summon the ' : det ? '' : /^pierre/.test(f) && av ? 'a ' : av ? 'the ' : 'The ') + `<a id=${i}>${f}</a>`; }) : p);
     const prep = (p) => { PHR = p.replace(/<[^>]*>/g, ' '); const T2 = p.split(/(<a id=\d+>|<\/a>)/); const prof = []; for (let i = 0; i < T2.length; i++) { const q = T2[i]; const o = q.match(/^<a id=(\d+)>$/); if (o) prof.push(+o[1]); else if (q === '</a>') prof.pop(); else if (q && !(prof.length && M[prof[prof.length - 1]][1] !== null)) T2[i] = prepare(q, pose, !T2.slice(0, i).some((x) => x && !/^</.test(x) && /\p{L}/u.test(x)), /^<a /.test(T2[i + 1] || '')); } p = enProse(T2.join('')); for (const [r, b] of R.PHRASE) p = p.replace(r, b); return p; };
     const traite = async (p) => {
       p = prep(p); for (const [r, b] of R.DIRECT) if (r.test(p)) return p.replace(r, b);
@@ -323,6 +324,7 @@
     }
     out = out.replace(/(\p{L})\.\s*(<a id=["']?\d+["']?>[^<]{2,40}<\/a>)\s*\.\s*$/u, '$1 $2.');
     out = out.replace(/([\p{L}\d;:,.])(?=<a id=)/gu, '$1 ').replace(/<\/a>(?=[\p{L}\d])/gu, '</a> ');
+    out = out.replace(/(^|[\s('’])(une|la|le) (?=<a id=["']?(\d+)["']?>)/giu, (m, p, q, i) => { const w = (M[i] && M[i][1]) || ''; if (!/^(diablotin|incube|marcheur|chasseur)(?!\p{L})/iu.test(w)) return m; return /^u/i.test(q) ? p + q.slice(0, 2) + ' ' : /^i/i.test(w) ? p + q[0] + '’' : p + q[0] + 'e '; });
     // les mots posés (sans lien) rentrent dans le texte, avec les bonnes élisions
     out = out.replace(/<a id=["']?(\d+)["']?>[^<]*<\/a>/gi, (m, i) => (M[i][0] ? m : '\u2060' + M[i][1] + '\u2061')).replace(/(\p{L})\. \u2060([^\u2061]*)\u2061\s*\./gu, '$1 \u2060$2\u2061.')
       .replace(/\u2061(?=[\p{L}\d(])/gu, '\u2061 ').replace(/([\p{L}\d,])\u2060/gu, '$1 \u2060')
@@ -356,11 +358,12 @@
   }
   // « de le », « l’Démoniste » : retouches entre deux morceaux de texte voisins
   function recolle(f) {
-    const w = document.createTreeWalker(f, 4), L = []; let x; while ((x = w.nextNode())) if (x.nodeValue) L.push(x);
+    const w = document.createTreeWalker(f, 4), L = []; let x; while ((x = w.nextNode())) if (/\S/.test(x.nodeValue)) L.push(x); else if (x.nodeValue && L.length) (L[L.length - 1].vides = L[L.length - 1].vides || []).push(x);
     for (let i = 0; i + 1 < L.length; i++) {
       const a = L[i], b = L[i + 1].nodeValue.replace(/^[\s\u00a0]+/, ''); let v = a.nodeValue; const voy = /^[AEIOUYÀÂÉÈÊÎÔÛaeiouyàâéèêîôû]/.test(b) || /^h(?!éros|aut|ors|ache|âte)/i.test(b);
       if (voy) v = v.replace(/(^|[\s(])(le|la|de|que|ne|se|me|te|je)\s$/i, (m, p, q) => p + q.slice(0, -1) + '’'); else v = v.replace(/(^|[\s(])(l|d|qu)['’]\s?$/i, (m, p, q) => p + ({ l: 'le', L: 'Le', d: 'de', D: 'De', qu: 'que', Qu: 'Que' }[q] || q) + ' ');
       if (/^(Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier)/.test(b)) v = v.replace(/(^|\s)de (le )?$/i, '$1du ').replace(/(^|\s)(la|les) $/i, (m, p) => p + 'le '); 
+      if (/(^|[\s(’])(l|d|qu|n|s|tandis qu|lorsqu|jusqu)’$/i.test(v)) { L[i + 1].nodeValue = b; (a.vides || []).forEach((e) => { e.nodeValue = ''; }); }
       if (/^(succube|pierre)/.test(b)) v = v.replace(/(^|\s)(le|un|du|un autre) $/i, (m, p, q) => p + ({ le: 'la ', Le: 'La ', un: 'une ', Un: 'Une ', du: 'de la ', Du: 'De la ', 'un autre': 'une autre ' })[q]);
       if (v !== a.nodeValue) a.nodeValue = v;
     }

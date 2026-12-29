@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Mezusky",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "description": "Les sites WoW en français, les faux sites Ankama et Blizzard bloqués, l'actu de Mezusky et le jeu Passe-Mondes.",
   "action": {
     "default_popup": "popup.html",

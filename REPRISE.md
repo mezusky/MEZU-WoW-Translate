@@ -64,3 +64,10 @@
 - Quand Google aura validé la 1.6 : le dire à Mezusky, pour qu'il fasse passer la traduction de « Bientôt » à disponible sur le site (`TRAD_EN_LIGNE=true` dans `contenu.js`, par l'autre conversation).
 - Phrases encore maladroites : commentaires de joueurs, « le/la » devant les noms de sorts, passages longs.
 - À étudier : ajouter WoWSims et MythicSim aux sites traduits.
+
+## État au 29/12 au soir
+- 1.6.1 : envoyée à Google le 29/12 vers 14:11 (en attente d'examen). Ne rien renvoyer tant qu'il n'a pas répondu.
+- 1.6.2 : prête (`extension-mezusky/`, zip sur le PC), PAS envoyée. Moteur + règles + banque seulement ; permissions et blocage inchangés. Elle demandera une nouvelle validation.
+- Guides Icy Veins Forever relus : Démoniste Affliction, Guerrier Fureur, Paladin Vindicte. Wowhead Paladin Sacré rejoué sans régression.
+- « succube » est féminin dans les noms officiels (« Invocation d’une succube »), « incube » masculin.
+- Reste à corriger : « how well X scales with Y », « early itemization », « maintenance buffs », « nameplate », « movement impairing », noms anglais au pluriel après un article, « Melee Critical Strike Chance » coupé par un lien, « ABC – always be casting », « Holy Paladin(s) » au pluriel.
