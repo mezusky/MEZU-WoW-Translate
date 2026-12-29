@@ -867,7 +867,7 @@
  },
  {
   "en": "Alliance Warlocks can learn both weapons at once in the capital city.",
-  "doit": "Démonistes de l",
+  "doit": "émonistes de l",
   "interdit": "Alliance Démonistes"
  },
  {
@@ -889,5 +889,30 @@
   "en": "Dazalar is in Dolanaar, next to the inn.",
   "doit": "à Dolanaar",
   "interdit": "dans Dolanaar"
+ },
+ {
+  "en": "Use the dots on the minimap to avoid enemy players.",
+  "doit": "points",
+  "interdit": "DoT"
+ },
+ {
+  "en": "Horde Warlocks will need two stops.",
+  "doit": "émonistes de la Horde",
+  "interdit": "of the"
+ },
+ {
+  "en": "When a pet dies, their happiness will decrease.",
+  "doit": "familier",
+  "interdit": "animal"
+ },
+ {
+  "en": "It is safe because you have a pet to tank for you.",
+  "doit": "familier",
+  "interdit": "à tank"
+ },
+ {
+  "en": "Demon Trainers sell books that teach your demons new abilities.",
+  "doit": "maîtres des démons vendent",
+  "interdit": "vendez"
  }
 ]
