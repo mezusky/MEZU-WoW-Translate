@@ -121,7 +121,7 @@
     t = t.replace(reGarde, (m) => poser(null, m, 1));
     const hors = (f) => t.split(/(<a id=\d+>.*?<\/a>)/).map((p, i) => (i % 2 ? p : f(p))).join('');
     t = hors((p) => {
-      p = propre(p); for (const [r, b] of R.AVANT) if (ici(r)) p = p.replace(r, b); p = p.replace(/⟦([^⟦⟧]*)⟦([^⟦⟧]*)⟧([^⟦⟧]*)⟧/g, '⟦$1$2$3⟧');
+      p = propre(p); for (const [r, b] of R.AVANT) if (ici(r)) p = p.replace(r, b); for (let q = ''; q !== p;) { q = p; p = p.replace(/⟦([^⟦⟧]*)⟦([^⟦⟧]*)⟧/g, '⟦$1$2'); }
       p = p.replace(reDuo, (m, s, c) => '⟦' + (/s$/.test(m) ? pl(X.classes[c], 1) : X.classes[c]) + ' ' + X.specs[s] + '⟧');
       p = p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(reNoms, (m) => '⟦' + X.noms[m] + '⟧'))).join('');
       p = p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(reJargon, (m) => '⟦' + (X.jargon[m.toLowerCase()] || m) + '⟧'))).join('');
@@ -197,7 +197,7 @@
     return Q;
   }
   // une majuscule au milieu d'une phrase, absente du texte préparé, n'a rien à faire là
-  const minus = (o, src) => { const L = new Set(nu(src).match(/\p{Lu}\p{Ll}+/gu) || []); o = o.replace(/((?<![.!?:]\s*)<\/a>|[\p{L},;])( )(\p{Lu}\p{Ll}+)(?![^<]*<\/a>)/gu, (m, a, e, w) => (L.has(w) ? m : a + e + w.toLowerCase())); return /^[A-Z]/.test(src) ? o.replace(/^\p{Ll}/u, (m) => m.toUpperCase()) : o; };
+  const minus = (o, src) => { const L = new Set(nu(src).match(/\p{Lu}\p{Ll}*/gu) || []); o = o.replace(/((?<![.!?:]\s*)<\/a>|[\p{L},;])( )(\p{Lu}\p{Ll}*)(?![\p{L}\d.])(?![^<]*<\/a>)/gu, (m, a, e, w) => (L.has(w) ? m : a + e + w.toLowerCase())); return /^[A-Z]/.test(src) ? o.replace(/^\p{Ll}/u, (m) => m.toUpperCase()) : o; };
   async function phrase(src, M) {
     const Q = decoupe(src);
     const S = []; let n = 0; for (const p of Q) { const o = await essai(p, M); if (o) n++; S.push(o ? minus(o, p) : p); if (!o && bilan.ratés.length < 40) bilan.ratés.push(p.slice(0, 160)); }
@@ -235,14 +235,14 @@
     };
     // éléments sans texte (icônes) au début et à la fin : on n'y touche pas
     const corps = run.slice(); while (corps.length && !/\S/.test(corps[0].textContent)) avant.push(corps.shift()); while (corps.length && !/\S/.test(corps[corps.length - 1].textContent)) apres.unshift(corps.pop());
-    let s = net(corps.map(lire).join('')); const d = s.match(/^\s*/)[0], q = s.match(/\s*$/)[0]; s = s.trim();
+    let s = net(corps.map(lire).join('')).replace(/([a-z]{3}[.!?])(?=[A-Z][a-z])/g, '$1 '); const d = s.match(/^\s*/)[0], q = s.match(/\s*$/)[0]; s = s.trim();
     // « Niveaux 10–14 : Corruption améliorée » puis la phrase : deux morceaux
     let tete = ''; const mt = s.match(/^(?:<a id=(\d+)>)?\s*Level(s?) (\d+)(?:\s?[–-]\s?(\d+))?\s*:?\s*(?:<\/a>)?\s*:?\s*(?:<a id=\d+>[\s:•]*<\/a>\s*)*:?\s*(<a id=\d+>[^<]*<\/a>)(?:\s*&\s*(<a id=\d+>[^<]*<\/a>))?\s+(?=\S)/u);
     if (mt) { const g = `Niveau${mt[4] ? 'x' : ''} ${mt[3]}${mt[4] ? '-' + mt[4] : ''}\u00a0:`; tete = `${mt[1] ? `<a id=${mt[1]}>${g}</a>` : g} ${mt[5]}${mt[6] ? ' et ' + mt[6] : ''}. `; s = s.slice(mt[0].length).replace(/^(Gives|Increases|Buffs|Allows|Reduces|Lets|Makes)\b/i, (m) => 'It ' + m.toLowerCase()).replace(/^\p{Ll}/u, (m) => m.toUpperCase()); }
     // une phrase de la banque est prise telle quelle ; les autres passent par le dictionnaire puis Chrome
     const banque = (p) => { const tpl = a1(BQ.phrases, qk(p.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, k) => (M[k][3] ? '{' + M[k][3] + '}' : m)).replace(/<[^>]*>/g, ''))); if (!tpl) return ''; const pris = new Set(), ids = [...p.matchAll(/<a id=(\d+)>/g)].map((k) => +k[1]).filter((k) => M[k][3]); let rate = false; const o = tpl.replace(/\{([^}]+)\}/g, (m, n) => { const k = ids.find((q) => !pris.has(q) && M[q][3] === qk(n)); if (k === undefined) { rate = true; return n; } pris.add(k); return `<a id=${k}>${M[k][1]}</a>`; }); return rate || pris.size !== ids.length ? '' : o; };
     // « sacrifice the [Summon Imp] » : dans une phrase, on parle du démon ou de la pierre, pas du sort
-    const enProse = (p) => (/[A-Za-z]{3}/.test(p.replace(/<a id=\d+>[^<]*<\/a>/g, '')) ? p.replace(/(\S*\s*)<a id=(\d+)>([^<]*)<\/a>/g, (m, av, i, x) => { const f = M[i][0] && a1(R.PROSE, M[i][3]); if (!f || /^(cast|casting|cancel)\s*$/i.test(av)) return m; M[i][1] = f; return av + (/^will\s/i.test(av) ? 'summon the ' : '') + `<a id=${i}>${f}</a>`; }) : p);
+    const enProse = (p) => (/[A-Za-z]{3}/.test(p.replace(/<a id=\d+>[^<]*<\/a>/g, '')) ? p.replace(/(\S*\s*)<a id=(\d+)>([^<]*)<\/a>/g, (m, av, i, x) => { const f = M[i][0] && a1(R.PROSE, M[i][3]); if (!f || /^(cast|casting|cancel)\s*$/i.test(av)) return m; M[i][1] = f; const det = /^(?:the|an?|your|our|my|his|its|their|another|this|that|any|which|two|\d+)\s+$/i.test(av) || /<a id=\d+>$/.test(av) || !/^$|\s$/.test(av); return av + (/^will\s/i.test(av) ? 'summon the ' : det ? '' : /^pierre/.test(f) && av ? 'a ' : av ? 'the ' : 'The ') + `<a id=${i}>${f}</a>`; }) : p);
     const prep = (p) => { PHR = p.replace(/<[^>]*>/g, ' '); const T2 = p.split(/(<a id=\d+>|<\/a>)/); const prof = []; for (let i = 0; i < T2.length; i++) { const q = T2[i]; const o = q.match(/^<a id=(\d+)>$/); if (o) prof.push(+o[1]); else if (q === '</a>') prof.pop(); else if (q && !(prof.length && M[prof[prof.length - 1]][1] !== null)) T2[i] = prepare(q, pose, !T2.slice(0, i).some((x) => x && !/^</.test(x) && /\p{L}/u.test(x))); } p = enProse(T2.join('')); for (const [r, b] of R.PHRASE) p = p.replace(r, b); return p; };
     const traite = async (p) => {
       p = prep(p); for (const [r, b] of R.DIRECT) if (r.test(p)) return p.replace(r, b);
@@ -256,6 +256,7 @@
       bilan.garde++; for (const n of corps) if (n.nodeType === 1) for (const a of [n, ...n.querySelectorAll('a,span')]) { const k = nom(a); if (k) poseNom(a, k); } txts.forEach((x) => FAIT.add(x)); retient(brut, txts); return;
     }
     out = out.replace(/(\p{L})\.\s*(<a id=["']?\d+["']?>[^<]{2,40}<\/a>)\s*\.\s*$/u, '$1 $2.');
+    out = out.replace(/([\p{L}\d;:,.])(?=<a id=)/gu, '$1 ').replace(/<\/a>(?=[\p{L}\d])/gu, '</a> ');
     // les mots posés (sans lien) rentrent dans le texte, avec les bonnes élisions
     out = out.replace(/<a id=["']?(\d+)["']?>[^<]*<\/a>/gi, (m, i) => (M[i][0] ? m : '\u2060' + M[i][1] + '\u2061')).replace(/(\p{L})\. \u2060([^\u2061]*)\u2061\s*\./gu, '$1 \u2060$2\u2061.')
       .replace(/\u2061(?=[\p{L}\d(])/gu, '\u2061 ').replace(/([\p{L}\d,])\u2060/gu, '$1 \u2060')
@@ -294,7 +295,7 @@
       const a = L[i], b = L[i + 1].nodeValue.replace(/^[\s\u00a0]+/, ''); let v = a.nodeValue; const voy = /^[AEIOUYÀÂÉÈÊÎÔÛaeiouyàâéèêîôû]/.test(b) || /^h(?!éros|aut|ors|ache|âte)/i.test(b);
       if (voy) v = v.replace(/(^|[\s(])(le|la|de|que|ne|se|me|te|je)\s$/i, (m, p, q) => p + q.slice(0, -1) + '’'); else v = v.replace(/(^|[\s(])(l|d|qu)['’]\s?$/i, (m, p, q) => p + ({ l: 'le', L: 'Le', d: 'de', D: 'De', qu: 'que', Qu: 'Que' }[q] || q) + ' ');
       if (/^(Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier)/.test(b)) v = v.replace(/(^|\s)de (le )?$/i, '$1du ').replace(/(^|\s)(la|les) $/i, (m, p) => p + 'le '); 
-      if (/^succube/.test(b)) v = v.replace(/(^|\s)(le|un|du) $/i, (m, p, q) => p + ({ le: 'la ', Le: 'La ', un: 'une ', Un: 'Une ', du: 'de la ', Du: 'De la ' })[q]);
+      if (/^(succube|pierre)/.test(b)) v = v.replace(/(^|\s)(le|un|du|un autre) $/i, (m, p, q) => p + ({ le: 'la ', Le: 'La ', un: 'une ', Un: 'Une ', du: 'de la ', Du: 'De la ', 'un autre': 'une autre ' })[q]);
       if (v !== a.nodeValue) a.nodeValue = v;
     }
   }
