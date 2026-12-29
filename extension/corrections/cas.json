@@ -514,5 +514,60 @@
   "en": "Select multiple pieces of gear and Raidbots will generate all possible combinations and sim them",
   "doit": "combinaisons",
   "interdit": "SIM|sim them"
+ },
+ {
+  "en": "Wrack doesn't heal you, so keep using <span class=\"wow-tooltip\" data-iv-tooltip=\"wowf/spell/689\"><img alt=\"\"> <span>Drain Life</span></span> when you're low on health.",
+  "doit": "peu de",
+  "interdit": "bonne santé"
+ },
+ {
+  "en": "Your first four points go into Suppression from Levels 10 to 13.",
+  "doit": "du niveau 10 au niveau 13",
+  "interdit": "des niveaux"
+ },
+ {
+  "en": "Use Curse of the Elements from Level 20 against durable enemies to increase their Magic damage taken.",
+  "doit": "à partir du niveau 20",
+  "interdit": "magie dégâts|du niveau 20"
+ },
+ {
+  "en": "Neither it or Rain of Fire benefit from this build.",
+  "doit": "ni",
+  "interdit": "informatique"
+ },
+ {
+  "en": "Let your DoTs keep ticking while you shoot.",
+  "doit": "dégâts",
+  "interdit": "cocher|tic-tac"
+ },
+ {
+  "en": "DoTs let you damage several enemies at once",
+  "doit": "Les DoT",
+  "interdit": "DoT vous permet"
+ },
+ {
+  "en": "Your DoTs continue dealing damage during the channel.",
+  "doit": "dégâts",
+  "interdit": "de infliger|le canal"
+ },
+ {
+  "en": "The healing helps pay for its high Mana cost.",
+  "doit": "coût en mana",
+  "interdit": "high"
+ },
+ {
+  "en": "An initial Fire hit followed by a Fire DoT.",
+  "doit": "Feu",
+  "interdit": "coup de feu|tir"
+ },
+ {
+  "en": "You can precast it from range before applying your instant DoTs.",
+  "doit": "distance",
+  "interdit": "plage"
+ },
+ {
+  "en": "Soul Shards are needed for several Warlock spells.",
+  "doit": "fragments d",
+  "interdit": "Fragment d'âme sont"
  }
 ]
