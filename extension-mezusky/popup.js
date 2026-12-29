@@ -98,7 +98,7 @@
 
   function notesCard() {
     const code = S.pmToken ? `<div class="code"><span id="cv">••••••••••••••••</span><button class="btn" id="cshow">Afficher</button><button class="btn" id="ccopy">Copier</button></div>
-      <div class="mut" style="font-size:11px;margin:4px 0 10px">Code Passe-Mondes · retrouvé sur tous tes appareils Chrome connectés à ton compte Google.</div>` : '';
+      <div class="mut" style="font-size:11px;margin:4px 0 10px">Code Passe-Mondes · retrouvé sur tes ordinateurs où ton navigateur est connecté au même compte.</div>` : '';
     return `${code}
       <textarea id="notes" maxlength="6000" placeholder="Tes codes, idées, notes…">${esc(S.notes)}</textarea>
       <div class="mut" style="font-size:11px;margin-top:4px" id="nsaved">Enregistré tout seul</div>`;
@@ -224,11 +224,11 @@
   // Traduction : les guides WoW anglais, en français de joueur
   const WOWHEAD = { origins: chrome.runtime.getManifest().optional_host_permissions };
   const TRADUITS = [["Wowhead", "https://www.wowhead.com/forever/guides/classes"], ["Mobalytics", "https://mobalytics.gg/wow-forever"], ["Icy Veins", "https://www.icy-veins.com/wow/"], ["WoW Forever Database", "https://wow-forever.gg/"], ["Murlok", "https://murlok.io/"], ["CurseForge", "https://www.curseforge.com/wow"], ["Raidbots", "https://www.raidbots.com/simbot"], ["Warcraft Maps", "https://warcraftmaps.com/transmog"], ["Hall of Mogs", "https://hallofmogs.com/"], ["AHledger", "https://ahledger.com/"]];
-  const chromeSait = () => 'Translator' in self;
+  const saitTraduire = async () => { try { return 'Translator' in self && await Translator.availability({ sourceLanguage: 'en', targetLanguage: 'fr' }) !== 'unavailable'; } catch (e) { return false; } };
   async function traduction() {
     const o = await sync({ trad: false, tradAuto: true, tradMots: true });
     const ok = o.trad && await chrome.permissions.contains(WOWHEAD);
-    if (!chromeSait()) return '<p class="soft">Ton navigateur ne sait pas encore traduire tout seul. Il faut Chrome sur ordinateur, à jour.</p>';
+    if (!await saitTraduire()) return '<p class="soft">Ton navigateur ne sait pas encore traduire tout seul. Il faut Chrome ou Edge, à jour, sur ordinateur.</p>';
     return `${inter('trad', 'Traduire les sites WoW', ok)}<p class="soft">Les sites anglais passent en français, avec les vrais noms des sorts et les mots des joueurs. Tout se fait sur ton ordinateur.</p>
       <p class="soft">C'est une bêta : il reste des phrases maladroites. Sélectionne-en une et clique sur « Mal traduit ? » pour m'aider à la corriger.</p>
       <div id="tradplus"${ok ? '' : ' hidden'}>${inter('tradauto', 'Traduire tout seul', o.tradAuto)}${inter('tradmots', 'Expliquer les mots de joueur', o.tradMots)}
@@ -238,7 +238,7 @@
     const t = $('#trad'); if (!t) return;
     t.addEventListener('change', async () => {
       if (!t.checked) { await chrome.storage.sync.set({ trad: false }); $('#tradplus').hidden = true; return; }
-      // la fenêtre peut se fermer pendant la question de Chrome : on note le choix avant
+      // la fenêtre peut se fermer pendant la question du navigateur : on note le choix avant
       chrome.storage.sync.set({ trad: true });
       const ok = await chrome.permissions.request(WOWHEAD).catch(() => false);
       if (!ok) { chrome.storage.sync.set({ trad: false }); t.checked = false; toast('Sans l\'autorisation, je ne peux pas traduire Wowhead.'); return; }

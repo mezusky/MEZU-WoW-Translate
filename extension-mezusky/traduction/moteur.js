@@ -1,7 +1,7 @@
 /* Mezusky : traduction des guides WoW en français de joueur.
    1. On découpe la page en phrases sans casser les liens (chaque lien devient une balise numérotée).
    2. Les noms de sorts et d'objets viennent de Wowhead (noms officiels français).
-   3. Chrome traduit sur l'ordinateur, gratuitement. Rien n'est envoyé ailleurs.
+   3. Le navigateur (Chrome ou Edge) traduit sur l'ordinateur, gratuitement. Rien n'est envoyé ailleurs.
    4. Si le résultat est douteux (lien ou nombre perdu), on garde le texte d'origine. */
 (() => {
   if (globalThis.MZT) return;
@@ -223,8 +223,15 @@
   const objet = (run) => { const a = !WH && run[0].parentElement && run[0].parentElement.closest('a[href*="/items/"]'), b = a && net(run.map((n) => n.textContent).join('')).trim(), m = b && a.href.match(/\/items\/\d+-([^/?#]+)/); return m && (limace(b) === m[1] || limace(b.replace(/['’]/g, ' ')) === m[1]) ? [b, NOMS.get(cle(a)) || a1(BQ.noms, b) || ''] : null; };
   // « PvP Alliance EU » : le nom du marché, tel qu'il est écrit dans les listes du site
   const MARCHE = /^(?:RP PvP|Roleplay PvP|Normal|PvP|RP|Roleplay) (?:Alliance|Horde)(?: (?:US|EU|CN|KR|TW))?$/;
+  // Mobalytics écrit la phrase avec des trous, puis ajoute les noms de sorts : on attend qu'ils soient là (4 s au plus)
+  const TROU = '[data-lexical-decorator]', DEPUIS = new WeakMap();
+  const troue = (run) => run.some((n) => n.nodeType === 1 && [n, ...n.querySelectorAll(TROU)].some((e) => e.matches(TROU) && !/\S/.test(e.textContent) && !e.querySelector('img,svg,video,iframe,canvas')));
+  const attend = (run) => {
+    const b = run[0].parentElement; if (!b || !troue(run)) return false; if (!DEPUIS.has(b)) DEPUIS.set(b, Date.now()); if (Date.now() - DEPUIS.get(b) > 4000) return false;
+    MZT.enCours++; if (MZT.suit) MZT.suit(); setTimeout(() => { neufs.add(b); reprend(0); MZT.enCours--; if (MZT.suit) MZT.suit(); }, 400); return true;
+  };
   async function morceau(run) {
-    if (perime(run)) return;
+    if (perime(run) || attend(run)) return;
     const pleins = run.filter((n) => /\p{L}/u.test(n.textContent)); if (!pleins.length) return;
     const brut = net(run.map((n) => n.textContent).join('')).trim();
     const txts = []; for (const n of run) { if (n.nodeType === 3) txts.push(n); else { const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) txts.push(x); } }
@@ -332,6 +339,17 @@
     while (T.length) { const r = T.shift()[1]; if (Math.abs(scrollY - haut) > h / 2) { haut = scrollY; T = T.map((k) => [y(k[1]), k[1]]).sort((a, b) => a[0] - b[0]); } try { await morceau(r); } catch (e) { bilan.ratés.push('! ' + e.message); } if (++i % 12 === 0) { MZT.etat && MZT.etat(i / total); await new Promise((k) => setTimeout(k)); } }
   }
   let obs = null, attente = null, neufs = new Set(), travail = Promise.resolve(), suite = Promise.resolve();
+  // un bout ajouté au milieu d'une phrase : on reprend la phrase entière, sauf si elle est déjà en français
+  const phraseDe = (n) => { let e = n; while (enLigne(e) && e.parentElement && e.parentElement !== document.body) e = e.parentElement; if (e === n) return n; const w = document.createTreeWalker(e, 4); let x; while ((x = w.nextNode())) if (/\p{L}{3}/u.test(x.nodeValue) && FAIT.has(x)) return enLigne(n) && n.parentElement ? n.parentElement : n; return e; };
+  let leStock = null;
+  function reprend(ms) {
+    if (!neufs.size || attente) return;
+    attente = setTimeout(() => {
+      attente = null; const V = [...new Set([...neufs].filter((n) => n.isConnected).map(phraseDe))]; neufs.clear(); const B = V.filter((n) => !V.some((k) => k !== n && k.contains(n)));
+      MZT.enCours++; if (MZT.suit) MZT.suit();
+      suite = suite.then(async () => { for (const n of B) if (n.isConnected) await passe(n, leStock); }).catch(() => {}).then(() => { MZT.enCours--; if (MZT.suit) MZT.suit(); });
+    }, ms);
+  }
   const MZT = globalThis.MZT = {
     mots: true, bilan, NOMS, DITS, etat: null, enCours: 0, suit: null,
     // la phrase sélectionnée : son anglais d'origine et ce qu'on affiche
@@ -343,13 +361,13 @@
     async prete() { return !('Translator' in self) ? 'absent' : Translator.availability({ sourceLanguage: 'en', targetLanguage: 'fr' }); },
     async lance({ stock = null, suivi = null } = {}) {
       TR = TR || await Translator.create({ sourceLanguage: 'en', targetLanguage: 'fr', monitor(m) { m.addEventListener('downloadprogress', (e) => suivi && suivi(e.loaded)); } });
-      ENV_PAGE = envPage(); spePage(); const el = racine();
+      ENV_PAGE = envPage(); leStock = stock; spePage(); const el = racine();
       if (stock && !APPRIS.lu) { APPRIS.lu = 1; const a = await stock.lire(['d:v', 'd:r', 'mzt-banque']); const q = a['mzt-banque']; if (q && q.maj >= ((globalThis.MZT_BANQUE || {}).maj || '')) { for (const k of Object.keys(BQ)) BQ[k] = {}; ajoute(q); } Object.assign(APPRIS.v, a['d:v']); Object.assign(APPRIS.r, a['d:r']); }
       if (!obs) { // les morceaux que le site ajoute ou remet en anglais sont repris tout de suite, sans attendre la fin de la page
         const aFaire = (n) => { const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) if (/\p{L}{2}/u.test(x.nodeValue) && !FAIT.has(x)) return true; return false; };
         obs = new MutationObserver((ms) => {
           for (const m of ms) for (const k of m.addedNodes) { const n = k.nodeType === 3 ? k.parentElement : k; if (n && n.nodeType === 1 && n.isConnected && !saute(n) && !n.closest('.mzt') && aFaire(n)) neufs.add(n); }
-          if (neufs.size && !attente) attente = setTimeout(() => { attente = null; const A = [...neufs].filter((n) => n.isConnected); neufs.clear(); const B = A.filter((n) => !A.some((k) => k !== n && k.contains(n))); MZT.enCours++; if (MZT.suit) MZT.suit(); suite = suite.then(async () => { for (const n of B) if (n.isConnected) await passe(enLigne(n) && n.parentElement ? n.parentElement : n, stock); }).catch(() => {}).then(() => { MZT.enCours--; if (MZT.suit) MZT.suit(); }); }, 300);
+          reprend(300);
         });
         obs.observe(WH ? el : document.body, { childList: true, subtree: true });
       }

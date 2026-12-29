@@ -355,5 +355,34 @@
   "en": "<a href=\"https://ahledger.com/items/647-destiny\" style=\"display:flex\"><img alt=\"\"><span><span>Destiny</span></span></a>",
   "doit": "Destiny",
   "interdit": "\\["
+ },
+ {
+  "en": "<strong>Levels 10–14</strong><strong>:</strong><strong> </strong><span data-lexical-decorator=\"true\" contenteditable=\"false\"><span data-testid=\"static-data-widget\"><span><span><img alt=\"\"><span>Improved Corruption</span></span></span></span></span><span> </span><span>Buffs </span><span data-lexical-decorator=\"true\" contenteditable=\"false\"><span data-testid=\"static-data-widget\"><span><span><img alt=\"\"><span>Corruption</span></span></span></span></span><span> and makes it instant cast.</span>",
+  "doit": "Il améliore Corruption et le rend instantané.",
+  "interdit": "rendu|s'améliore|:\\."
+ },
+ {
+  "en": "<strong>Levels 10–14</strong><strong>:</strong><strong> </strong><span data-lexical-decorator=\"true\" contenteditable=\"false\"><span data-testid=\"static-data-widget\"><span><span><img alt=\"\"><span>Improved Corruption</span></span></span></span></span><span> </span><span>Buffs </span><span data-lexical-decorator=\"true\" contenteditable=\"false\"><span data-testid=\"static-data-widget\"><span><span><img alt=\"\"><span>Corruption</span></span></span></span></span><span> and makes it instant cast.</span>",
+  "doit": "Il améliore Corruption et le rend instantané.",
+  "interdit": "rendu|s'améliore|:\\.",
+  "trous": 150
+ },
+ {
+  "en": "<strong>Levels 10–14</strong><strong>:</strong><strong> </strong><span data-lexical-decorator=\"true\" contenteditable=\"false\"><span data-testid=\"static-data-widget\"><span><span><img alt=\"\"><span>Improved Corruption</span></span></span></span></span><span> </span><span>Buffs </span><span data-lexical-decorator=\"true\" contenteditable=\"false\"><span data-testid=\"static-data-widget\"><span><span><img alt=\"\"><span>Corruption</span></span></span></span></span><span> and makes it instant cast.</span>",
+  "doit": "Il améliore Corruption et le rend instantané.",
+  "interdit": "rendu|s'améliore|:\\.",
+  "trous": 700
+ },
+ {
+  "en": "<strong>Levels 10–14</strong><strong>:</strong><strong> </strong><span data-lexical-decorator=\"true\" contenteditable=\"false\"><span data-testid=\"static-data-widget\"><span><span><img alt=\"\"><span>Improved Corruption</span></span></span></span></span><span> </span><span>Buffs </span><span data-lexical-decorator=\"true\" contenteditable=\"false\"><span data-testid=\"static-data-widget\"><span><span><img alt=\"\"><span>Corruption</span></span></span></span></span><span> and makes it instant cast.</span>",
+  "doit": "Il améliore Corruption et le rend instantané.",
+  "interdit": "rendu|s'améliore|:\\.",
+  "trous": 1500
+ },
+ {
+  "en": "<strong>Levels 10–14</strong><strong>:</strong><strong> </strong><span data-lexical-decorator=\"true\" contenteditable=\"false\"><span data-testid=\"static-data-widget\"><span><span><img alt=\"\"><span>Improved Corruption</span></span></span></span></span><span> </span><span>Buffs </span><span data-lexical-decorator=\"true\" contenteditable=\"false\"><span data-testid=\"static-data-widget\"><span><span><img alt=\"\"><span>Corruption</span></span></span></span></span><span> and makes it instant cast.</span>",
+  "doit": "Il améliore Corruption et le rend instantané.",
+  "interdit": "rendu|s'améliore|:\\.",
+  "trous": 2500
  }
 ]
