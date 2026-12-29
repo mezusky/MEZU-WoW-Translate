@@ -12,12 +12,12 @@ L'extension de Mezusky et de ses chaînes. Une petite fenêtre légère dans la 
 LES FAUX SITES BLOQUÉS
 • Les faux sites qui imitent Ankama ou Blizzard pour voler les comptes sont bloqués avant que tu saisisses quoi que ce soit. La liste est mise à jour automatiquement plusieurs fois par jour.
 • Les adresses qui imitent un site officiel déclenchent un avertissement, comme les sites de triche ou de téléchargements piégés.
-• Un site douteux ? Clique sur « Protection active », puis sur « Signaler », et choisis la raison : phishing, hack / triche, arnaque ou virus.
+• Un site douteux ? Clique sur « Protection active », puis sur « Signaler », et choisis la raison : phishing, hack/triche, arnaque ou virus.
 • « Protection active » s'affiche en vert en haut de la fenêtre. Si tu la coupes, le texte passe en orange.
-• Même les faux sites au nom passe-partout sont repérés, quand ils recopient les adresses du site officiel de DOFUS.
+• Même les faux sites au nom passe-partout sont repérés quand ils recopient les adresses du site officiel de DOFUS.
 
 LES SITES WOW EN FRANÇAIS (NOUVEAU, EN BÊTA)
-• C'est encore une bêta : elle s'améliore grâce à vos retours, et certaines phrases restent maladroites.
+• C'est encore une bêta : elle s'améliore grâce à tes retours, et certaines phrases restent maladroites.
 • Les guides et les outils en anglais pour World of Warcraft passent en français, avec les vrais noms des sorts et des objets, et les mots que les joueurs utilisent.
 • La traduction fonctionne sur dix sites WoW en anglais, dont Wowhead.
 • Survole un mot de joueur souligné : une courte explication apparaît.
@@ -47,7 +47,7 @@ VIE PRIVÉE
 La vérification des faux sites se fait uniquement dans ton navigateur : les adresses que tu visites ne sont ni enregistrées ni envoyées. Quand tu signales un site, seul son nom est envoyé, avec le motif choisi. La traduction se fait sur ton ordinateur, avec le traducteur intégré au navigateur : seuls les noms français des sorts et des objets sont demandés à Wowhead, et la liste des corrections est mise à jour une fois par jour. Quand tu signales une phrase mal traduite, seules cette phrase, ta proposition et l'adresse de la page sont envoyées. Aucune publicité, aucune statistique, rien n'est vendu ni partagé.
 Politique de confidentialité : https://mezusky.com/passe-mondes/vie-privee.html#extension
 
-Extension non officielle : ni créée ni soutenue par Ankama, Blizzard, YouTube, Google ou les sites traduits.
+Extension indépendante et non officielle, sans lien avec les éditeurs des jeux ni avec les sites traduits.
 Contact : contact.mezusky@gmail.com
 
 
