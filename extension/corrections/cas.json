@@ -494,5 +494,25 @@
   "en": "Build 71427 · Blizzard Notes",
   "doit": "Build 71427",
   "interdit": "Constru"
+ },
+ {
+  "en": "<a data-tip=\"spell:12962\"><span><img alt=\"\">Iron</span> Will</a> changed to a 3-point talent granting 5/10/15% duration reduction to Fear and Stun effects (was a 5-point talent granting 3/6/9/12/15% duration reduction).",
+  "doit": "talent",
+  "interdit": "changed|granting|Iron"
+ },
+ {
+  "en": "Crit/Haste",
+  "doit": "Critique / Hâte",
+  "interdit": "Haste"
+ },
+ {
+  "en": "Use the Copy and Modify menu to add an upgraded item to the sim.",
+  "doit": "objet",
+  "interdit": "élément|niveau"
+ },
+ {
+  "en": "Select multiple pieces of gear and Raidbots will generate all possible combinations and sim them",
+  "doit": "combinaisons",
+  "interdit": "SIM|sim them"
  }
 ]
