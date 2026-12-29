@@ -528,7 +528,7 @@
  {
   "en": "Use Curse of the Elements from Level 20 against durable enemies to increase their Magic damage taken.",
   "doit": "à partir du niveau 20",
-  "interdit": "magie dégâts|du niveau 20|leur dégâts"
+  "interdit": "magie dégâts|leur dégâts"
  },
  {
   "en": "Neither it or Rain of Fire benefit from this build.",
@@ -584,5 +584,40 @@
   "en": "A Succubus or <span class=\"wow-tooltip\" data-iv-tooltip=\"wowf/spell/713\"><img alt=\"\"> <span>Summon Incubus</span></span> adds melee damage.",
   "doit": "incube",
   "interdit": "une succube|le incube"
+ },
+ {
+  "en": "Use Bloodthirst from Level 40 when Whirlwind is on cooldown.",
+  "doit": "prêt",
+  "interdit": "dès qu"
+ },
+ {
+  "en": "Use Whirlwind on cooldown from Level 36.",
+  "doit": "dès qu",
+  "interdit": "prêt encore"
+ },
+ {
+  "en": "The tank has barely touched these enemies.",
+  "doit": "tank",
+  "interdit": "\\bchar\\b"
+ },
+ {
+  "en": "It also increases damage taken by 5%.",
+  "doit": "les dégâts subis",
+  "interdit": "également dégâts"
+ },
+ {
+  "en": "Missed auto attacks can leave you short on Rage.",
+  "doit": "attaques automatiques ratées",
+  "interdit": "Manqué"
+ },
+ {
+  "en": "You cannot dual wield until Level 20.",
+  "doit": "deux armes",
+  "interdit": "double"
+ },
+ {
+  "en": "Save it if you need it to break an upcoming Fear.",
+  "doit": "ardez",
+  "interdit": "nregistre"
  }
 ]

@@ -324,7 +324,7 @@
     }
     out = out.replace(/(\p{L})\.\s*(<a id=["']?\d+["']?>[^<]{2,40}<\/a>)\s*\.\s*$/u, '$1 $2.');
     out = out.replace(/([\p{L}\d;:,.])(?=<a id=)/gu, '$1 ').replace(/<\/a>(?=[\p{L}\d])/gu, '</a> ');
-    out = out.replace(/(^|[\s('’])(une|la) (?=<a id=["']?\d+["']?>(?:succube|diablotin|incube|marcheur|chasseur)(?!\p{L}))/giu, (m, p, q) => p + (/^u/i.test(q) ? q.slice(0, 2) : q[0] + 'e') + ' ').replace(/(^|[\s('’])(le|la) (?=<a id=["']?\d+["']?>incube)/giu, (m, p, q) => p + q[0] + '’');
+    out = out.replace(/(^|[\s('’])(une|la|le) (?=<a id=["']?(\d+)["']?>)/giu, (m, p, q, i) => { const w = (M[i] && M[i][1]) || ''; if (!/^(succube|diablotin|incube|marcheur|chasseur)(?!\p{L})/iu.test(w)) return m; return /^u/i.test(q) ? p + q.slice(0, 2) + ' ' : /^i/i.test(w) ? p + q[0] + '’' : p + q[0] + 'e '; });
     // les mots posés (sans lien) rentrent dans le texte, avec les bonnes élisions
     out = out.replace(/<a id=["']?(\d+)["']?>[^<]*<\/a>/gi, (m, i) => (M[i][0] ? m : '\u2060' + M[i][1] + '\u2061')).replace(/(\p{L})\. \u2060([^\u2061]*)\u2061\s*\./gu, '$1 \u2060$2\u2061.')
       .replace(/\u2061(?=[\p{L}\d(])/gu, '\u2061 ').replace(/([\p{L}\d,])\u2060/gu, '$1 \u2060')
