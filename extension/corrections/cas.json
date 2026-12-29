@@ -859,5 +859,35 @@
   "en": "Check out our guides for stat priority, BiS and more.",
   "doit": "BiS",
   "interdit": "BRI"
+ },
+ {
+  "en": "Welcome to the Wowhead Subtlety Rogue leveling guide for Forever!",
+  "doit": "guide de leveling Wowhead du Voleur Finesse",
+  "interdit": "pour Forever"
+ },
+ {
+  "en": "Alliance Warlocks can learn both weapons at once in the capital city.",
+  "doit": "Démonistes de l",
+  "interdit": "Alliance Démonistes"
+ },
+ {
+  "en": "The patterns appear to drop from dungeon bosses.",
+  "doit": "boss de donjon",
+  "interdit": "donjon boss"
+ },
+ {
+  "en": "Hunter trainers teach new abilities and higher ranks of existing ones as you level.",
+  "doit": "Les maîtres de classe Chasseur vous apprennent",
+  "interdit": "existants"
+ },
+ {
+  "en": "Every piece is Bind on Pickup.",
+  "doit": "lié quand ramassé",
+  "interdit": "ramassage"
+ },
+ {
+  "en": "Dazalar is in Dolanaar, next to the inn.",
+  "doit": "à Dolanaar",
+  "interdit": "dans Dolanaar"
  }
 ]
