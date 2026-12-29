@@ -1,0 +1,100 @@
+﻿FICHE CHROME WEB STORE, VERSION 1.6.0
+Le fichier à envoyer : extension-mezusky-v1.6.0.zip
+Ce qui change seulement. Tout le reste de tes pages reste comme avant.
+
+
+=== 1. Onglet « Fiche Play Store », case « Description » ===
+(remplace tout)
+
+L'extension de Mezusky et de ses chaînes. Une petite fenêtre légère dans ta barre Chrome, avec ce qui sert vraiment au quotidien, et qui s'enrichira avec le temps.
+
+LES FAUX SITES BLOQUÉS
+• Les faux sites qui imitent Ankama ou Blizzard pour voler les comptes sont bloqués avant que tu saisisses quoi que ce soit. La liste est mise à jour automatiquement plusieurs fois par jour.
+• Les adresses qui imitent un site officiel déclenchent un avertissement, comme les sites de triche ou de téléchargements piégés.
+• Un site douteux ? Clique sur « Protection active », puis sur « Signaler », et choisis la raison : phishing, hack / triche, arnaque ou virus.
+• « Protection active » s'affiche en vert en haut de la fenêtre. Si tu la coupes, le texte passe en orange.
+• Même les faux sites au nom passe-partout sont repérés, quand ils recopient les adresses du site officiel de DOFUS.
+
+LES SITES WOW EN FRANÇAIS (NOUVEAU, EN BÊTA)
+• La traduction est encore en bêta : elle s'améliore grâce à vos retours, et certaines phrases restent maladroites.
+• Les guides et les outils en anglais pour World of Warcraft (Forever, Retail et Classic) passent en français, avec les vrais noms des sorts et des objets, et les mots que les joueurs utilisent.
+• Dix sites : Wowhead, Mobalytics, Icy Veins, WoW Forever Database, Murlok, CurseForge, Raidbots, Warcraft Maps, Hall of Mogs et AHledger.
+• Survole un mot souligné (BiS, proc, DoT, CD…) : une courte explication apparaît.
+• Une phrase sonne faux ? Sélectionne-la et clique sur « Mal traduit ? » pour la signaler, avec ta version si tu veux. Les corrections arrivent ensuite toutes seules chez tout le monde.
+• Un clic pour revoir la page en anglais.
+• La fonction est coupée au départ : tu l'allumes dans la fenêtre de l'extension, page « Traduction ». Il faut Chrome 138 ou plus récent, sur ordinateur.
+
+LA DERNIÈRE VIDÉO
+• La dernière vidéo de Mezusky Gaming (World of Warcraft, DOFUS) s'affiche dès l'ouverture, avec un point sur l'icône quand une nouvelle sort. Les Shorts ne comptent pas.
+
+UN BLOC-NOTES
+• Tes idées, tes listes, ton code de jeu : enregistrés tout seuls et retrouvés sur tous tes ordinateurs connectés à ton compte Chrome.
+
+LE JEU PASSE-MONDES, EN BONUS
+• Le mini-jeu de la chaîne : un boss arrive avec chaque nouvelle vidéo et toute la communauté le combat.
+• Ton héros et le boss du moment dans la fenêtre, plus un petit encart sous les vidéos de la chaîne, que tu peux masquer.
+
+LES AUTRES CRÉATIONS
+• Le hub Mezusky, avec les meilleurs sites de joueurs pour DOFUS et World of Warcraft, et Mon type, le quiz sur tes critères en amour.
+
+TU CHOISIS CE QUE TU VOIS
+• Dans les réglages, affiche ou masque chaque partie en un clic.
+
+Et tous les liens : Twitch, YouTube, X, Instagram et TikTok.
+
+VIE PRIVÉE
+La vérification des faux sites se fait uniquement dans ton navigateur : les adresses que tu visites ne sont ni enregistrées ni envoyées. Quand tu signales un site, seul son nom est envoyé, avec le motif choisi. La traduction se fait sur ton ordinateur, avec le traducteur intégré à Chrome : seuls les noms français des sorts et des objets sont demandés à Wowhead, et la liste des corrections de traduction est relue une fois par jour sur mezusky.com. Quand tu signales une phrase mal traduite, seules cette phrase, ta proposition et l'adresse de la page sont envoyées. Aucune publicité, aucune statistique, rien n'est vendu ni partagé.
+Politique de confidentialité : https://mezusky.com/passe-mondes/vie-privee.html#extension
+
+Extension non officielle : ni créée ni soutenue par Ankama, Blizzard, YouTube, Google ou les sites traduits.
+Contact : contact.mezusky@gmail.com
+
+
+=== 2. Onglet « Fiche Play Store », URL de la page d'accueil ===
+(si elle contient mezusky.github.io)
+
+https://mezusky.com/
+
+
+=== 3. Onglet « Confidentialité », URL des règles de confidentialité ===
+
+https://mezusky.com/passe-mondes/vie-privee.html#extension
+
+
+=== 4. Onglet « Confidentialité », case « Autorisations d'hôte » ===
+(remplace tout)
+
+passe-mondes.mezusky.workers.dev : le serveur de l'extension. Il fournit la liste des faux sites, reçoit les signalements de faux sites (nom du site seulement) et de phrases mal traduites (la phrase, la proposition du joueur et l'adresse de la page, seulement quand il clique sur « Envoyer »), et sert le jeu Passe-Mondes (héros, boss, attaques).
+www.youtube.com : lire le flux public des vidéos de la chaîne Mezusky Gaming (dernière vidéo), et afficher l'encart du boss sous les vidéos de cette chaîne. Sur YouTube, l'extension vérifie seulement si la page est une vidéo de Mezusky Gaming.
+mezusky.github.io/passe-mondes : l'ancienne adresse du jeu, pour relier l'extension au héros du joueur (récupérer son code de jeu). Le jeu est maintenant sur mezusky.com, qui communique avec l'extension sans autorisation supplémentaire.
+www.wowhead.com, mobalytics.gg, www.icy-veins.com, wow-forever.gg, murlok.io, www.curseforge.com, www.raidbots.com, warcraftmaps.com, hallofmogs.com, ahledger.com (facultatifs, demandés seulement si l'utilisateur allume la traduction) : lire le texte de ces pages en anglais sur World of Warcraft pour l'afficher en français dans la page. La traduction utilise le traducteur intégré à Chrome, sur l'ordinateur. Seuls les noms français des sorts et des objets sont demandés à Wowhead.
+
+
+=== 5. Onglet « Confidentialité », case « scripting » (nouvelle) ===
+
+Sert uniquement à la traduction des sites World of Warcraft : quand l'utilisateur allume cette option, l'extension ajoute son script de traduction sur les dix sites indiqués, et le retire quand il la coupe. Tout le code est inclus dans l'extension, aucun code n'est téléchargé. Une fois par jour, l'extension télécharge sur mezusky.com une liste de corrections de traduction : ce sont uniquement des données (des mots et des phrases en JSON), vérifiées puis affichées comme du texte.
+
+
+=== 6. Onglet « Confidentialité », case « Objectif unique » ===
+(remplace tout)
+
+Accompagner les joueurs de la communauté Mezusky (DOFUS et World of Warcraft) dans leur navigateur : les protéger des faux sites de leurs jeux, leur rendre lisibles les sites de jeu en anglais, et leur donner l'actualité et le jeu de la chaîne.
+
+
+=== 7. Onglet « Fiche Play Store », captures d'écran ===
+
+Le Store accepte 5 images au maximum, et tu en as déjà 5.
+Supprime « Un site louche ? Signale-le » (capture-3), puis ajoute capture-traduction.png.
+Mets-la en deuxième position si tu peux la déplacer.
+
+
+=== 8. Onglet « Confidentialité », cases « Utilisation des données » ===
+
+Coche en plus « Contenu de site Web » : une phrase signalée est un morceau de la page.
+Laisse les autres cases comme elles sont.
+
+
+=== Rien à changer ===
+
+storage, alarms, notifications, webNavigation, activeTab, instructions de test, Distribution.
+Les joueurs qui ont déjà l'extension n'auront rien à accepter de nouveau.

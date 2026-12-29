@@ -1,0 +1,47 @@
+# Traduction des sites WoW dans l'extension Mezusky : tout pour reprendre
+
+État au 29 décembre 2026. Version 1.6.0 prête, pas encore envoyée à Google. La traduction est annoncée « Bêta ».
+
+## Où est quoi
+- `extension/` : le moteur (source de référence).
+  - `moteur.js` découpe la page, protège liens et noms, appelle le traducteur intégré à Chrome, remet tout en place.
+  - `regles.js` règles générales. `banque.json` corrections (mots et phrases). `banque.js` est fabriqué, ne pas l'éditer.
+  - `noms.js` et `lexique.js` noms officiels français, fabriqués par `construire_noms.py` et `construire.py`.
+  - `page.js`, `page.css` barre « Traduit par Mezusky », infobulles, « Mal traduit ? ». `pause.js` Mobalytics seulement.
+  - `corrections/` : un lot daté par série de corrections, `cas.json` (phrases tests), `verifie.js` (les rejoue).
+- `extension-mezusky/` : l'extension 1.6.0 complète. Son dossier `traduction/` est une copie de `extension/`.
+- `tests/` : `t16.py`, `t17.py` (Playwright, faux traducteur, chemins à adapter).
+- `fiche-chrome-web-store-1.6.0.txt` : textes pour Google.
+- Banque en ligne : `extension/traductions.json` du dépôt `mezusky/mezusky.github.io` (branche main, publié seul sur https://mezusky.com/extension/traductions.json). L'extension la relit environ une fois par jour. Elle remplace la banque livrée si sa date `maj` est égale ou plus récente.
+- Signalements des joueurs : admin de Passe-Mondes, section « Traductions signalées », bouton « Copier tout pour Claude ».
+
+## Corriger une traduction
+1. Lire l'anglais d'origine et chercher la cause. Une règle générale vaut mieux qu'une phrase corrigée.
+2. Créer `extension/corrections/AAAA-MM-JJ-sujet.json` avec les rayons utiles :
+   - `noms` nom anglais -> nom officiel français
+   - `avant` anglais de joueur -> anglais simple, avant traduction (`⟦mot⟧` impose un mot français)
+   - `apres` faute française -> correction
+   - `phrases` phrase anglaise entière -> français (`{nom}` pour un lien)
+   - `libelles` mot ou bouton seul -> français
+3. Dans `extension/` : `python3 corriger.py corrections/le-lot.json`
+4. Ajouter à `cas.json` le cas corrigé (`en`, `doit`, `interdit`).
+5. Rejouer tous les cas dans Chrome : pousser, puis dans la page charger depuis raw.githubusercontent, dans cet ordre : lexique, noms, regles, banque, moteur, corrections/verifie. Vider le body, `await MZT.lance({stock:null,suivi(){}})`, puis `await verifieMZT(cas)`. Tout doit passer (27/27 au 29 décembre).
+6. Relire une vraie page. Sur une page longue, ne pas attendre `MZT.lance` dans l'appel (coupure à 45 s). Sur Mobalytics, charger `pause.js` en premier.
+7. Copier `banque.json` dans `extension/traductions.json` du hub, pousser, vérifier en ligne. Si la mise en ligne Cloudflare échoue, un nouveau commit la relance.
+8. Si le moteur ou les règles changent : recopier vers `extension-mezusky/traduction/`, refaire le zip. Il faut alors une nouvelle version chez Google.
+
+## Pièges déjà rencontrés
+- Mobalytics emballe chaque bout de phrase dans un span : une phrase entière peut sembler « déjà faite ».
+- `<ins>` sert aussi à souligner sur Wowhead, pas seulement aux pubs.
+- « Summon Imp » dans une phrase veut dire le diablotin, pas le sort.
+- Les mots seuls passent par le dictionnaire, jamais par le traducteur (« Warrior » devenait « Essayiste »).
+- Un nom inconnu reste en anglais : ne jamais inventer un nom de sort ou d'objet.
+- Pas de collecte en masse sur Wowhead.
+- Ne pas publier la traduction complète du guide d'un auteur : la banque garde des mots, des tournures et de courtes phrases.
+- La banque en ligne contient des données, jamais du code (règle du Chrome Web Store).
+
+## Reste à faire
+- Test de la 1.6.0 installée dans le vrai Chrome de Mezusky. AHledger n'a jamais été testé en vrai.
+- Après validation par Google : `TRAD_EN_LIGNE=true` dans `contenu.js` du hub.
+- Phrases encore maladroites : commentaires de joueurs, « le/la » devant les noms de sorts, passages longs.
+- À étudier : ajouter WoWSims et MythicSim aux sites traduits.
