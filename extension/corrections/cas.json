@@ -807,7 +807,7 @@
  },
  {
   "en": "Every player must have their own key to enter the dungeon.",
-  "doit": "eur propre",
+  "doit": "propre",
   "interdit": "essentiel"
  },
  {
@@ -834,5 +834,10 @@
   "en": "The boss will summon three adds.",
   "doit": "adds",
   "interdit": "patron|ajouts"
+ },
+ {
+  "en": "This guide covers everything about Onyxia's Lair, including loot.",
+  "doit": "butin",
+  "interdit": "sur Repaire"
  }
 ]

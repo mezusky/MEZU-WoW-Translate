@@ -54,6 +54,10 @@
   }
   const pluriel = (t, f) => (/[^s'’]s$/.test(t) && f && DITS.get(t.slice(0, -1)) === f ? f.replace(/^\p{L}+/u, (m) => (/[sxz]$/.test(m) ? m : m + 's')) : f); // « Soul Shards » : Fragments d'âme
   const nomClef = (n) => { const k = CLEF.get(n); if (!k) return ''; const t = net(n.textContent).trim(); return pluriel(t, NOMS.get(k)) || (/^[A-Z]/.test(t) && t.length < 60 ? nomFr(t) || t : ''); };
+  const ANG = new Map(); // noms qui n'existent pas encore en français : on garde l'anglais
+  const PLUR = new WeakSet();
+  const pluFr = (f) => { let fini = false; return f.split(' ').map((w) => { if (fini || /^(?:de|du|des|la|à|au|aux|en|sans|d['’].*)$/i.test(w)) { fini = true; return w; } return /[sxz]$|-/.test(w) ? w : /al$/.test(w) ? w.slice(0, -1) + 'ux' : /eau$/.test(w) ? w + 'x' : w + 's'; }).join(' '); };
+  const nomLien = (n) => { const k = cle(n); if (!k) return ''; const t = net(n.textContent).trim(), f = NOMS.get(k); if (!f) { const a = ANG.get(k); return a && t.toLowerCase().replace(/s$/, '') === a.toLowerCase().replace(/s$/, '') ? t : ''; } const sl = ((n.getAttribute('href') || '').match(/(?:npc|item|object)=\d+\/([a-z0-9-]+)/) || [])[1]; if (sl && /[^s]s$/.test(t) && t.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-') === sl + 's') { PLUR.add(n); return pluFr(f); } return f; };
   const NOMS = new Map(); // clé « env/sorte/id » -> nom français
   const DITS = new Map(); // nom anglais vu dans un lien -> nom français
   let ENV_PAGE = 1;
@@ -68,7 +72,7 @@
   const etiquette = (n) => n.matches('[data-lexical-decorator],[data-testid*=widget]') || (/^(A|SPAN)$/.test(n.tagName) && n.querySelector('img'));
   const NOM_PROPRE = /^\p{Lu}[\p{L}'’-]*(?: (?:of|the|and|to|in|\p{Lu}[\p{L}'’-]*))*[!]?$/u;
   const nomEl = (n) => { if (WH || !/^(A|SPAN|B|STRONG|EM|I|U|MARK)$/.test(n.tagName)) return ''; const t = net(n.textContent).trim(); if (!/ /.test(t) && !/^(A|SPAN)$/.test(n.tagName)) return ''; return nomFr(t) || (n.tagName === 'A' || n.tagName === 'SPAN' ? a1(X.classes, t) || a1(X.specs, t) || a1(X.noms, t) || (t.length < 45 && NOM_PROPRE.test(t) && etiquette(n) ? t : '') : ''); };
-  const nom = (n) => nomClef(n) || (!WH && n.matches(SANSNUM) && /^[A-Z]/.test(net(n.textContent).trim()) ? DITS.get(net(n.textContent).trim()) || nomFr(n.textContent) || seul(n.textContent) || net(n.textContent).trim() : '') || (n.tagName === 'A' && NOMS.get(cle(n))) || nomEl(n);
+  const nom = (n) => nomClef(n) || (!WH && n.matches(SANSNUM) && /^[A-Z]/.test(net(n.textContent).trim()) ? DITS.get(net(n.textContent).trim()) || nomFr(n.textContent) || seul(n.textContent) || net(n.textContent).trim() : '') || (n.tagName === 'A' && nomLien(n)) || nomEl(n);
   // noms d'un seul mot qui ne veulent rien dire d'autre : reconnus partout dans le texte
   const SURS = /\b(?:Fireball|Frostbolt|Pyroblast|Scorch|Flamestrike|Counterspell|Polymorph|Evocation|Clearcasting|Moonfire|Starfire|Starsurge|Rejuvenation|Regrowth|Lifebloom|Swiftmend|Backstab|Eviscerate|Garrote|Hemorrhage|Consecration|Exorcism|Stormstrike|Bloodthirst|Whirlwind|Hamstring|Shadowstep|Shadowburn|Immolate|Conflagrate|Incinerate|Frostbite|Frostfire Bolt)\b/g;
   const RE_NOM = /\p{Lu}[\p{L}'’-]+(?::)?(?: (?:of|the|and|to|on|in|\p{Lu}[\p{L}'’:-]+))+/gu;
@@ -89,7 +93,7 @@
     let i = 0; const un = async () => {
       while (i < reste.length) {
         const k = reste[i++], [e, s, id] = k.split('/');
-        try { const r = await fetch(`https://nether.wowhead.com/tooltip/${s}/${id}?dataEnv=${e}&locale=2`, { credentials: 'omit' }); const n = r.ok && vraiNom((await r.json()).name); NOMS.set(k, n || ''); if (n) neuf['n:' + k] = n; } catch (err) { NOMS.set(k, ''); }
+        try { const r = await fetch(`https://nether.wowhead.com/tooltip/${s}/${id}?dataEnv=${e}&locale=2`, { credentials: 'omit' }); let brutN = r.ok ? (await r.json()).name || '' : ''; if (/^\[.*\]$/.test(brutN)) { ANG.set(k, brutN.slice(1, -1)); if (e === '16') try { const r4 = await fetch(`https://nether.wowhead.com/tooltip/${s}/${id}?dataEnv=4&locale=2`, { credentials: 'omit' }); const n4 = r4.ok ? (await r4.json()).name || '' : ''; brutN = /^\[/.test(n4) ? '' : n4; } catch (err) { brutN = ''; } } const n = brutN && vraiNom(brutN); NOMS.set(k, n || ''); if (n) neuf['n:' + k] = n; } catch (err) { NOMS.set(k, ''); }
       }
     };
     await Promise.all([un(), un(), un(), un(), un(), un()]);
@@ -163,12 +167,20 @@
       p = p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(reClasse, (m, c, s) => pl(X.classes[c], s)))).join('');
       for (const [r, b] of R.POSES) p = p.replace(r, b);
       const mots = PHR.match(/\p{L}{2,}/gu) || []; // un nom propre inconnu, au milieu d'une vraie phrase : gardé tel quel
-      if (mots.length > 7 && mots.filter((x) => /^\p{Lu}/u.test(x)).length / mots.length < 0.42) p = p.split(/(⟦[^⟧]*⟧)/).map((z, i) => (i % 2 ? z : z.replace(/(?<=[\p{L}\d,;)"“] )\p{Lu}[\p{Ll}'’-]+(?: (?:of|of the|the) (?=\p{Lu}\p{Ll})| (?=\p{Lu}\p{Ll}))(?:\p{Lu}[\p{Ll}'’-]+(?: (?=\p{Lu}\p{Ll}))?)+/gu, (n) => { const w = n.trim().split(/ /), inc = w.filter((x) => !R.COURANTS.has(x.toLowerCase().replace(/['’]s?$/, '')) && !Object.hasOwn(X.classes, x.replace(/s$/, '')) && !Object.hasOwn(X.specs, x)); return inc.length && inc.length >= w.filter((x) => /^\p{Lu}/u.test(x)).length / 2 ? '⟦' + n.trim() + '⟧' + (/ $/.test(n) ? ' ' : '') : n; }))).join('');
+      if (mots.length > 7 && mots.filter((x) => /^\p{Lu}/u.test(x)).length / mots.length < 0.42) p = p.split(/(⟦[^⟧]*⟧)/).map((z, i) => (i % 2 ? z : z.replace(/(?<=[\p{L}\d,;)"“] )\p{Lu}[\p{Ll}'’-]+(?: (?:of|of the|the) (?=\p{Lu}\p{Ll})| (?=\p{Lu}\p{Ll}))(?:\p{Lu}[\p{Ll}'’-]+(?: (?=\p{Lu}\p{Ll}))?)+/gu, (n) => { const w = n.trim().split(/ /), inc = w.filter((x) => !R.COURANTS.has(x.toLowerCase().replace(/['’]s?$/, '')) && !Object.hasOwn(X.classes, x.replace(/s$/, '')) && !Object.hasOwn(X.specs, x)); return inc.length && inc.length >= w.filter((x) => /^\p{Lu}/u.test(x)).length / 2 ? '⟦' + n.trim() + '⟧' + (/ $/.test(n) ? ' ' : '') : n; }).replace(/(?<=\b(?:in|at|from|near|to|inside|outside) (?:the )?)\p{Lu}\p{Ll}{3,}(?![\p{L}'’-]| \p{Lu})/gu, (n) => (R.COURANTS.has(n.toLowerCase()) || R.COURANTS.has(n.toLowerCase().replace(/s$/, '')) || Object.hasOwn(X.classes, n.replace(/s$/, '')) || Object.hasOwn(X.specs, n) ? n : '⟦' + n + '⟧')))).join('');
       return p;
     });
     return t.replace(/⟦([^⟧]*)⟧/g, (m, x) => poser(null, x, /^(?:DoTs?$|(?:US|EU|CN|KR|TW|victoires honorables)$|(?:RP|PvP|Normal) |(?:Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier|Évocateur)s? )/.test(x)));
   }
-  const finit = (t) => { for (const [r, b] of R.APRES) t = t.replace(r, b); if (reApres) t = t.replace(reApres, (m) => maj1(BQ.apres[qk(m)] || m, m)); return t; };
+  const finit = (t) => { for (const [r, b] of R.APRES) t = t.replace(r, b); if (reApres) t = t.replace(reApres, (m) => maj1(BQ.apres[qk(m)] || m, m)); return lieuxT(t); };
+  const LX = Object.entries(R.LIEUX).map(([g, r]) => [g, r.source.replace(/^\^/, '')]);
+  // les lieux au milieu du texte : « sur Repaire d'Onyxia » -> « sur le Repaire d'Onyxia »
+  function lieuxT(t) {
+    for (const [g, src] of LX) { const A = { m: 'le ', f: 'la ', p: 'les ' }[g], D = { m: 'du ', f: 'de la ', p: 'des ' }[g], U = { m: 'au ', f: 'à la ', p: 'aux ' }[g];
+      t = t.replace(new RegExp('(?<!\\p{L})(dans|via|vers|par|sur|pour|avec|sous|rejoindre|atteindre|nettoyer|terminer|visiter|quitter|et|ou|que) (?=' + src + ')', 'gu'), (m) => m + A).replace(new RegExp('(?<!\\p{L})(?:de |d[\'’])(?=' + src + ')', 'gu'), D).replace(new RegExp('(?<!\\p{L})à (?=' + src + ')', 'gu'), U).replace(new RegExp('(?<!\\p{L})entrer (?=' + src + ')', 'gu'), 'entrer dans ' + A)
+        .replace(new RegExp('(^|[.!?] )(?=' + src + "[^.,;:]{0,32}? (?:n['’]|est|sera|était|a|aura|se|contient|compte|propose|offre|dispose|abrite|reste|ouvre|peut)(?!\\p{L}))", 'gu'), (m, a) => a + A[0].toUpperCase() + A.slice(1)); }
+    return t;
+  }
   const nombres = (s) => (s.replace(/<[^>]*>/g, ' ').replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').match(/\d+(?:[.,]\d+)?/g) || []).map((x) => x.replace(',', '.').replace(/\.0+$/, '')).sort().join(' ');
   const LETTRES = { 1: /(?<!\p{L})une?(?!\p{L})/iu, 2: /deux/i, 3: /trois/i, 4: /quatre/i, 5: /cinq/i, 6: /six/i, 8: /huit/i, 10: /dix/i };
   const memesNombres = (a, b) => { const A = nombres(a).split(' ').filter(Boolean), B = nombres(b).split(' ').filter(Boolean); for (const n of A) { const i = B.indexOf(n); if (i >= 0) B.splice(i, 1); else if (!(LETTRES[n] && LETTRES[n].test(b))) return false; } return !B.length || /\b(one|two|three|four|five|six|eight|ten|hundred|second|first|half)\b/i.test(a); };
@@ -326,7 +338,7 @@
     };
     // « sacrifice the [Summon Imp] » : dans une phrase, on parle du démon ou de la pierre, pas du sort
     const enProse = (p) => (!vide(p, M) ? p.replace(/(\S*\s*)<a id=(\d+)>([^<]*)<\/a>/g, (m, av, i, x, pos, tout) => { const f = M[i][0] && a1(R.PROSE, M[i][3]); if (!f || (!av && !pos && /^\s*[:–-]/.test(tout.slice(m.length))) || /^(cast|casting|cancel)\s*$/i.test(av)) return m; M[i][1] = f; const det = /^(?:the|an?|your|our|my|his|its|their|another|this|that|any|which|two|\d+)\s+$/i.test(av) || /<a id=\d+>$/.test(av) || !/^$|\s$/.test(av); return av + (/^will\s/i.test(av) ? 'summon the ' : det ? '' : /^pierre/.test(f) && av ? 'a ' : av ? 'the ' : 'The ') + `<a id=${i}>${f}</a>`; }) : p);
-    const prep = (p) => { PHR = p.replace(/<[^>]*>/g, ' '); const T2 = p.split(/(<a id=\d+>|<\/a>)/); const prof = []; for (let i = 0; i < T2.length; i++) { const q = T2[i]; const o = q.match(/^<a id=(\d+)>$/); if (o) prof.push(+o[1]); else if (q === '</a>') prof.pop(); else if (q && !(prof.length && M[prof[prof.length - 1]][1] !== null)) T2[i] = prepare(q, pose, !T2.slice(0, i).some((x) => x && !/^</.test(x) && /\p{L}/u.test(x)), /^<a /.test(T2[i + 1] || '')); } p = enProse(T2.join('')); for (const [r, b] of R.PHRASE) p = p.replace(r, b); return p; };
+    const prep = (p) => { PHR = p.replace(/<[^>]*>/g, ' '); const T2 = p.split(/(<a id=\d+>|<\/a>)/); const prof = []; for (let i = 0; i < T2.length; i++) { const q = T2[i]; const o = q.match(/^<a id=(\d+)>$/); if (o) prof.push(+o[1]); else if (q === '</a>') prof.pop(); else if (q && !(prof.length && M[prof[prof.length - 1]][1] !== null)) T2[i] = prepare(q, pose, !T2.slice(0, i).some((x) => x && !/^</.test(x) && /\p{L}/u.test(x)), /^<a /.test(T2[i + 1] || '')); } p = enProse(T2.join('')); p = p.replace(/(^|[.!?:,] |\b(?:and|or|with|from|of|by|to|for|all|kill|summon|summons|the) )\s*<a id=(\d+)>/gi, (m, a, i) => (M[i][0] && PLUR.has(M[i][0]) && !/the $/i.test(a) ? a + (a === '' || /[.!?:] $/.test(a) ? 'The ' : 'the ') + `<a id=${i}>` : m)); for (const [r, b] of R.PHRASE) p = p.replace(r, b); return p; };
     const traite = async (p) => {
       p = prep(p); for (const [r, b] of R.DIRECT) if (r.test(p)) return p.replace(r, b);
       const seulNom = /^<a id=(\d+)>[^<]*<\/a>$/.exec(p); if ((seulNom && M[seulNom[1]][1] !== null) || vide(p, M)) return p;

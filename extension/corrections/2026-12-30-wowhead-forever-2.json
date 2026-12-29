@@ -1,0 +1,25 @@
+{
+ "retire": {
+  "avant": [
+   "adds",
+   "pet attack"
+  ]
+ },
+ "avant": {
+  "clicking here": "this link",
+  "the blackmaw": "⟦les Noiregueules⟧",
+  "the timbermaw": "⟦les Grumegueules⟧",
+  "timbermaw furbolg clan": "⟦Grumegueules⟧",
+  "spirit healer": "⟦Spirit Healer⟧",
+  "one of many": "one of the many",
+  "clear out an empty area": "clear the area",
+  "pulling him": "starting the fight",
+  "will fall over very quickly": "will die very quickly",
+  "damage dealing pool": "⟦zone de dégâts⟧",
+  "targets effected by": "targets affected by",
+  "legacy point": "⟦point d’héritage⟧",
+  "legacy points": "⟦points d’héritage⟧",
+  "global release": "release on the same day everywhere",
+  "get ready for raiding": "get ready for raids"
+ }
+}
