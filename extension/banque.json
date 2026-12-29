@@ -880,7 +880,16 @@
   "build rage on trash": "collect rage on small monsters",
   "burst windows": "moments of ⟦burst⟧",
   "swapping back to": "going back to",
-  "fair trade": "small price"
+  "fair trade": "small price",
+  "very low health": "very little life",
+  "maintain a seal": "keep a ⟦sceau⟧ active",
+  "maintaining a seal": "keeping a ⟦sceau⟧ active",
+  "the seal you want to use": "the ⟦sceau⟧ to use",
+  "a seal like": "a ⟦sceau⟧ such as",
+  "maintain a blessing": "keep a ⟦bénédiction⟧ active",
+  "aura and blessing buffs": "your ⟦aura⟧ and your ⟦bénédictions⟧",
+  "weapon dps": "⟦DPS de l’arme⟧",
+  "weapon swing timer": "⟦attaques automatiques⟧"
  },
  "apres": {
   "votre santé": "votre vie",

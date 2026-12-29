@@ -567,8 +567,8 @@
  },
  {
   "en": "Soul Shards are needed for several Warlock spells.",
-  "doit": "fragments d",
-  "interdit": "Fragment d'âme sont"
+  "doit": "ragments d",
+  "interdit": "Fragments? d.âme sont"
  },
  {
   "en": "<span class=\"wow-tooltip\" data-iv-tooltip=\"wowf/spell/6201\"><img alt=\"\"> <span>Create Healthstone</span></span>: Learned at Level 10. Uses a Soul Shard.",
@@ -583,7 +583,7 @@
  {
   "en": "A Succubus or <span class=\"wow-tooltip\" data-iv-tooltip=\"wowf/spell/713\"><img alt=\"\"> <span>Summon Incubus</span></span> adds melee damage.",
   "doit": "incube",
-  "interdit": "une succube|le incube"
+  "interdit": "un succube|le incube"
  },
  {
   "en": "Use Bloodthirst from Level 40 when Whirlwind is on cooldown.",
@@ -619,5 +619,40 @@
   "en": "Save it if you need it to break an upcoming Fear.",
   "doit": "ardez",
   "interdit": "nregistre"
+ },
+ {
+  "en": "As a Retribution Paladin, there isn't much to keep track of.",
+  "doit": "n tant que Paladin Vindicte",
+  "interdit": "que le"
+ },
+ {
+  "en": "Judgement is off the global cooldown.",
+  "doit": "GCD",
+  "interdit": "désactivé"
+ },
+ {
+  "en": "Blessing of Freedom makes you immune to roots and slows.",
+  "doit": "immobilisations",
+  "interdit": "racines"
+ },
+ {
+  "en": "Make sure to recast it after using another Blessing.",
+  "doit": "lanc",
+  "interdit": "refond"
+ },
+ {
+  "en": "Hammer of Justice is a single-target stun.",
+  "doit": "étourdissement",
+  "interdit": "est un monocible"
+ },
+ {
+  "en": "Early on, maintain a Seal at all times.",
+  "doit": "ceau",
+  "interdit": "scénario"
+ },
+ {
+  "en": "When fighting Demons and Undead you can use another spell.",
+  "doit": "morts-vivants",
+  "interdit": "Mort-vivant"
  }
 ]
