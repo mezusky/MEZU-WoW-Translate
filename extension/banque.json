@@ -1065,7 +1065,7 @@
   "already rooted": "already immobilized",
   "rooted": "immobilized",
   "spell damage": "⟦dégâts des sorts⟧",
-  "drinking can take a while": "drinking water takes time",
+  "drinking can take a while": "you lose time when you drink",
   "tank specs": "tank specializations",
   "the seal you have active": "your active ⟦sceau⟧",
   "where to quest": "where to do quests",
@@ -1100,7 +1100,9 @@
   "in terms of": "for",
   "boost to your survivability": "bonus to your ⟦survie⟧",
   "boost to survivability": "bonus to ⟦survie⟧",
-  "a basic pet attack": "a basic ⟦attaque du familier⟧"
+  "a basic pet attack": "a basic ⟦attaque du familier⟧",
+  "very early on": "very early",
+  "how fast you are able to level": "how fast you can gain levels"
  },
  "apres": {
   "votre santé": "votre vie",

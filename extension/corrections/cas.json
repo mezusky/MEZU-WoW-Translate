@@ -772,7 +772,7 @@
  },
  {
   "en": "Within the Prot tree most of the talents are taken.",
-  "doit": "Protection",
+  "doit": "rotection",
   "interdit": "protiste"
  },
  {
@@ -787,7 +787,17 @@
  },
  {
   "en": "Intellect increases your Mana pool.",
-  "doit": "mana maximum",
+  "doit": "maximum de mana",
   "interdit": "réserve"
+ },
+ {
+  "en": "The above build is specifically made for leveling.",
+  "doit": "build",
+  "interdit": "conçue|faite"
+ },
+ {
+  "en": "It has a very high mana cost.",
+  "doit": "coût en mana",
+  "interdit": "très coût"
  }
 ]

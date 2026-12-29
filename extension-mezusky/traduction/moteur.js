@@ -104,6 +104,7 @@
   const classes = Object.keys(X.classes), specs = Object.keys(X.specs);
   const reDuo = new RegExp('\\b(' + specs.join('|') + ') (' + classes.join('|') + ')s?\\b', 'g');
   const reClasse = new RegExp('\\b(' + classes.join('|') + ')(s?)\\b', 'g');
+  const reModele = new RegExp('\\b(' + specs.join('|') + ') (' + classes.join('|') + ')(s?)\\b|\\b(' + classes.join('|') + ')(s?)\\b|\\b\\d+\\b', 'g');
   const pl = (m, s) => (s ? m.replace(/^(\S+)/, (x) => (/[sx]$/.test(x) ? x : x + 's')) : m);
   const reJargon = liti(Object.keys(X.jargon)), reNoms = lit(Object.keys(X.noms)), reGarde = lit(R.GARDER.slice());
   let reDits = null, nDits = 0;
@@ -306,7 +307,19 @@
     let tete = ''; const mt = s.match(/^(?:<a id=(\d+)>)?\s*Level(s?) (\d+)(?:\s?[–-]\s?(\d+))?\s*:?\s*(?:<\/a>)?\s*:?\s*(?:<a id=\d+>[\s:•]*<\/a>\s*)*:?\s*(<a id=\d+>[^<]*<\/a>)(?:\s*&\s*(<a id=\d+>[^<]*<\/a>))?\s+(?=\S)/u);
     if (mt) { const g = `Niveau${mt[4] ? 'x' : ''} ${mt[3]}${mt[4] ? '-' + mt[4] : ''}\u00a0:`; tete = `${mt[1] ? `<a id=${mt[1]}>${g}</a>` : g} ${mt[5]}${mt[6] ? ' et ' + mt[6] : ''}. `; s = s.slice(mt[0].length).replace(/^(Gives|Increases|Buffs|Allows|Reduces|Lets|Makes)\b/i, (m) => 'It ' + m.toLowerCase()).replace(/^\p{Ll}/u, (m) => m.toUpperCase()); }
     // une phrase de la banque est prise telle quelle ; les autres passent par le dictionnaire puis Chrome
-    const banque = (p) => { const tpl = a1(BQ.phrases, qk(p.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, k) => (M[k][3] ? '{' + M[k][3] + '}' : m)).replace(/<[^>]*>/g, ''))); if (!tpl) return ''; const pris = new Set(), ids = [...p.matchAll(/<a id=(\d+)>/g)].map((k) => +k[1]).filter((k) => M[k][3]); let rate = false; const o = tpl.replace(/\{([^}]+)\}/g, (m, n) => { const k = ids.find((q) => !pris.has(q) && M[q][3] === qk(n)); if (k === undefined) { rate = true; return n; } pris.add(k); return `<a id=${k}>${M[k][1]}</a>`; }); return rate || pris.size !== ids.length ? '' : o; };
+    // Dans la banque : {nom} = un nom officiel, [mot] = un lien ordinaire, *c* = spé et classe, *k* = classe, *n* = un nombre (*cs*, *ks* au pluriel).
+    const banque = (p) => {
+      const brutP = p.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, k) => (M[k][3] ? '{' + M[k][3] + '}' : m)).replace(/<[^>]*>/g, ''); let tpl = a1(BQ.phrases, qk(brutP));
+      if (!tpl) {
+        const V = []; const k2 = brutP.split(/(\{[^}]*\})/).map((q, i) => (i % 2 ? q : q.replace(reModele, (m, sp, c1, s1, c2, s2) => { const c = c1 || c2, pls = s1 || s2; V.push(c ? pl(X.classes[c], pls) + (sp ? ' ' + X.specs[sp] : '') : m); return c ? (sp ? '*c' : '*k') + (pls ? 's*' : '*') : '*n*'; }))).join('');
+        tpl = V.length ? a1(BQ.phrases, qk(k2)) : ''; if (tpl) tpl = tpl.replace(/\*(?:[ck]s?|n)\*/g, () => V.shift());
+      }
+      if (!tpl) return '';
+      const tous = [...p.matchAll(/<a id=(\d+)>/g)].map((k) => +k[1]), ids = tous.filter((k) => M[k][3]), liens = tous.filter((k) => !M[k][3] && M[k][0] && M[k][0].matches && M[k][0].matches('a'));
+      if ((tpl.match(/\[[^\]]+\]/g) || []).length !== liens.length) return '';
+      const pris = new Set(); let rate = false; const o = tpl.replace(/\{([^}]+)\}/g, (m, n) => { const k = ids.find((q) => !pris.has(q) && M[q][3] === qk(n)); if (k === undefined) { rate = true; return n; } pris.add(k); return `<a id=${k}>${M[k][1]}</a>`; }).replace(/\[([^\]]+)\]/g, (m, x) => `<a id=${liens.shift()}>${x}</a>`);
+      return rate || pris.size !== ids.length ? '' : o;
+    };
     // « sacrifice the [Summon Imp] » : dans une phrase, on parle du démon ou de la pierre, pas du sort
     const enProse = (p) => (!vide(p, M) ? p.replace(/(\S*\s*)<a id=(\d+)>([^<]*)<\/a>/g, (m, av, i, x, pos, tout) => { const f = M[i][0] && a1(R.PROSE, M[i][3]); if (!f || (!av && !pos && /^\s*[:–-]/.test(tout.slice(m.length))) || /^(cast|casting|cancel)\s*$/i.test(av)) return m; M[i][1] = f; const det = /^(?:the|an?|your|our|my|his|its|their|another|this|that|any|which|two|\d+)\s+$/i.test(av) || /<a id=\d+>$/.test(av) || !/^$|\s$/.test(av); return av + (/^will\s/i.test(av) ? 'summon the ' : det ? '' : /^pierre/.test(f) && av ? 'a ' : av ? 'the ' : 'The ') + `<a id=${i}>${f}</a>`; }) : p);
     const prep = (p) => { PHR = p.replace(/<[^>]*>/g, ' '); const T2 = p.split(/(<a id=\d+>|<\/a>)/); const prof = []; for (let i = 0; i < T2.length; i++) { const q = T2[i]; const o = q.match(/^<a id=(\d+)>$/); if (o) prof.push(+o[1]); else if (q === '</a>') prof.pop(); else if (q && !(prof.length && M[prof[prof.length - 1]][1] !== null)) T2[i] = prepare(q, pose, !T2.slice(0, i).some((x) => x && !/^</.test(x) && /\p{L}/u.test(x)), /^<a /.test(T2[i + 1] || '')); } p = enProse(T2.join('')); for (const [r, b] of R.PHRASE) p = p.replace(r, b); return p; };
@@ -360,10 +373,16 @@
   function recolle(f) {
     const w = document.createTreeWalker(f, 4), L = []; let x; while ((x = w.nextNode())) if (/\S/.test(x.nodeValue)) L.push(x); else if (x.nodeValue && L.length) (L[L.length - 1].vides = L[L.length - 1].vides || []).push(x);
     for (let i = 0; i + 1 < L.length; i++) {
-      const a = L[i], b = L[i + 1].nodeValue.replace(/^[\s\u00a0]+/, ''); let v = a.nodeValue; const voy = /^[AEIOUYÀÂÉÈÊÎÔÛaeiouyàâéèêîôû]/.test(b) || /^h(?!éros|aut|ors|ache|âte)/i.test(b);
+      const a = L[i], b = L[i + 1].nodeValue.replace(/^[\s\u00a0]+/, ''); let v = a.nodeValue; const voy = /^[AEIOUYÀÂÉÈÊÎÔÛaeiouyàâéèêîôû]/.test(b) || /^h(?!éros|aut|ors|ach|âte|orde|ibou|arpie|allebarde|eaume|urle|arpon)/i.test(b);
       if (voy) v = v.replace(/(^|[\s(])(le|la|de|que|ne|se|me|te|je)\s$/i, (m, p, q) => p + q.slice(0, -1) + '’'); else v = v.replace(/(^|[\s(])(l|d|qu)['’]\s?$/i, (m, p, q) => p + ({ l: 'le', L: 'Le', d: 'de', D: 'De', qu: 'que', Qu: 'Que' }[q] || q) + ' ');
       if (/^(Démoniste|Paladin|Guerrier|Voleur|Prêtre|Mage|Chaman|Chasseur|Druide|Moine|Chevalier)/.test(b)) v = v.replace(/(^|\s)de (le )?$/i, '$1du ').replace(/(^|\s)(la|les) $/i, (m, p) => p + 'le '); 
       if (/(^|[\s(’])(l|d|qu|n|s|tandis qu|lorsqu|jusqu)’$/i.test(v)) { L[i + 1].nodeValue = b; (a.vides || []).forEach((e) => { e.nodeValue = ''; }); }
+      if (/^(?:Monastère|Kraal|Donjon|Temple|Bois de la|Cratère)(?!\p{L})/u.test(b)) v = v.replace(/(^|\s)(dans|via|vers|par) $/i, '$1$2 le ').replace(/(^|\s)de $/, '$1du ').replace(/(^|\s)à $/, '$1au ');
+      if (/^(?:Mortemines|Cavernes|Paluns|Carmines|Tarides)/.test(b)) v = v.replace(/(^|\s)(dans|via|vers|par) $/i, '$1$2 les ').replace(/(^|\s)de $/, '$1des ').replace(/(^|\s)à $/, '$1aux ');
+      if (/^(?:Mortemines|Cavernes|Paluns|Carmines|Tarides)/.test(b)) v = v.replace(/(^|\s)(l)e $/i, '$1$2es ').replace(/(^|\s)du $/i, '$1des ').replace(/(^|\s)au $/i, '$1aux ');
+      if (/^(?:Camouflage|Posture |Forme )/.test(b)) v = v.replace(/(^|\s)(d)ans $/i, (m, p, d) => p + (d === 'D' ? 'En ' : 'en '));
+      if (/^(?:Lame|Griffe|Bague|Cape|Robe|Ceinture|Masse|Dague|Lance|Bénédiction|Posture|Frappe|Forme|Rage|Peste|Malédiction|Vision|Connexion|Lumière|Rafale|Volée|Fureur|Prière|Gemme|Potion|Tunique|Baguette|Morsure|Marque|Flèche|Salve|Nova|Boule|Barrière|Immolation|Attaque|Arme|Épée|Aura|Imposition|Étreinte|Évasion|Embuscade)(?!\p{L})/u.test(b)) v = v.replace(/(^|\s)(le|un|du|au|ce|cet) $/i, (m, p, q) => { const r = { le: 'la ', un: 'une ', du: 'de la ', au: 'à la ', ce: 'cette ', cet: 'cette ' }[q.toLowerCase()]; return p + (q[0] === q[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r); });
+      if (/^(?:Marteau|Bouclier|Sceau|Jugement|Cri|Coup|Mot|Fouet|Poison|Anneau|Bâton|Casque|Fendoir|Hachoir|Tourbillon|Souhait|Châtiment|Trait|Totem|Fléau|Déluge|Sacrifice|Drain|Feu)(?!\p{L})/u.test(b)) v = v.replace(/(^|\s)(la|une|de la|à la|cette) $/i, (m, p, q) => { const r = { la: 'le ', une: 'un ', 'de la': 'du ', 'à la': 'au ', cette: 'ce ' }[q.toLowerCase()]; return p + (q[0] === q[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r); });
       if (/^(succube|pierre)/.test(b)) v = v.replace(/(^|\s)(le|un|du|un autre) $/i, (m, p, q) => p + ({ le: 'la ', Le: 'La ', un: 'une ', Un: 'Une ', du: 'de la ', Du: 'De la ', 'un autre': 'une autre ' })[q]);
       if (v !== a.nodeValue) a.nodeValue = v;
     }

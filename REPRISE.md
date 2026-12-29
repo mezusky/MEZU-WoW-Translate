@@ -70,4 +70,6 @@
 - 1.6.2 : prête (`extension-mezusky/`, zip sur le PC), PAS envoyée. Moteur + règles + banque seulement ; permissions et blocage inchangés. Elle demandera une nouvelle validation.
 - Guides Icy Veins Forever relus : Démoniste Affliction, Guerrier Fureur, Paladin Vindicte. Wowhead Paladin Sacré rejoué sans régression.
 - « succube » est féminin dans les noms officiels (« Invocation d’une succube »), « incube » masculin.
+- Banque « phrases » : modèles possibles (moteur 1.6.2) : *c* = spé + classe, *k* = classe, *n* = nombre, *cs*/*ks* au pluriel, {nom} = nom officiel, [mot] = lien ordinaire. Le moteur 1.6.1 ignore ces modèles sans erreur.
+- Relus aussi : Prêtre Ombre, Voleur Combat, Chasseur Maîtrise des bêtes, Paladin Protection.
 - Reste à corriger : « how well X scales with Y », « early itemization », « maintenance buffs », « nameplate », « movement impairing », noms anglais au pluriel après un article, « Melee Critical Strike Chance » coupé par un lien, « ABC – always be casting », « Holy Paladin(s) » au pluriel.
