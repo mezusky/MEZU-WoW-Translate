@@ -62,7 +62,7 @@
   const etiquette = (n) => n.matches('[data-lexical-decorator],[data-testid*=widget]') || (/^(A|SPAN)$/.test(n.tagName) && n.querySelector('img'));
   const NOM_PROPRE = /^\p{Lu}[\p{L}'’-]*(?: (?:of|the|and|to|in|\p{Lu}[\p{L}'’-]*))*[!]?$/u;
   const nomEl = (n) => { if (WH || !/^(A|SPAN|B|STRONG|EM|I|U|MARK)$/.test(n.tagName)) return ''; const t = net(n.textContent).trim(); if (!/ /.test(t) && !/^(A|SPAN)$/.test(n.tagName)) return ''; return nomFr(t) || (n.tagName === 'A' || n.tagName === 'SPAN' ? a1(X.classes, t) || a1(X.specs, t) || a1(X.noms, t) || (t.length < 45 && NOM_PROPRE.test(t) && etiquette(n) ? t : '') : ''); };
-  const nom = (n) => nomClef(n) || (!WH && n.matches(SANSNUM) && /^[A-Z]/.test(net(n.textContent).trim()) ? nomFr(n.textContent) || seul(n.textContent) || net(n.textContent).trim() : '') || (n.tagName === 'A' && NOMS.get(cle(n))) || nomEl(n);
+  const nom = (n) => nomClef(n) || (!WH && n.matches(SANSNUM) && /^[A-Z]/.test(net(n.textContent).trim()) ? DITS.get(net(n.textContent).trim()) || nomFr(n.textContent) || seul(n.textContent) || net(n.textContent).trim() : '') || (n.tagName === 'A' && NOMS.get(cle(n))) || nomEl(n);
   // noms d'un seul mot qui ne veulent rien dire d'autre : reconnus partout dans le texte
   const SURS = /\b(?:Fireball|Frostbolt|Pyroblast|Scorch|Flamestrike|Counterspell|Polymorph|Evocation|Clearcasting|Moonfire|Starfire|Starsurge|Rejuvenation|Regrowth|Lifebloom|Swiftmend|Backstab|Eviscerate|Garrote|Hemorrhage|Consecration|Exorcism|Stormstrike|Bloodthirst|Whirlwind|Hamstring|Shadowstep|Shadowburn|Immolate|Conflagrate|Incinerate|Frostbite|Frostfire Bolt)\b/g;
   const RE_NOM = /\p{Lu}[\p{L}'’-]+(?::)?(?: (?:of|the|and|to|on|in|\p{Lu}[\p{L}'’:-]+))+/gu;
@@ -145,6 +145,7 @@
     t = t.replace(reGarde, (m) => poser(null, m, 1));
     const hors = (f) => t.split(/(<a id=\d+>.*?<\/a>)/).map((p, i, L) => (i % 2 ? p : f(((i < L.length - 1) || suite) && /\d\s$/.test(p) ? p + '\u2063' : p).replace(/\u2063/g, ''))).join(''); // « at 2 [Doigts de givre] » n'est pas un niveau
     t = hors((p) => {
+      const sp = a1(X.specs, p.trim()); if (sp) return p.match(/^\s*/)[0] + '⟦' + sp + '⟧' + p.match(/\s*$/)[0]; // « Arms <b>17</b> talents »
       p = propre(p); for (const [r, b] of R.AVANT) if (ici(r)) p = p.replace(r, b); for (let q = ''; q !== p;) { q = p; p = p.replace(/⟦([^⟦⟧]*)⟦([^⟦⟧]*)⟧/g, '⟦$1$2'); }
       p = p.replace(reDuo, (m, s, c) => '⟦' + (/s$/.test(m) ? pl(X.classes[c], 1) : X.classes[c]) + ' ' + X.specs[s] + '⟧');
       p = p.split(/(⟦[^⟧]*⟧)/).map((q, i) => (i % 2 ? q : q.replace(reNoms, (m) => '⟦' + X.noms[m] + '⟧'))).join('');
@@ -244,11 +245,11 @@
   const perime = (run) => run.some((n) => !n.isConnected || n.parentNode !== run[0].parentNode) || run.every((n) => { if (n.nodeType === 3) return !/\p{L}/u.test(n.nodeValue) || FAIT.has(n); const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) if (/\p{L}/u.test(x.nodeValue) && !FAIT.has(x)) return false; return true; });
   // un nom d'objet affiché dans son propre lien : le nom officiel, sinon l'anglais, jamais une invention
   const limace = (t) => t.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const SANSNUM = '.gear-item .normal-text,[class*=comboSlag]~[class*=comboNavn],[class*=transmog_rekke] a>span,[class~="q-common"],[class~="q-uncommon"],[class~="q-rare"],[class~="q-epic"],[class~="q-legendary"]';
+  const SANSNUM = '.gear-item .normal-text,[class*=comboSlag]~[class*=comboNavn],[class*=transmog_settNavn],[class*=panelSett] a,[class*=transmog_rekke] a>span,[class~="q-common"],[class~="q-uncommon"],[class~="q-rare"],[class~="q-epic"],[class~="q-legendary"]';
   const etiquetee = (run) => {
     if (WH) return null; const p = run[0].parentElement; if (!p) return null; const b = net(run.map((n) => n.textContent).join('')).trim(); let e = p;
     for (let i = 0; e && i < 3; i++, e = e.parentElement) { if (net(e.textContent).trim() !== b) break; if (CLEF.has(e)) { const f = nomClef(e); return [b, f === b ? '' : f]; } }
-    return p.closest(SANSNUM) && /^[A-Z]/.test(b) && b.length < 80 ? [b, nomFr(b) || seul(b)] : null;
+    return p.closest(SANSNUM) && /^[A-Z]/.test(b) && b.length < 80 ? [b, DITS.get(b) || nomFr(b) || seul(b)] : null;
   };
   const objet = (run) => { const q = etiquetee(run); if (q) return q; const a = !WH && run[0].parentElement && run[0].parentElement.closest('a[href*="/items/"]'), b = a && net(run.map((n) => n.textContent).join('')).trim(), m = b && a.href.match(/\/items\/\d+-([^/?#]+)/); return m && (limace(b) === m[1] || limace(b.replace(/['’]/g, ' ')) === m[1]) ? [b, NOMS.get(cle(a)) || a1(BQ.noms, b) || ''] : null; };
   // « PvP Alliance EU » : le nom du marché, tel qu'il est écrit dans les listes du site
@@ -395,7 +396,7 @@
     async prete() { return !('Translator' in self) ? 'absent' : Translator.availability({ sourceLanguage: 'en', targetLanguage: 'fr' }); },
     async lance({ stock = null, suivi = null } = {}) {
       TR = TR || await Translator.create({ sourceLanguage: 'en', targetLanguage: 'fr', monitor(m) { m.addEventListener('downloadprogress', (e) => suivi && suivi(e.loaded)); } });
-      ENV_PAGE = envPage(); leStock = stock; spePage(); const el = racine();
+      ENV_PAGE = envPage(); leStock = stock; spePage(); const el = WH ? racine() : document.body; // ailleurs que sur Wowhead, menus et bas de page compris (le visible d'abord)
       if (stock && !APPRIS.lu) { APPRIS.lu = 1; const a = await stock.lire(['d:v', 'd:r', 'mzt-banque']); const q = a['mzt-banque']; if (q && q.maj >= ((globalThis.MZT_BANQUE || {}).maj || '')) { for (const k of Object.keys(BQ)) BQ[k] = {}; ajoute(q); } Object.assign(APPRIS.v, a['d:v']); Object.assign(APPRIS.r, a['d:r']); }
       if (!obs) { // les morceaux que le site ajoute ou remet en anglais sont repris tout de suite, sans attendre la fin de la page
         const aFaire = (n) => { const w = document.createTreeWalker(n, 4); let x; while ((x = w.nextNode())) if (/\p{L}{2}/u.test(x.nodeValue) && !FAIT.has(x)) return true; return false; };
@@ -405,7 +406,7 @@
         });
         obs.observe(WH ? el : document.body, { childList: true, subtree: true });
       }
-      travail = travail.then(() => passe(el, stock)).then(() => (!WH && el !== document.body ? passe(document.body, stock) : null)); await travail; // puis les menus et le bas de page
+      travail = travail.then(() => passe(el, stock)); await travail;
       return bilan;
     }
   };
