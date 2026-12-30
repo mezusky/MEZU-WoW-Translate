@@ -954,5 +954,15 @@
   "en": "In PvE, you will generally stack up to 3 stacks (or \"echoes\") while using Command, and then switch to Righteousness for a single melee swing to spend them, and then go back to Command and repeat.",
   "doit": "dépensez-les",
   "interdit": "afin des"
+ },
+ {
+  "en": "The tent buff grants 5% rested XP and can be used once every hour.",
+  "doit": "d’XP",
+  "interdit": "de XP"
+ },
+ {
+  "en": "Always be on the lookout for a weapon upgrade.",
+  "doit": "meilleure arme",
+  "interdit": "mise à niveau"
  }
 ]

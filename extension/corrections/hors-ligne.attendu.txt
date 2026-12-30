@@ -350,4 +350,5 @@ OK      Reputation gain  =>  Réputation gagnée
 OK      Aim for faster weapons, ideally with high spell power, a spell power-based proc, and/<wbr>  =>  Cherchez une arme rapide, si possible avec beaucoup de puissance des sorts, un proc qui en profite ou un bon DPS.
 OK      Best Leveling Gear for Retribution Paladin DPS in WoW: Forever  =>  Équipement de leveling du Paladin Vindicte dans Forever
 OK      Class Quests for Retribution Paladin DPS in WoW: Forever  =>  Quêtes de classe du Paladin Vindicte dans Forever
+OK      <i>Final tip: Always be killing! Kill the mobs along the way. The rest are nice, but by no  =>  Dernier conseil : ne vous arrêtez jamais de tuer ! Tuez les monstres sur le chemin. Le reste est un plus, mais n’a rien d’obligatoire.
 erreurs []
