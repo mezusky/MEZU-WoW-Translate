@@ -59,6 +59,8 @@
   const PLUR = new WeakSet();
   const pluFr = (f) => { let fini = false; return f.split(' ').map((w) => { if (fini || /^(?:de|du|des|la|à|au|aux|en|sans|d['’].*)$/i.test(w)) { fini = true; return w; } return /[sxz]$|-/.test(w) ? w : /al$/.test(w) ? w.slice(0, -1) + 'ux' : /eau$/.test(w) ? w + 'x' : w + 's'; }).join(' '); };
   const nomLien = (n) => { const k = cle(n); if (!k) return ''; const t = net(n.textContent).trim(), f = NOMS.get(k); if (!f) { const a = ANG.get(k); return a && t.toLowerCase().replace(/s$/, '') === a.toLowerCase().replace(/s$/, '') ? t : ''; } const sl = ((n.getAttribute('href') || '').match(/(?:npc|item|object)=\d+\/([a-z0-9-]+)/) || [])[1]; if (sl && /[^s]s$/.test(t) && t.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-') === sl + 's') { PLUR.add(n); return pluFr(f); } return f; };
+  // « Blacksmithing » posé sur le lien d'une épée : ce n'est pas le nom de l'épée, on ne l'apprend pas
+  const bonTexte = (a, en) => { const sl = ((a.getAttribute && a.getAttribute('href') || '').match(/=\d+\/([a-z0-9-]+)/) || [])[1]; return !sl || en.toLowerCase().replace(/['’]/g, '').split(/[^a-z0-9]+/).some((w) => w.length > 2 && sl.includes(w)); };
   const NOMS = new Map(); // clé « env/sorte/id » -> nom français
   const DITS = new Map(); // nom anglais vu dans un lien -> nom français
   let ENV_PAGE = 1;
@@ -99,7 +101,7 @@
     };
     await Promise.all([un(), un(), un(), un(), un(), un()]);
     if (stock && Object.keys(neuf).length) stock.garder(neuf);
-    for (const [a, k] of L) { const fr = NOMS.get(k), en = net(a.textContent).trim(); if (fr && fr !== en && en.length > 3 && /^[A-Z]/.test(en) && en.length < 60 && !DITS.has(en)) DITS.set(en, fr); }
+    for (const [a, k] of L) { const fr = NOMS.get(k), en = net(a.textContent).trim(); if (fr && fr !== en && en.length > 3 && /^[A-Z]/.test(en) && en.length < 60 && !DITS.has(en) && bonTexte(a, en)) DITS.set(en, fr); }
     if (stock && L.length) { const e = ere(), o = {}; for (const [en, f] of DITS) if (a1(APPRIS[e], en) !== f && nomFr(en) !== f) o[en] = f; if (Object.keys(o).length) { Object.assign(APPRIS[e], o); stock.garder({ ['d:' + e]: APPRIS[e] }); } }
     nomsDuTexte(racine);
     for (const [en, f] of [...DITS]) { const m = en.match(/^Seal of (?:the )?(Command|Righteousness|Crusader)$/); if (m && !DITS.has(m[1])) { DITS.set(m[1], f); DITS.set(m[1] + ' Seal', f); } }
