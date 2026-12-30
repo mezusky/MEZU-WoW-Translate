@@ -994,5 +994,15 @@
   "en": "This is the fastest way to level since both mobs take DoT damage at the same time.",
   "doit": "façon la plus rapide de monter",
   "interdit": "point"
+ },
+ {
+  "en": "Getting to <a href=\"/forever/zone=1581/the-deadmines\">The Deadmines</a> is pretty easy for Alliance.",
+  "doit": "aller aux Mortemines",
+  "interdit": "à Les"
+ },
+ {
+  "en": "The recommended level for Wailing Caverns is between 15 and 25.",
+  "doit": "entre 15 et 25",
+  "interdit": "\\*n"
  }
 ]

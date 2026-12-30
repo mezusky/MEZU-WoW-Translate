@@ -3,7 +3,7 @@
 Un lot = { "noms": {en: fr}, "avant": {anglais de joueur: anglais simple}, "apres": {faute: correction},
            "phrases": {phrase entière: français}, "libelles": {mot seul: français}, "retire": {rayon: [clés]} }
 Sans argument : reconstruit seulement banque.js."""
-import json, sys, datetime
+import json, re, sys, datetime
 b = json.load(open('banque.json')); n = 0
 for f in sys.argv[1:]:
     lot = json.load(open(f))
@@ -12,6 +12,7 @@ for f in sys.argv[1:]:
     for r, d in lot.items():
         for k, v in d.items():
             if r != 'noms': k = k.lower().replace('’', "'")
+            if r == 'phrases': k = re.sub(r'[\[\]]', '', k)  # la clé s'écrit sans crochets : le moteur lit le texte nu du lien
             assert v and '<' not in v and '>' not in v, (k, v)
             n += b[r].get(k) != v; b[r][k] = v
 b['maj'] = datetime.date.today().isoformat()

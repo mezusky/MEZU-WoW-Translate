@@ -343,11 +343,14 @@
     if (mt) { const g = `Niveau${mt[4] ? 'x' : ''} ${mt[3]}${mt[4] ? '-' + mt[4] : ''}\u00a0:`; tete = `${mt[1] ? `<a id=${mt[1]}>${g}</a>` : g} ${mt[5]}${mt[6] ? ' et ' + mt[6] : ''}. `; s = s.slice(mt[0].length).replace(/^(Gives|Increases|Buffs|Allows|Reduces|Lets|Makes)\b/i, (m) => 'It ' + m.toLowerCase()).replace(/^\p{Ll}/u, (m) => m.toUpperCase()); }
     // une phrase de la banque est prise telle quelle ; les autres passent par le dictionnaire puis Chrome
     // Dans la banque : {nom} = un nom officiel, [mot] = un lien ordinaire, *c* = spé et classe, *k* = classe, *n* = un nombre (*cs*, *ks* au pluriel).
-    const banque = (p) => {
-      const brutP = p.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, k) => (M[k][3] ? '{' + M[k][3] + '}' : m)).replace(/<[^>]*>/g, ''); let tpl = a1(BQ.phrases, qk(brutP));
+    // Un lien vers une zone peut être écrit {nom} ou [mot] : on essaie les deux.
+    const estZone = (k) => { const e = M[k][0], l = e && e.closest && e.closest('a'); return !!l && /[/?&]zone=\d/.test(l.getAttribute('href') || ''); };
+    const banque = (p) => banque1(p, (k) => !!M[k][3]) || (/<a id=/.test(p) ? banque1(p, (k) => !!M[k][3] && !estZone(k)) : '');
+    const banque1 = (p, off) => {
+      const brutP = p.replace(/<a id=(\d+)>([^<]*)<\/a>/g, (m, k) => (off(k) ? '{' + M[k][3] + '}' : M[k][3] && estZone(k) ? M[k][3] : m)).replace(/<[^>]*>/g, ''); let tpl = a1(BQ.phrases, qk(brutP));
       if (!tpl) tpl = modele(brutP);
       if (!tpl) return '';
-      const tous = [...p.matchAll(/<a id=(\d+)>/g)].map((k) => +k[1]), ids = tous.filter((k) => M[k][3]), liens = tous.filter((k) => !M[k][3] && M[k][0] && M[k][0].matches && M[k][0].matches('a'));
+      const tous = [...p.matchAll(/<a id=(\d+)>/g)].map((k) => +k[1]), ids = tous.filter(off), liens = tous.filter((k) => !off(k) && M[k][0] && M[k][0].matches && M[k][0].matches('a'));
       if ((tpl.match(/\[[^\]]+\]/g) || []).length !== liens.length) return '';
       const pris = new Set(); let rate = false; const o = tpl.replace(/\{([^}]+)\}/g, (m, n) => { const k = ids.find((q) => !pris.has(q) && M[q][3] === qk(n)); if (k === undefined) { rate = true; return n; } pris.add(k); return `<a id=${k}>${M[k][1]}</a>`; }).replace(/\[([^\]]+)\]/g, (m, x) => `<a id=${liens.shift()}>${x}</a>`);
       return rate || pris.size !== ids.length ? '' : o;
