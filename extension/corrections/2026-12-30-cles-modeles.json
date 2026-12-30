@@ -1,0 +1,26 @@
+{
+ "retire": {
+  "phrases": [
+   "there are a few viable options to choose from when leveling your priest to *n*.",
+   "heals from level 1, so dungeon groups will take you all the way to *n*.",
+   "there are a few ways to talent your priest on the way to *n*.",
+   "these can be worth seeking out since 5% experience can add up to several hours saved before you get to level *n*.",
+   "once you hit level *n*, return to your priest trainer and learn {shadow word: pain}.",
+   "depending on your playstyle, it may be worth skipping upgrades past rank 4 until level *n*.",
+   "similarly, the hinterlands at around level *n* has a series of elite quests in an 'open air dungeon' that you want to do in a 5-man group, filling in very well for a gap in dungeon leveling.",
+   "skinning: 2% critical strike chance, exclusive with moonkin aura, so only useful before level *n*.",
+   "leveling as a feral druid can start off feeling very slow, as {cat form} isn't available until level *n*."
+  ]
+ },
+ "phrases": {
+  "there are a few viable options to choose from when leveling your *k* to *n*.": "Plusieurs choix sont possibles pour monter votre Prêtre jusqu’au niveau *n*.",
+  "heals from level *n*, so dungeon groups will take you all the way to *n*.": "Soigne dès le niveau *n* : les groupes de donjon vous prendront jusqu’au niveau *n*.",
+  "there are a few ways to talent your *k* on the way to *n*.": "Il y a plusieurs façons de placer vos talents jusqu’au niveau *n*.",
+  "these can be worth seeking out since *n*% experience can add up to several hours saved before you get to level *n*.": "Ils valent le coup : *n* % d’expérience en plus, c’est plusieurs heures gagnées avant le niveau *n*.",
+  "once you hit level *n*, return to your *k* trainer and learn {shadow word: pain}.": "Au niveau *n*, retournez voir votre maître de classe et apprenez {shadow word: pain}.",
+  "depending on your playstyle, it may be worth skipping upgrades past rank *n* until level *n*.": "Selon votre façon de jouer, vous pouvez vous arrêter au rang *n* jusqu’au niveau *n*.",
+  "similarly, the hinterlands at around level *n* has a series of elite quests in an 'open air dungeon' that you want to do in a *n*-man group, filling in very well for a gap in dungeon leveling.": "De même, vers le niveau *n*, les Hinterlands ont une série de quêtes d’élite à faire à *n*, comme un donjon en plein air : parfait entre deux donjons.",
+  "skinning: *n*% critical strike chance, exclusive with moonkin aura, so only useful before level *n*.": "Dépeçage : *n* % de coup critique, sans cumul avec l’aura de sélénien, donc utile seulement avant le niveau *n*.",
+  "leveling as a *c* can start off feeling very slow, as {cat form} isn't available until level *n*.": "Le début du Druide Farouche est très lent, car {cat form} n’arrive qu’au niveau *n*."
+ }
+}
