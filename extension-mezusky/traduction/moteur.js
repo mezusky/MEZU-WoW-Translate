@@ -54,7 +54,7 @@
     return L;
   }
   const pluriel = (t, f) => (/[^s'’]s$/.test(t) && f && DITS.get(t.slice(0, -1)) === f ? f.replace(/^\p{L}+/u, (m) => (/[sxz]$/.test(m) ? m : m + 's')) : f); // « Soul Shards » : Fragments d'âme
-  const nomClef = (n) => { const k = CLEF.get(n); if (!k) return ''; const t = net(n.textContent).trim(); return pluriel(t, NOMS.get(k)) || (/^[A-Z]/.test(t) && t.length < 60 ? nomFr(t) || t : ''); };
+  const nomClef = (n) => { const k = CLEF.get(n); if (!k) return ''; const t = net(n.textContent).trim(); let o = NOMS.get(k) || ''; if (o.endsWith(` (${t})`)) o = o.slice(0, -t.length - 3); /* « Marche de l'Ouest (Westfall) » */ return pluriel(t, o) || (/^[A-Z]/.test(t) && t.length < 60 ? nomFr(t) || t : ''); };
   const ANG = new Map(); // noms qui n'existent pas encore en français : on garde l'anglais
   const PLUR = new WeakSet();
   const pluFr = (f) => { let fini = false; return f.split(' ').map((w) => { if (fini || /^(?:de|du|des|la|à|au|aux|en|sans|d['’].*)$/i.test(w)) { fini = true; return w; } return /[sxz]$|-/.test(w) ? w : /al$/.test(w) ? w.slice(0, -1) + 'ux' : /eau$/.test(w) ? w + 'x' : w + 's'; }).join(' '); };
@@ -352,7 +352,7 @@
       if (!tpl) return '';
       const tous = [...p.matchAll(/<a id=(\d+)>/g)].map((k) => +k[1]), ids = tous.filter(off), liens = tous.filter((k) => !off(k) && M[k][0] && M[k][0].matches && M[k][0].matches('a'));
       if ((tpl.match(/\[[^\]]+\]/g) || []).length !== liens.length) return '';
-      const pris = new Set(); let rate = false; const o = tpl.replace(/\{([^}]+)\}/g, (m, n) => { const k = ids.find((q) => !pris.has(q) && M[q][3] === qk(n)); if (k === undefined) { rate = true; return n; } pris.add(k); return `<a id=${k}>${M[k][1]}</a>`; }).replace(/\[([^\]]+)\]/g, (m, x) => `<a id=${liens.shift()}>${x}</a>`);
+      const pris = new Set(); let rate = false; const o = tpl.replace(/\{([^}]+)\}/g, (m, n) => { const k = ids.find((q) => !pris.has(q) && M[q][3] === qk(n)); if (k === undefined) { rate = true; return n; } pris.add(k); return `<a id=${k}>${M[k][1]}</a>`; }).replace(/\[([^\]]+)\]/g, (m, x) => { const k = liens.shift(); if (M[k][1] !== null) M[k][1] = x; return `<a id=${k}>${x}</a>`; });
       return rate || pris.size !== ids.length ? '' : o;
     };
     // « sacrifice the [Summon Imp] » : dans une phrase, on parle du démon ou de la pierre, pas du sort
