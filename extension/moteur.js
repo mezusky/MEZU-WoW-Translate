@@ -210,8 +210,10 @@
     return /^(inline|contents)$/.test(getComputedStyle(n).display);
   };
   const saute = (n) => SAUTE.has(n.tagName) || (n.matches && n.matches(SAUTE_SEL));
+  // un paragraphe entier en italique ou en gras : on lit ses phrases une par une, comme un paragraphe ordinaire
+  const deballe = (r) => { const v = r.filter((n) => /\S/.test(n.textContent) || (n.nodeType === 1 && n.querySelector('*'))); return v.length === 1 && v[0].nodeType === 1 && /^(I|EM|B|STRONG)$/.test(v[0].tagName) && !v[0].id && /[.!?:]\s+\S/.test(v[0].textContent) && v[0].textContent.length > 60 ? deballe([...v[0].childNodes]) : r; };
   function morceaux(el, L = []) {
-    let cur = []; const fin = () => { if (cur.some((n) => !(n.nodeType === 1 && saute(n)) && /\p{L}{2}/u.test(n.textContent))) L.push(cur); cur = []; };
+    let cur = []; const fin = () => { if (cur.some((n) => !(n.nodeType === 1 && saute(n)) && /\p{L}{2}/u.test(n.textContent))) L.push(deballe(cur)); cur = []; };
     for (const n of [...el.childNodes]) {
       if (n.nodeType === 3) cur.push(n);
       else if (n.nodeType === 1) { if (saute(n)) { if (!/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(n.tagName)) fin(); continue; } if (enLigne(n)) cur.push(n); else { fin(); if (n.tagName !== 'BR') morceaux(n, L); } }
