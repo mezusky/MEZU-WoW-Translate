@@ -161,7 +161,7 @@ async function majBanque() {
     const { 'mzt-banque-vue': vue = 0 } = await chrome.storage.local.get('mzt-banque-vue'); if (Date.now() - vue < 20 * 3600e3) return;
     const r = await fetch(BANQUE, { cache: 'no-cache', credentials: 'omit' }); const t = r.ok ? await r.text() : ''; if (!t || t.length > 2e6) return;
     const j = JSON.parse(t); if (j.v !== 1 || !/^\d{4}-\d\d-\d\d$/.test(j.maj)) return; const b = { v: 1, maj: j.maj };
-    for (const k of ['noms', 'avant', 'apres', 'phrases', 'libelles']) b[k] = Object.fromEntries(Object.entries(j[k] || {}).filter(([e, f]) => typeof f === 'string' && f && f.length < 900 && e.length < 900 && !/[<>]/.test(f)).slice(0, 20000));
+    for (const k of ['noms', 'avant', 'apres', 'phrases', 'libelles', 'modeles']) b[k] = Object.fromEntries(Object.entries(j[k] || {}).filter(([e, f]) => typeof f === 'string' && f && f.length < 900 && e.length < 900 && !/[<>]/.test(f)).slice(0, 20000));
     await chrome.storage.local.set({ 'mzt-banque': b, 'mzt-banque-vue': Date.now() });
   } catch (e) { /* on garde la liste livrée avec l'extension */ }
 }
