@@ -974,5 +974,10 @@
   "en": "Do slow pulls and conserve your mana.",
   "doit": "économisez votre mana",
   "interdit": "conserve"
+ },
+ {
+  "en": "Buffs your staves to increase Frost damage by 8 for an hour.",
+  "doit": "+8",
+  "interdit": "8 heures"
  }
 ]
