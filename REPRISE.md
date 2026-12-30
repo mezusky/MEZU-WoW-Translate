@@ -87,3 +87,5 @@
 - Test sans le Chrome de Mezusky : `node extension/corrections/hors-ligne.js extension extension/corrections/hors-ligne.json` (Chromium + faux traducteur). « OK » = écrit par nous, « CHROME » = dépend du traducteur. Résultat de référence : `hors-ligne.attendu.txt`. Il vérifie titres, tableaux et phrases types, pas la prose.
 - Ajouté ainsi : titres et tableaux de Wowhead (stats, talents, BiS, donjons, raids, sorts) et d'Icy Veins (équipement, consommables, rotation).
 - À FAIRE au retour du PC : rejouer les phrases tests (`cas.json`) dans son Chrome, relire deux pages, PUIS mettre la banque en ligne et recopier le zip + les fichiers sur le PC. La banque en ligne est encore celle du 29/12 (1083 « avant », 202 phrases).
+
+- 30/12 matin (PC éteint, Google muet) : consommables, accès aux raids, réputation, familiers, quêtes de classe ajoutés aux titres et tableaux. Le test hors ligne signale maintenant les phrases restées à moitié en anglais (« MÉLANGE »).

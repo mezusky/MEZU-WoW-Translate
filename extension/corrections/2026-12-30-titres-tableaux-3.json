@@ -1,0 +1,40 @@
+{
+ "libelles": {
+  "details": "Détails",
+  "stage": "Étape",
+  "encounters": "Combats",
+  "standing": "Palier",
+  "reputation for this standing": "Réputation pour ce palier",
+  "total from neutral": "Total depuis Neutre",
+  "item level": "Niveau d’objet",
+  "starts from": "Commence avec",
+  "turn in": "À rendre à",
+  "limit": "Limite",
+  "stacks with": "Se cumule avec",
+  "does not stack with": "Ne se cumule pas avec",
+  "flask": "Flacon",
+  "best for": "Idéal pour",
+  "pick one": "Un au choix",
+  "shared cooldown": "CD partagé",
+  "includes": "Comprend",
+  "quest starts": "Début de la quête",
+  "reputation gain per kill": "Réputation par monstre tué",
+  "reputation gain": "Réputation gagnée"
+ },
+ "phrases": {
+  "each row in the table below is one group.": "Chaque ligne du tableau est un groupe.",
+  "pick one consumable from each row you need.": "Prenez un seul consommable par ligne utile.",
+  "you can only have one well fed buff active at one time.": "Un seul buff « Bien nourri » peut être actif à la fois.",
+  "new to the game? get started with our leveling guide!": "Vous débutez ? Commencez par notre guide de leveling !",
+  "select your level *n* quest location below, then head to the shared section for the later quest chains.": "Choisissez ci-dessous le lieu de votre quête de niveau *n*, puis passez à la partie commune pour la suite.",
+  "best racial options for *c*": "Meilleures races pour le *c*",
+  "*c* guide for world of warcraft: forever": "Guide du *c* sur World of Warcraft : Forever",
+  "*k* class quest guide for world of warcraft: forever": "Quêtes de classe du *k* sur World of Warcraft : Forever",
+  "world of warcraft: forever *k* class quests guide": "Quêtes de classe du *k* sur World of Warcraft : Forever",
+  "shared *k* class quests": "Quêtes de classe communes du *k*",
+  "*c* talent builds for world of warcraft: forever": "Builds de talents du *c* sur World of Warcraft : Forever",
+  "healing as *c*": "Soigner avec le *c*",
+  "*k* special racials": "Capacités raciales propres au *k*",
+  "*c* breakdown": "Le *c* en détail"
+ }
+}
