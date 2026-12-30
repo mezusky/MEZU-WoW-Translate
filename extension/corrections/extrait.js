@@ -2,6 +2,7 @@
 globalThis.EXTR = async () => {
   const B = JSON.parse(await fetch('https://raw.githubusercontent.com/mezusky/MEZU-WoW-Translate/moteur-v2/extension/banque.json?' + Date.now(), { cache: 'reload' }).then((r) => r.text()));
   const g = document.querySelector('#guide-body'); g.querySelectorAll('wbr').forEach((w) => w.remove());
+  g.querySelectorAll('[data-option-active="false"]').forEach((e) => e.style.setProperty('display', 'block', 'important')); // onglets cachés (AoE, donjon…)
   g.querySelectorAll('a').forEach((a) => { const t = a.innerText.trim(); if (!t) return; const e = /(item|spell|quest|npc|object|achievement|faction)=\d+/.test(a.getAttribute('href') || ''); a.textContent = (e ? '{' : '[') + t + (e ? '}' : ']'); });
   const nn = (k) => k.toLowerCase().replace(/\u2019/g, "'").replace(/[[\]]/g, '').replace(/\*c\*|\*k\*|\*cs\*|\*ks\*/g, '~').replace(/\*n\*/g, '#');
   const S = new Set(Object.keys(B.phrases).map(nn)), SP = 'arms|fury|protection|feral|retribution|holy|frost|fire|arcane|shadow|discipline|restoration|enhancement|elemental|balance|survival|marksmanship|beast mastery|assassination|combat|subtlety|affliction|destruction|demonology', K = 'warrior|druid|paladin|mage|priest|shaman|hunter|rogue|warlock';

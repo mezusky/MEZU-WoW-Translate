@@ -2770,7 +2770,13 @@
   "make sure to use as many self-heals as you need, and you can also kite a lot using {earthbind totem}.": "Soignez-vous autant que nécessaire, et kitez avec {earthbind totem}.",
   "this way, you can easily remove yourself from any fights you did not want.": "Vous échapperez ainsi facilement aux combats que vous n’avez pas voulus.",
   "during leveling, you should always try to use a weapon that is close to your current level; this is true for every melee, and even though enhancement shamans can offset some of the damage with their imbues, they become even stronger when they get their hands on a new big weapon.": "Gardez toujours une arme proche de votre niveau, comme toute classe de mêlée. Les enchantements d’arme du Chaman compensent un peu, mais une nouvelle grosse arme le rend bien plus fort.",
-  "if a quest or dungeon didn't drop anything new for you in a while, it is most likely worth taking a look at the auction house or asking your blacksmithing friends for a small upgrade.": "Si vous n’avez rien trouvé de mieux depuis un moment, regardez à l’hôtel des ventes ou demandez à un ami forgeron."
+  "if a quest or dungeon didn't drop anything new for you in a while, it is most likely worth taking a look at the auction house or asking your blacksmithing friends for a small upgrade.": "Si vous n’avez rien trouvé de mieux depuis un moment, regardez à l’hôtel des ventes ou demandez à un ami forgeron.",
+  "there are a few viable options to choose from when leveling your *k* to *n*.": "Plusieurs choix sont possibles pour monter votre Prêtre jusqu’au niveau *n*.",
+  "there are a few ways to talent your *k* on the way to *n*.": "Il y a plusieurs façons de placer vos talents jusqu’au niveau *n*.",
+  "the only available aoe is {fire nova}, once you have done your {call of fire}/{call of fire} quest, and it has a long cooldown combined with a high mana cost.": "Sa seule AoE est {fire nova}, après la quête {call of fire} / {call of fire}, avec un long CD et un gros coût en mana.",
+  "at level *n*, once you have gotten a few dungeon pieces, you should swap over to the build shown in the build section": "Au niveau *n*, après quelques pièces de donjon, passez au build de [la section des builds]",
+  "a second crafting profession that's worth mentioning is enchanting thanks to {polished driftwood icon} being craftable from it.": "L’[Enchantement] vaut aussi le coup, car il permet de fabriquer {polished driftwood icon}.",
+  "alternative options while leveling include gathering professions to help with gold economy, alchemy for useful consumables, and engineering for various useful pieces of equipment and consumables (which can be particularly useful for pvp!)": "Sinon, pensez aux métiers de récolte pour l’or, à l’Alchimie pour les consommables, ou à l’Ingénierie pour ses objets et consommables, très utiles en PvP !"
  },
  "libelles": {
   "spell": "sort",
