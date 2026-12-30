@@ -964,5 +964,15 @@
   "en": "Always be on the lookout for a weapon upgrade.",
   "doit": "meilleure arme",
   "interdit": "mise à niveau"
+ },
+ {
+  "en": "Discipline mixes damage and healing talents in the same tree, so it kills faster while still being able to heal dungeons, and Shadow is faster again if you're mostly questing alone.",
+  "doit": "tue plus vite",
+  "interdit": "mélanges"
+ },
+ {
+  "en": "Do slow pulls and conserve your mana.",
+  "doit": "économisez votre mana",
+  "interdit": "conserve"
  }
 ]
