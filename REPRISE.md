@@ -97,3 +97,11 @@
 - La 1.6.2 change aussi une ligne de background.js (nom du rayon `modeles`). Permissions et blocage inchangés.
 - Suite, 30/12 fin de matinée : guide de leveling Paladin Vindicte relu en entier (193/193, 106/106). Corrigé dans le moteur : `<wbr>` cassait les phrases avec « / », « de les + verbe » devenait « des », un métier posé sur le lien d'un objet n'est plus appris comme nom (« Blacksmithing » -> « Claymore en cuivre »).
 - PROCHAIN : leveling Guerrier, Mage, Prêtre, Chaman (adresses du type `/forever/guide/classes/<classe>/<spé>/dps-leveling-tips` ou `tank-leveling-tips`), fin du Druide Farouche, puis donjons et raids.
+
+## 30/12, midi : leveling Guerrier, Mage, Prêtre, Chaman
+- 198/198 et 106/106. Guides de leveling Wowhead traités : Guerrier (3 spés), Mage (3 spés), Prêtre Ombre et Sacré, Chaman Amélioration, fin du Druide Farouche.
+- Pas encore relus après écriture : Guerrier Fureur, Prêtre Sacré (onglet donjon), onglets AoE du Guerrier et du Chaman.
+- Outils : `corrections/extrait.js` (EXTR : phrases d'une page que la banque ne connaît pas, onglets cachés compris), `corrections/relire.js` (RELIRE(sha), LIGNES(), VU = ce qui passe encore par Chrome).
+- Une clé avec un modèle (*n*…) doit aussi écrire la classe en modèle : « priest » -> *k*, « holy priest » -> *c*.
+- Moteur : un paragraphe entier en italique est lu phrase par phrase (`deballe`). « d'XP » n'est plus changé en « de XP ».
+- PROCHAIN : leveling Prêtre Discipline, Chaman Élémentaire, Paladin Protection et Sacré, Druide Équilibre et Restauration, Chasseur et Voleur restants, Démoniste restants ; puis donjons et raids.
