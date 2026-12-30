@@ -21,6 +21,7 @@
   const qk = (t) => net(String(t)).trim().toLowerCase().replace(/[’`]/g, "'").replace(/[“”]/g, '"').replace(/\s+([,.;:!?)])/g, '$1');
   function ajoute(b) {
     if (!b || typeof b !== 'object') return;
+    if (b.modeles && typeof b.modeles === 'object') b = { ...b, phrases: { ...b.phrases, ...b.modeles } }; // modèles rangés à part en ligne : le moteur 1.6.1 les ignore
     for (const k of Object.keys(BQ)) if (b[k] && typeof b[k] === 'object') for (const [e, f] of Object.entries(b[k]).slice(0, 20000)) if (typeof f === 'string' && f && f.length < 900 && e.length < 900 && !/[<>]/.test(f)) BQ[k][k === 'noms' ? e : qk(e)] = f;
     const re = (o) => { const L = Object.keys(o).sort((x, y) => y.length - x.length); return L.length ? new RegExp("(?<![\\p{L}\\p{N}'])(?:" + L.map((x) => esc(x).replace(/'/g, "['’]").replace(/ /g, '[ -]')).join('|') + ")(?![\\p{L}\\p{N}]|['’]\\p{L})", 'giu') : null; };
     reAvant = re(BQ.avant); reApres = re(BQ.apres);
