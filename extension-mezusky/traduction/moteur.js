@@ -321,6 +321,7 @@
     const nus = WH ? [] : run.filter((n) => n.nodeType === 1 && n.tagName === 'SPAN' && !n.childElementCount && !n.id && /\S/.test(n.textContent) && !nom(n)); const base = nus.sort((a, b) => b.textContent.length - a.textContent.length)[0], air = base && allure(base); const enrobe = (f) => { if (!base) return f; const e = base.cloneNode(false); e.append(f); return e; };
     const lire = (n) => {
       if (n.nodeType === 3) return n.nodeValue.replace(/[<>]/g, ' '); if (n.nodeType !== 1) return '';
+      if (n.tagName === 'WBR') return ''; // « mail/<wbr>plate » : simple endroit où couper la ligne
       if (!/\S/.test(n.textContent) && !n.querySelector('*')) return ' ';
       if (!/\S/.test(n.textContent) || saute(n)) return pose(n, '•');
       if (n.tagName !== 'A' && !n.childElementCount && R.INSISTE.test(n.textContent.trim())) return n.textContent;

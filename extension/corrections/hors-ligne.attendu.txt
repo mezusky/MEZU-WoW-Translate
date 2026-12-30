@@ -347,4 +347,7 @@ OK      Includes  =>  Comprend
 OK      Quest starts  =>  Début de la quête
 OK      Reputation gain per kill  =>  Réputation par monstre tué
 OK      Reputation gain  =>  Réputation gagnée
+OK      Aim for faster weapons, ideally with high spell power, a spell power-based proc, and/<wbr>  =>  Cherchez une arme rapide, si possible avec beaucoup de puissance des sorts, un proc qui en profite ou un bon DPS.
+OK      Best Leveling Gear for Retribution Paladin DPS in WoW: Forever  =>  Équipement de leveling du Paladin Vindicte dans Forever
+OK      Class Quests for Retribution Paladin DPS in WoW: Forever  =>  Quêtes de classe du Paladin Vindicte dans Forever
 erreurs []

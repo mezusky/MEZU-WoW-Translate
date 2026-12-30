@@ -949,5 +949,10 @@
   "en": "Legacy Points are earned across your account, but each character spends them separately and individually.",
   "doit": "d’héritage se gagnent",
   "interdit": "séparément"
+ },
+ {
+  "en": "In PvE, you will generally stack up to 3 stacks (or \"echoes\") while using Command, and then switch to Righteousness for a single melee swing to spend them, and then go back to Command and repeat.",
+  "doit": "dépensez-les",
+  "interdit": "afin des"
  }
 ]
