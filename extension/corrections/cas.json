@@ -311,11 +311,6 @@
   "interdit": "20 ans|entraîneur"
  },
  {
-  "en": "<a href=\"https://ahledger.com/items/18510-hide-of-the-wild\" style=\"display:flex\"><img alt=\"\"><span><span>Hide of the Wild</span></span></a>",
-  "doit": "",
-  "interdit": "Cacher"
- },
- {
   "en": "<a href=\"https://ahledger.com/items/12360-arcanite-bar\" style=\"display:flex\"><img alt=\"\"><span><span>Arcanite Bar</span></span></a>",
   "doit": "rcanite",
   "interdit": "Arcanique"
@@ -979,5 +974,25 @@
   "en": "Buffs your staves to increase Frost damage by 8 for an hour.",
   "doit": "+8",
   "interdit": "8 heures"
+ },
+ {
+  "en": "The following buffs will always be beneficial to a Beast Mastery Hunter, as they will directly increase your damage or mana pool:",
+  "doit": "servent toujours au Chasseur",
+  "interdit": ": :"
+ },
+ {
+  "en": "Bullets and Arrows: Make sure you always stock up on your ammo whenever you're in an outpost, village, or city.",
+  "doit": "refaites le plein",
+  "interdit": "munition"
+ },
+ {
+  "en": "Watch where a feared mob runs, and fight away from other packs.",
+  "doit": "monstre apeuré",
+  "interdit": "meute"
+ },
+ {
+  "en": "This is the fastest way to level since both mobs take DoT damage at the same time.",
+  "doit": "façon la plus rapide de monter",
+  "interdit": "point"
  }
 ]
