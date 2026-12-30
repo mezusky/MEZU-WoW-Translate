@@ -96,7 +96,7 @@
     let i = 0; const un = async () => {
       while (i < reste.length) {
         const k = reste[i++], [e, s, id] = k.split('/');
-        try { const r = await fetch(`https://nether.wowhead.com/tooltip/${s}/${id}?dataEnv=${e}&locale=2`, { credentials: 'omit' }); let brutN = r.ok ? (await r.json()).name || '' : ''; if (/^\[.*\]$/.test(brutN)) { ANG.set(k, brutN.slice(1, -1)); if (e === '16') try { const r4 = await fetch(`https://nether.wowhead.com/tooltip/${s}/${id}?dataEnv=4&locale=2`, { credentials: 'omit' }); const n4 = r4.ok ? (await r4.json()).name || '' : ''; brutN = /^\[/.test(n4) ? '' : n4; } catch (err) { brutN = ''; } } const n = brutN && vraiNom(brutN); NOMS.set(k, n || ''); if (n) neuf['n:' + k] = n; } catch (err) { NOMS.set(k, ''); }
+        try { const r = await fetch(`https://nether.wowhead.com/tooltip/${s}/${id}?dataEnv=${e}&locale=2`, { credentials: 'omit' }); let brutN = r.ok ? (await r.json()).name || '' : ''; if (/^\[.*\]$/.test(brutN)) { ANG.set(k, brutN.slice(1, -1)); if (e === '16') try { const r4 = await fetch(`https://nether.wowhead.com/tooltip/${s}/${id}?dataEnv=4&locale=2`, { credentials: 'omit' }); const n4 = r4.ok ? (await r4.json()).name || '' : ''; brutN = /^\[/.test(n4) ? '' : n4; } catch (err) { brutN = ''; } } const n = brutN && vraiNom(s === 'zone' ? brutN.replace(/\s\([A-Z][A-Za-z' -]+\)$/, '') : brutN); NOMS.set(k, n || ''); if (n) neuf['n:' + k] = n; } catch (err) { NOMS.set(k, ''); }
       }
     };
     await Promise.all([un(), un(), un(), un(), un(), un()]);

@@ -1,0 +1,44 @@
+{
+ "noms": {
+  "The Hall of Thanes": "La salle des Thanes",
+  "Hall of Thanes": "Salle des Thanes",
+  "Ruins of Lordaeron": "Ruines de Lordaeron",
+  "City of Dalaran": "Cité de Dalaran",
+  "The Drowned City": "La Cité submergée",
+  "Krol'dok Stronghold": "Bastion Krol’dok",
+  "Alcaz Prison": "Prison d’Alcaz",
+  "Blackmaw Hold": "Repaire des Noiregueules",
+  "The Shaper's Terrace": "La terrasse du Façonneur",
+  "Shaper's Terrace": "Terrasse du Façonneur",
+  "Excavation Site: Wetlands": "Excavations : les Paluns",
+  "Riverglades": "Rives Claires",
+  "Zephras Isle": "Île de Zéphras",
+  "Darkspear Islands": "Îles des Sombrelances",
+  "Wicked Grotto": "Wicked Grotto",
+  "Foulspore Cavern": "Foulspore Cavern",
+  "Earth Song Falls": "Earth Song Falls"
+ },
+ "avant": {
+  "boss encounters:": "Bosses:",
+  "notable quest rewards:": "Best quest rewards:"
+ },
+ "libelles": {
+  "The Hall of Thanes": "La salle des Thanes",
+  "Hall of Thanes": "Salle des Thanes",
+  "Ruins of Lordaeron": "Ruines de Lordaeron",
+  "City of Dalaran": "Cité de Dalaran",
+  "The Drowned City": "La Cité submergée",
+  "Krol'dok Stronghold": "Bastion Krol’dok",
+  "Alcaz Prison": "Prison d’Alcaz",
+  "Blackmaw Hold": "Repaire des Noiregueules",
+  "The Shaper's Terrace": "La terrasse du Façonneur",
+  "Shaper's Terrace": "Terrasse du Façonneur",
+  "Excavation Site: Wetlands": "Excavations : les Paluns",
+  "Riverglades": "Rives Claires",
+  "Zephras Isle": "Île de Zéphras",
+  "Darkspear Islands": "Îles des Sombrelances",
+  "Wicked Grotto": "Wicked Grotto",
+  "Foulspore Cavern": "Foulspore Cavern",
+  "Earth Song Falls": "Earth Song Falls"
+ }
+}
