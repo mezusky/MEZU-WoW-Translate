@@ -105,3 +105,12 @@
 - Une clé avec un modèle (*n*…) doit aussi écrire la classe en modèle : « priest » -> *k*, « holy priest » -> *c*.
 - Moteur : un paragraphe entier en italique est lu phrase par phrase (`deballe`). « d'XP » n'est plus changé en « de XP ».
 - PROCHAIN : leveling Prêtre Discipline, Chaman Élémentaire, Paladin Protection et Sacré, Druide Équilibre et Restauration, Chasseur et Voleur restants, Démoniste restants ; puis donjons et raids.
+
+## 30/12, après-midi : leveling terminé, donjons commencés
+- Tous les guides de leveling de classe Wowhead sont écrits (Chasseur, Voleur, Démoniste, Chaman Restauration compris).
+- ATTENTION : la CLÉ d'une phrase s'écrit sans crochets. `corriger.py` les enlève maintenant tout seul (24 phrases étaient ignorées à cause de ça).
+- Moteur : un lien de zone peut être écrit {nom} ou [mot] dans la banque ; « Marche de l'Ouest (Westfall) » perd sa parenthèse ; plus de double deux-points après un modèle.
+- Donjons : noms officiels des nouveaux donjons (liste : wowhead.com/forever/fr/zones), phrases communes à tous les guides, tableaux de butin, Gouffre de Ragefeu et Mortemines en entier, début des Cavernes des lamentations et de la terrasse du Façonneur, présentation des donjons.
+- Noms non trouvés, laissés en anglais : Wicked Grotto, Foulspore Cavern, Earth Song Falls, Goblin Foundry, Lushwater Oasis.
+- PROCHAIN : stratégies de boss, donjon par donjon (environ 100 phrases propres à chacun, ~37 guides), puis raids, Icy Veins, commentaires, puis DOFUS.
+- Ancien moteur (1.6.1) : 105/106, seule différence « des niveaux 10 à 13 » au lieu de « du niveau 10 au niveau 13 », sans gravité.

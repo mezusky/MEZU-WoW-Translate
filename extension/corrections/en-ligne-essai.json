@@ -1336,7 +1336,10 @@
   "cc'ed": "controlled",
   "ranged dps": "ranged players",
   "remaining adds": "remaining monsters",
-  "chain lightning-style": "chain"
+  "chain lightning-style": "chain",
+  "simple tank-and-spank boss": "very simple boss",
+  "basic tank-and-spank boss": "very simple boss",
+  "straightforward tank-and-spank boss": "very simple boss"
  },
  "apres": {
   "votre santé": "votre vie",
