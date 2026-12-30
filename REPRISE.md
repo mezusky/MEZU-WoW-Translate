@@ -95,3 +95,5 @@
 - METTRE EN LIGNE : `cd extension && python3 en_ligne.py …/mezusky.github.io/extension/traductions.json`. Ne plus copier `banque.json` tel quel : le moteur 1.6.1 afficherait les crochets des modèles. Ils partent dans le rayon `modeles`, lu seulement par la 1.6.2 (moteur.js + background.js).
 - Test : avec l'ancien moteur, aucune sortie ne doit contenir [ ] { }.
 - La 1.6.2 change aussi une ligne de background.js (nom du rayon `modeles`). Permissions et blocage inchangés.
+- Suite, 30/12 fin de matinée : guide de leveling Paladin Vindicte relu en entier (193/193, 106/106). Corrigé dans le moteur : `<wbr>` cassait les phrases avec « / », « de les + verbe » devenait « des », un métier posé sur le lien d'un objet n'est plus appris comme nom (« Blacksmithing » -> « Claymore en cuivre »).
+- PROCHAIN : leveling Guerrier, Mage, Prêtre, Chaman (adresses du type `/forever/guide/classes/<classe>/<spé>/dps-leveling-tips` ou `tank-leveling-tips`), fin du Druide Farouche, puis donjons et raids.
