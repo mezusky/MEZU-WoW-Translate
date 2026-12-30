@@ -89,3 +89,9 @@
 - À FAIRE au retour du PC : rejouer les phrases tests (`cas.json`) dans son Chrome, relire deux pages, PUIS mettre la banque en ligne et recopier le zip + les fichiers sur le PC. La banque en ligne est encore celle du 29/12 (1083 « avant », 202 phrases).
 
 - 30/12 matin (PC éteint, Google muet) : consommables, accès aux raids, réputation, familiers, quêtes de classe ajoutés aux titres et tableaux. Le test hors ligne signale maintenant les phrases restées à moitié en anglais (« MÉLANGE »).
+
+## 30/12, 11 h, PC rallumé
+- 190/190 phrases tests dans son Chrome (moteur 1.6.2), 106/106 avec l'ancien moteur. Relus : Onyxia (en entier) et Druide Farouche leveling (sauf la toute fin : buffs d'arme, potions, conseils donjons).
+- METTRE EN LIGNE : `cd extension && python3 en_ligne.py …/mezusky.github.io/extension/traductions.json`. Ne plus copier `banque.json` tel quel : le moteur 1.6.1 afficherait les crochets des modèles. Ils partent dans le rayon `modeles`, lu seulement par la 1.6.2 (moteur.js + background.js).
+- Test : avec l'ancien moteur, aucune sortie ne doit contenir [ ] { }.
+- La 1.6.2 change aussi une ligne de background.js (nom du rayon `modeles`). Permissions et blocage inchangés.
