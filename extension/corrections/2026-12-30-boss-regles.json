@@ -1,0 +1,34 @@
+{
+ "noms": {
+  "Druids of the Fang": "Druides du Croc",
+  "The Crossroads": "La Croisée"
+ },
+ "avant": {
+  "tank-and-spank boss": "very simple boss",
+  "tank and spank boss": "very simple boss",
+  "basic tank-and-spank": "very simple fight",
+  "simple tank-and-spank": "very simple fight",
+  "simple tank and spank": "very simple fight",
+  "straightforward tank-and-spank": "very simple fight",
+  "tank-and-spank": "simple fight",
+  "tank and spank": "simple fight",
+  "notable quest rewards:": "Best rewards:",
+  "health pools": "health",
+  "cc'd": "controlled",
+  "cc'ed": "controlled",
+  "ranged dps": "ranged players",
+  "remaining adds": "remaining monsters",
+  "chain lightning-style": "chain"
+ },
+ "apres": {
+  "meilleur récompenses": "meilleures récompenses",
+  "bassins de vie": "vie",
+  "dp à distance": "joueurs à distance",
+  "les ajouts restants": "les adds restants",
+  "à endommagement élevé": "à gros dégâts",
+  "trash que vous rencontrerez": "que vous rencontrerez"
+ },
+ "libelles": {
+  "Boss Strategies": "Stratégies des boss"
+ }
+}

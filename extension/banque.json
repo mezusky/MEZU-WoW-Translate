@@ -226,7 +226,9 @@
   "Darkspear Islands": "Îles des Sombrelances",
   "Wicked Grotto": "Wicked Grotto",
   "Foulspore Cavern": "Foulspore Cavern",
-  "Earth Song Falls": "Earth Song Falls"
+  "Earth Song Falls": "Earth Song Falls",
+  "Druids of the Fang": "Druides du Croc",
+  "The Crossroads": "La Croisée"
  },
  "avant": {
   "alot": "a lot",
@@ -1320,7 +1322,21 @@
   "dropped by": "found on",
   "drops off of": "found on",
   "boss encounters:": "Bosses:",
-  "notable quest rewards:": "Best quest rewards:"
+  "notable quest rewards:": "Best rewards:",
+  "tank-and-spank boss": "very simple boss",
+  "tank and spank boss": "very simple boss",
+  "basic tank-and-spank": "very simple fight",
+  "simple tank-and-spank": "very simple fight",
+  "simple tank and spank": "very simple fight",
+  "straightforward tank-and-spank": "very simple fight",
+  "tank-and-spank": "simple fight",
+  "tank and spank": "simple fight",
+  "health pools": "health",
+  "cc'd": "controlled",
+  "cc'ed": "controlled",
+  "ranged dps": "ranged players",
+  "remaining adds": "remaining monsters",
+  "chain lightning-style": "chain"
  },
  "apres": {
   "votre santé": "votre vie",
@@ -1594,7 +1610,13 @@
   "temps de libération": "heure de sortie",
   "votre formes": "vos formes",
   "bonne soins": "bons soins",
-  "à le soin": "aux soins"
+  "à le soin": "aux soins",
+  "meilleur récompenses": "meilleures récompenses",
+  "bassins de vie": "vie",
+  "dp à distance": "joueurs à distance",
+  "les ajouts restants": "les adds restants",
+  "à endommagement élevé": "à gros dégâts",
+  "trash que vous rencontrerez": "que vous rencontrerez"
  },
  "phrases": {
   "rinse and repeat.": "Et on recommence.",
@@ -5553,6 +5575,7 @@
   "darkspear islands": "Îles des Sombrelances",
   "wicked grotto": "Wicked Grotto",
   "foulspore cavern": "Foulspore Cavern",
-  "earth song falls": "Earth Song Falls"
+  "earth song falls": "Earth Song Falls",
+  "boss strategies": "Stratégies des boss"
  }
 }
