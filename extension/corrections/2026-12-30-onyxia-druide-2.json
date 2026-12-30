@@ -1,0 +1,42 @@
+{
+ "retire": {
+  "libelles": [
+   "noteable single target damage increase.",
+   "major bear form survivability upgrade.",
+   "improves bear form damage and threat.",
+   "improves rage and energy generation.",
+   "bleed damage against longer-lived enemies.",
+   "situational quest utility.",
+   "rarely needed for threat reduction.",
+   "emergency group healing; but rarely available when tanking.",
+   "situational aoe damage and not usable in forms.",
+   "increased stats.",
+   "increased stamina.",
+   "increased strength.",
+   "increased melee attack power.",
+   "fish bowl - increased stats."
+  ]
+ },
+ "phrases": {
+  "noteable single target damage increase.": "Nette hausse des dégâts monocibles.",
+  "major bear form survivability upgrade.": "Vous rend bien plus solide en forme d’ours.",
+  "improves bear form damage and threat.": "Améliore les dégâts et la menace en forme d’ours.",
+  "improves rage and energy generation.": "Génère plus de rage et d’énergie.",
+  "bleed damage against longer-lived enemies.": "Saignement utile sur les ennemis qui durent.",
+  "situational quest utility.": "Utile pour certaines quêtes.",
+  "rarely needed for threat reduction.": "Rarement utile pour baisser votre menace.",
+  "emergency group healing; but rarely available when tanking.": "Soin de groupe d’urgence, mais rarement utilisable quand vous tankez.",
+  "situational aoe damage and not usable in forms.": "Dégâts d’AoE occasionnels, inutilisable en forme.",
+  "improves {bear form} damage and threat.": "Améliore les dégâts et la menace en forme d’ours.",
+  "major {bear form} survivability upgrade.": "Vous rend bien plus solide en forme d’ours.",
+  "{fish bowl} - increased stats.": "{fish bowl} : plus de statistiques.",
+  "fish bowl - increased stats.": "Bocal à poisson : plus de statistiques.",
+  "{first aid kit} - increased stamina.": "{first aid kit} : plus d’Endurance.",
+  "first aid kit - increased stamina.": "Trousse de premiers soins : plus d’Endurance.",
+  "{sharpening wheel} - increased strength.": "{sharpening wheel} : plus de Force.",
+  "sharpening wheel - increased strength.": "Meule à aiguiser : plus de Force.",
+  "{lodestone} - increased melee attack power.": "{lodestone} : plus de puissance d’attaque en mêlée.",
+  "lodestone - increased melee attack power.": "Magnétite : plus de puissance d’attaque en mêlée.",
+  "{camp tent} - rested experience becomes increasingly valuable.": "{camp tent} : l’expérience de repos devient de plus en plus utile."
+ }
+}

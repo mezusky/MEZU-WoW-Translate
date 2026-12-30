@@ -924,5 +924,20 @@
   "en": "Buying new ranks can be a struggle when you are poor.",
   "doit": "difficile",
   "interdit": "manquant"
+ },
+ {
+  "en": "This is standard for Classic WoW but will be new to Retail players.",
+  "doit": "nouveau pour les joueurs",
+  "interdit": "Ceci"
+ },
+ {
+  "en": "The Onyxia encounter is broken up into 3 phases, each with different mechanics.",
+  "doit": "mécaniques",
+  "interdit": "mécanismes"
+ },
+ {
+  "en": "Previously, you often leveled faster than you skilled your Mining, forcing you to go back to old zones.",
+  "doit": "plus vite que votre Minage",
+  "interdit": "nivelé"
  }
 ]
