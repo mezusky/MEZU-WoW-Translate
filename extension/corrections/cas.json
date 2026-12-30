@@ -939,5 +939,15 @@
   "en": "Previously, you often leveled faster than you skilled your Mining, forcing you to go back to old zones.",
   "doit": "plus vite que votre Minage",
   "interdit": "nivelé"
+ },
+ {
+  "en": "Heal instead of eating.",
+  "doit": "Soignez-vous",
+  "interdit": "Guérir"
+ },
+ {
+  "en": "Legacy Points are earned across your account, but each character spends them separately and individually.",
+  "doit": "d’héritage se gagnent",
+  "interdit": "séparément"
  }
 ]
